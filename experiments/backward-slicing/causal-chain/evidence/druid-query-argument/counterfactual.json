@@ -1,0 +1,633 @@
+{
+  "case_id": "org.apache.druid.data.input.avro.SchemaRegistryBasedAvroBytesDecoderTest#testParse@99198c02",
+  "base_snapshot": "e8dabd94929cdcb8e12fb5cd9b37495a9c697a7d3672f999872ed9f58d8125e0",
+  "test_sha256": "abf940463dbe070b87cac90a44b1fa89db20b8b12667b971bd55362be6744b46",
+  "original_cut_sha256": "6752f99a07903c2b2d1e27c28cb9d943f59c75f117b26d672890e07d2220a57d",
+  "edited_cut_sha256": "6998e60efe1363019156911826357ce817a9ffe014f5bf0c7076a0efe15b477c",
+  "edit": {
+    "line": 78,
+    "before": "registry.getSchemaById(id)",
+    "after": "registry.getSchemaById(4321)"
+  },
+  "checks": {
+    "original": [
+      {
+        "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:53:5  Assert.assertEquals(someAvroDatum.get(\"id\"), actual.get(\"id\"))",
+        "guard": [
+          "L79:23  requires true · parsedSchema instanceof AvroSchema"
+        ],
+        "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+        "query": "registry.getSchemaById(id)",
+        "query_transitive_sources": [
+          {
+            "kind": "bind",
+            "at": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:75:11",
+            "text": "id = bytes.getInt()",
+            "context": []
+          },
+          {
+            "kind": "call",
+            "at": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:75:16",
+            "text": "bytes.getInt()",
+            "context": []
+          },
+          {
+            "kind": "test_argument",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:52:84",
+            "text": "bb is the argument here",
+            "context": []
+          },
+          {
+            "kind": "input_origin",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:48:21",
+            "text": "bb = ByteBuffer.allocate(bytes.length + 5).put(((byte) (0))).putInt(1234).put(bytes)",
+            "context": []
+          },
+          {
+            "kind": "input_context",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:49:5",
+            "text": "bb.rewind()",
+            "context": []
+          }
+        ],
+        "getInt_on_path": []
+      },
+      {
+        "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:53:5  Assert.assertEquals(someAvroDatum.get(\"id\"), actual.get(\"id\"))",
+        "guard": [
+          "L79:23  requires false · parsedSchema instanceof AvroSchema"
+        ],
+        "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+        "query": "registry.getSchemaById(id)",
+        "query_transitive_sources": [
+          {
+            "kind": "bind",
+            "at": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:75:11",
+            "text": "id = bytes.getInt()",
+            "context": []
+          },
+          {
+            "kind": "call",
+            "at": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:75:16",
+            "text": "bytes.getInt()",
+            "context": []
+          },
+          {
+            "kind": "test_argument",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:52:84",
+            "text": "bb is the argument here",
+            "context": []
+          },
+          {
+            "kind": "input_origin",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:48:21",
+            "text": "bb = ByteBuffer.allocate(bytes.length + 5).put(((byte) (0))).putInt(1234).put(bytes)",
+            "context": []
+          },
+          {
+            "kind": "input_context",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:49:5",
+            "text": "bb.rewind()",
+            "context": []
+          }
+        ],
+        "getInt_on_path": []
+      },
+      {
+        "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:54:5  Assert.assertEquals(someAvroDatum.get(\"eventType\").toString(), actual.get(\"eventType\").toString())",
+        "guard": [
+          "L79:23  requires true · parsedSchema instanceof AvroSchema"
+        ],
+        "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+        "query": "registry.getSchemaById(id)",
+        "query_transitive_sources": [
+          {
+            "kind": "bind",
+            "at": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:75:11",
+            "text": "id = bytes.getInt()",
+            "context": []
+          },
+          {
+            "kind": "call",
+            "at": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:75:16",
+            "text": "bytes.getInt()",
+            "context": []
+          },
+          {
+            "kind": "test_argument",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:52:84",
+            "text": "bb is the argument here",
+            "context": []
+          },
+          {
+            "kind": "input_origin",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:48:21",
+            "text": "bb = ByteBuffer.allocate(bytes.length + 5).put(((byte) (0))).putInt(1234).put(bytes)",
+            "context": []
+          },
+          {
+            "kind": "input_context",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:49:5",
+            "text": "bb.rewind()",
+            "context": []
+          }
+        ],
+        "getInt_on_path": []
+      },
+      {
+        "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:54:5  Assert.assertEquals(someAvroDatum.get(\"eventType\").toString(), actual.get(\"eventType\").toString())",
+        "guard": [
+          "L79:23  requires false · parsedSchema instanceof AvroSchema"
+        ],
+        "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+        "query": "registry.getSchemaById(id)",
+        "query_transitive_sources": [
+          {
+            "kind": "bind",
+            "at": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:75:11",
+            "text": "id = bytes.getInt()",
+            "context": []
+          },
+          {
+            "kind": "call",
+            "at": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:75:16",
+            "text": "bytes.getInt()",
+            "context": []
+          },
+          {
+            "kind": "test_argument",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:52:84",
+            "text": "bb is the argument here",
+            "context": []
+          },
+          {
+            "kind": "input_origin",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:48:21",
+            "text": "bb = ByteBuffer.allocate(bytes.length + 5).put(((byte) (0))).putInt(1234).put(bytes)",
+            "context": []
+          },
+          {
+            "kind": "input_context",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:49:5",
+            "text": "bb.rewind()",
+            "context": []
+          }
+        ],
+        "getInt_on_path": []
+      },
+      {
+        "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:55:5  Assert.assertEquals(someAvroDatum.get(\"someInt\"), actual.get(\"someInt\"))",
+        "guard": [
+          "L79:23  requires true · parsedSchema instanceof AvroSchema"
+        ],
+        "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+        "query": "registry.getSchemaById(id)",
+        "query_transitive_sources": [
+          {
+            "kind": "bind",
+            "at": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:75:11",
+            "text": "id = bytes.getInt()",
+            "context": []
+          },
+          {
+            "kind": "call",
+            "at": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:75:16",
+            "text": "bytes.getInt()",
+            "context": []
+          },
+          {
+            "kind": "test_argument",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:52:84",
+            "text": "bb is the argument here",
+            "context": []
+          },
+          {
+            "kind": "input_origin",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:48:21",
+            "text": "bb = ByteBuffer.allocate(bytes.length + 5).put(((byte) (0))).putInt(1234).put(bytes)",
+            "context": []
+          },
+          {
+            "kind": "input_context",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:49:5",
+            "text": "bb.rewind()",
+            "context": []
+          }
+        ],
+        "getInt_on_path": []
+      },
+      {
+        "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:55:5  Assert.assertEquals(someAvroDatum.get(\"someInt\"), actual.get(\"someInt\"))",
+        "guard": [
+          "L79:23  requires false · parsedSchema instanceof AvroSchema"
+        ],
+        "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+        "query": "registry.getSchemaById(id)",
+        "query_transitive_sources": [
+          {
+            "kind": "bind",
+            "at": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:75:11",
+            "text": "id = bytes.getInt()",
+            "context": []
+          },
+          {
+            "kind": "call",
+            "at": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:75:16",
+            "text": "bytes.getInt()",
+            "context": []
+          },
+          {
+            "kind": "test_argument",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:52:84",
+            "text": "bb is the argument here",
+            "context": []
+          },
+          {
+            "kind": "input_origin",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:48:21",
+            "text": "bb = ByteBuffer.allocate(bytes.length + 5).put(((byte) (0))).putInt(1234).put(bytes)",
+            "context": []
+          },
+          {
+            "kind": "input_context",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:49:5",
+            "text": "bb.rewind()",
+            "context": []
+          }
+        ],
+        "getInt_on_path": []
+      },
+      {
+        "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:56:5  Assert.assertEquals(someAvroDatum.get(\"someLong\"), actual.get(\"someLong\"))",
+        "guard": [
+          "L79:23  requires true · parsedSchema instanceof AvroSchema"
+        ],
+        "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+        "query": "registry.getSchemaById(id)",
+        "query_transitive_sources": [
+          {
+            "kind": "bind",
+            "at": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:75:11",
+            "text": "id = bytes.getInt()",
+            "context": []
+          },
+          {
+            "kind": "call",
+            "at": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:75:16",
+            "text": "bytes.getInt()",
+            "context": []
+          },
+          {
+            "kind": "test_argument",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:52:84",
+            "text": "bb is the argument here",
+            "context": []
+          },
+          {
+            "kind": "input_origin",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:48:21",
+            "text": "bb = ByteBuffer.allocate(bytes.length + 5).put(((byte) (0))).putInt(1234).put(bytes)",
+            "context": []
+          },
+          {
+            "kind": "input_context",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:49:5",
+            "text": "bb.rewind()",
+            "context": []
+          }
+        ],
+        "getInt_on_path": []
+      },
+      {
+        "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:56:5  Assert.assertEquals(someAvroDatum.get(\"someLong\"), actual.get(\"someLong\"))",
+        "guard": [
+          "L79:23  requires false · parsedSchema instanceof AvroSchema"
+        ],
+        "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+        "query": "registry.getSchemaById(id)",
+        "query_transitive_sources": [
+          {
+            "kind": "bind",
+            "at": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:75:11",
+            "text": "id = bytes.getInt()",
+            "context": []
+          },
+          {
+            "kind": "call",
+            "at": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:75:16",
+            "text": "bytes.getInt()",
+            "context": []
+          },
+          {
+            "kind": "test_argument",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:52:84",
+            "text": "bb is the argument here",
+            "context": []
+          },
+          {
+            "kind": "input_origin",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:48:21",
+            "text": "bb = ByteBuffer.allocate(bytes.length + 5).put(((byte) (0))).putInt(1234).put(bytes)",
+            "context": []
+          },
+          {
+            "kind": "input_context",
+            "at": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:49:5",
+            "text": "bb.rewind()",
+            "context": []
+          }
+        ],
+        "getInt_on_path": []
+      }
+    ],
+    "counterfactual": [
+      {
+        "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:53:5  Assert.assertEquals(someAvroDatum.get(\"id\"), actual.get(\"id\"))",
+        "guard": [
+          "L79:23  requires true · parsedSchema instanceof AvroSchema"
+        ],
+        "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+        "query": "registry.getSchemaById(4321)",
+        "query_transitive_sources": [],
+        "getInt_on_path": [
+          "normal completion · bytes.getInt()"
+        ]
+      },
+      {
+        "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:53:5  Assert.assertEquals(someAvroDatum.get(\"id\"), actual.get(\"id\"))",
+        "guard": [
+          "L79:23  requires false · parsedSchema instanceof AvroSchema"
+        ],
+        "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+        "query": "registry.getSchemaById(4321)",
+        "query_transitive_sources": [],
+        "getInt_on_path": [
+          "normal completion · bytes.getInt()"
+        ]
+      },
+      {
+        "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:54:5  Assert.assertEquals(someAvroDatum.get(\"eventType\").toString(), actual.get(\"eventType\").toString())",
+        "guard": [
+          "L79:23  requires true · parsedSchema instanceof AvroSchema"
+        ],
+        "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+        "query": "registry.getSchemaById(4321)",
+        "query_transitive_sources": [],
+        "getInt_on_path": [
+          "normal completion · bytes.getInt()"
+        ]
+      },
+      {
+        "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:54:5  Assert.assertEquals(someAvroDatum.get(\"eventType\").toString(), actual.get(\"eventType\").toString())",
+        "guard": [
+          "L79:23  requires false · parsedSchema instanceof AvroSchema"
+        ],
+        "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+        "query": "registry.getSchemaById(4321)",
+        "query_transitive_sources": [],
+        "getInt_on_path": [
+          "normal completion · bytes.getInt()"
+        ]
+      },
+      {
+        "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:55:5  Assert.assertEquals(someAvroDatum.get(\"someInt\"), actual.get(\"someInt\"))",
+        "guard": [
+          "L79:23  requires true · parsedSchema instanceof AvroSchema"
+        ],
+        "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+        "query": "registry.getSchemaById(4321)",
+        "query_transitive_sources": [],
+        "getInt_on_path": [
+          "normal completion · bytes.getInt()"
+        ]
+      },
+      {
+        "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:55:5  Assert.assertEquals(someAvroDatum.get(\"someInt\"), actual.get(\"someInt\"))",
+        "guard": [
+          "L79:23  requires false · parsedSchema instanceof AvroSchema"
+        ],
+        "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+        "query": "registry.getSchemaById(4321)",
+        "query_transitive_sources": [],
+        "getInt_on_path": [
+          "normal completion · bytes.getInt()"
+        ]
+      },
+      {
+        "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:56:5  Assert.assertEquals(someAvroDatum.get(\"someLong\"), actual.get(\"someLong\"))",
+        "guard": [
+          "L79:23  requires true · parsedSchema instanceof AvroSchema"
+        ],
+        "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+        "query": "registry.getSchemaById(4321)",
+        "query_transitive_sources": [],
+        "getInt_on_path": [
+          "normal completion · bytes.getInt()"
+        ]
+      },
+      {
+        "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:56:5  Assert.assertEquals(someAvroDatum.get(\"someLong\"), actual.get(\"someLong\"))",
+        "guard": [
+          "L79:23  requires false · parsedSchema instanceof AvroSchema"
+        ],
+        "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+        "query": "registry.getSchemaById(4321)",
+        "query_transitive_sources": [],
+        "getInt_on_path": [
+          "normal completion · bytes.getInt()"
+        ]
+      }
+    ]
+  },
+  "counterfactual_observations": [
+    {
+      "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:53:5  Assert.assertEquals(someAvroDatum.get(\"id\"), actual.get(\"id\"))",
+      "invocation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:52:28  new SchemaRegistryBasedAvroBytesDecoder(registry).parse(bb)",
+      "method": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:71  GenericRecord parse(ByteBuffer bytes)",
+      "paths": [
+        {
+          "conditions": [
+            "L79:23  requires true · parsedSchema instanceof AvroSchema"
+          ],
+          "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+          "context": [
+            "L80:34  value reader = new GenericDatumReader<>(schema)",
+            "L79:14  value schema = (parsedSchema instanceof AvroSchema) ? ((AvroSchema) (parsedSchema)).rawSchema() : null",
+            "L79:60  selected expression ((AvroSchema) (parsedSchema)).rawSchema()",
+            "L78:20  value parsedSchema = registry.getSchemaById(4321)",
+            "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:52:84  test argument bb is the argument here",
+            "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:48:21  input origin bb = ByteBuffer.allocate(bytes.length + 5).put(((byte) (0))).putInt(1234).put(bytes)",
+            "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:49:5  prior call on test argument (effect unknown) bb.rewind()",
+            "L77:11  value offset = bytes.position() + bytes.arrayOffset()",
+            "L76:11  value length = (bytes.limit() - 1) - 4",
+            "L74:7  on path normal completion · bytes.get()",
+            "L75:16  on path normal completion · bytes.getInt()"
+          ]
+        },
+        {
+          "conditions": [
+            "L79:23  requires false · parsedSchema instanceof AvroSchema"
+          ],
+          "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+          "context": [
+            "L80:34  shared with path 1, context 1–2",
+            "L79:102  selected expression null",
+            "L78:20  shared with path 1, context 4–11"
+          ]
+        }
+      ],
+      "unknowns": [
+        "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:53:5  unknown observed accessor or conversion semantics unavailable · actual.get(\"id\")",
+        "L79:60  unknown external result semantics unavailable · ((AvroSchema) (parsedSchema)).rawSchema()",
+        "L81:67  unknown external receiver state/result unresolved after visible calls · bytes.array()",
+        "L77:20  unknown external receiver state/result unresolved after visible calls · bytes.position()",
+        "L77:39  unknown external receiver state/result unresolved after visible calls · bytes.arrayOffset()",
+        "L76:20  unknown external receiver state/result unresolved after visible calls · bytes.limit()",
+        "L81:14  unknown external result semantics unavailable · reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+        "L73:5  unknown Java catch dispatch and implicit exceptions unresolved; normal try body only"
+      ]
+    },
+    {
+      "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:54:5  Assert.assertEquals(someAvroDatum.get(\"eventType\").toString(), actual.get(\"eventType\").toString())",
+      "invocation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:52:28  new SchemaRegistryBasedAvroBytesDecoder(registry).parse(bb)",
+      "method": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:71  GenericRecord parse(ByteBuffer bytes)",
+      "paths": [
+        {
+          "conditions": [
+            "L79:23  requires true · parsedSchema instanceof AvroSchema"
+          ],
+          "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+          "context": [
+            "L80:34  value reader = new GenericDatumReader<>(schema)",
+            "L79:14  value schema = (parsedSchema instanceof AvroSchema) ? ((AvroSchema) (parsedSchema)).rawSchema() : null",
+            "L79:60  selected expression ((AvroSchema) (parsedSchema)).rawSchema()",
+            "L78:20  value parsedSchema = registry.getSchemaById(4321)",
+            "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:52:84  test argument bb is the argument here",
+            "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:48:21  input origin bb = ByteBuffer.allocate(bytes.length + 5).put(((byte) (0))).putInt(1234).put(bytes)",
+            "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:49:5  prior call on test argument (effect unknown) bb.rewind()",
+            "L77:11  value offset = bytes.position() + bytes.arrayOffset()",
+            "L76:11  value length = (bytes.limit() - 1) - 4",
+            "L74:7  on path normal completion · bytes.get()",
+            "L75:16  on path normal completion · bytes.getInt()"
+          ]
+        },
+        {
+          "conditions": [
+            "L79:23  requires false · parsedSchema instanceof AvroSchema"
+          ],
+          "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+          "context": [
+            "L80:34  shared with path 1, context 1–2",
+            "L79:102  selected expression null",
+            "L78:20  shared with path 1, context 4–11"
+          ]
+        }
+      ],
+      "unknowns": [
+        "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:54:5  unknown observed accessor or conversion semantics unavailable · actual.get(\"eventType\").toString()",
+        "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:54:5  unknown observed accessor or conversion semantics unavailable · actual.get(\"eventType\")",
+        "L79:60  unknown external result semantics unavailable · ((AvroSchema) (parsedSchema)).rawSchema()",
+        "L81:67  unknown external receiver state/result unresolved after visible calls · bytes.array()",
+        "L77:20  unknown external receiver state/result unresolved after visible calls · bytes.position()",
+        "L77:39  unknown external receiver state/result unresolved after visible calls · bytes.arrayOffset()",
+        "L76:20  unknown external receiver state/result unresolved after visible calls · bytes.limit()",
+        "L81:14  unknown external result semantics unavailable · reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+        "L73:5  unknown Java catch dispatch and implicit exceptions unresolved; normal try body only"
+      ]
+    },
+    {
+      "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:55:5  Assert.assertEquals(someAvroDatum.get(\"someInt\"), actual.get(\"someInt\"))",
+      "invocation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:52:28  new SchemaRegistryBasedAvroBytesDecoder(registry).parse(bb)",
+      "method": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:71  GenericRecord parse(ByteBuffer bytes)",
+      "paths": [
+        {
+          "conditions": [
+            "L79:23  requires true · parsedSchema instanceof AvroSchema"
+          ],
+          "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+          "context": [
+            "L80:34  value reader = new GenericDatumReader<>(schema)",
+            "L79:14  value schema = (parsedSchema instanceof AvroSchema) ? ((AvroSchema) (parsedSchema)).rawSchema() : null",
+            "L79:60  selected expression ((AvroSchema) (parsedSchema)).rawSchema()",
+            "L78:20  value parsedSchema = registry.getSchemaById(4321)",
+            "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:52:84  test argument bb is the argument here",
+            "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:48:21  input origin bb = ByteBuffer.allocate(bytes.length + 5).put(((byte) (0))).putInt(1234).put(bytes)",
+            "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:49:5  prior call on test argument (effect unknown) bb.rewind()",
+            "L77:11  value offset = bytes.position() + bytes.arrayOffset()",
+            "L76:11  value length = (bytes.limit() - 1) - 4",
+            "L74:7  on path normal completion · bytes.get()",
+            "L75:16  on path normal completion · bytes.getInt()"
+          ]
+        },
+        {
+          "conditions": [
+            "L79:23  requires false · parsedSchema instanceof AvroSchema"
+          ],
+          "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+          "context": [
+            "L80:34  shared with path 1, context 1–2",
+            "L79:102  selected expression null",
+            "L78:20  shared with path 1, context 4–11"
+          ]
+        }
+      ],
+      "unknowns": [
+        "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:55:5  unknown observed accessor or conversion semantics unavailable · actual.get(\"someInt\")",
+        "L79:60  unknown external result semantics unavailable · ((AvroSchema) (parsedSchema)).rawSchema()",
+        "L81:67  unknown external receiver state/result unresolved after visible calls · bytes.array()",
+        "L77:20  unknown external receiver state/result unresolved after visible calls · bytes.position()",
+        "L77:39  unknown external receiver state/result unresolved after visible calls · bytes.arrayOffset()",
+        "L76:20  unknown external receiver state/result unresolved after visible calls · bytes.limit()",
+        "L81:14  unknown external result semantics unavailable · reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+        "L73:5  unknown Java catch dispatch and implicit exceptions unresolved; normal try body only"
+      ]
+    },
+    {
+      "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:56:5  Assert.assertEquals(someAvroDatum.get(\"someLong\"), actual.get(\"someLong\"))",
+      "invocation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:52:28  new SchemaRegistryBasedAvroBytesDecoder(registry).parse(bb)",
+      "method": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:71  GenericRecord parse(ByteBuffer bytes)",
+      "paths": [
+        {
+          "conditions": [
+            "L79:23  requires true · parsedSchema instanceof AvroSchema"
+          ],
+          "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+          "context": [
+            "L80:34  value reader = new GenericDatumReader<>(schema)",
+            "L79:14  value schema = (parsedSchema instanceof AvroSchema) ? ((AvroSchema) (parsedSchema)).rawSchema() : null",
+            "L79:60  selected expression ((AvroSchema) (parsedSchema)).rawSchema()",
+            "L78:20  value parsedSchema = registry.getSchemaById(4321)",
+            "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:52:84  test argument bb is the argument here",
+            "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:48:21  input origin bb = ByteBuffer.allocate(bytes.length + 5).put(((byte) (0))).putInt(1234).put(bytes)",
+            "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:49:5  prior call on test argument (effect unknown) bb.rewind()",
+            "L77:11  value offset = bytes.position() + bytes.arrayOffset()",
+            "L76:11  value length = (bytes.limit() - 1) - 4",
+            "L74:7  on path normal completion · bytes.get()",
+            "L75:16  on path normal completion · bytes.getInt()"
+          ]
+        },
+        {
+          "conditions": [
+            "L79:23  requires false · parsedSchema instanceof AvroSchema"
+          ],
+          "outcome": "L81:7  returns reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+          "context": [
+            "L80:34  shared with path 1, context 1–2",
+            "L79:102  selected expression null",
+            "L78:20  shared with path 1, context 4–11"
+          ]
+        }
+      ],
+      "unknowns": [
+        "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:56:5  unknown observed accessor or conversion semantics unavailable · actual.get(\"someLong\")",
+        "L79:60  unknown external result semantics unavailable · ((AvroSchema) (parsedSchema)).rawSchema()",
+        "L81:67  unknown external receiver state/result unresolved after visible calls · bytes.array()",
+        "L77:20  unknown external receiver state/result unresolved after visible calls · bytes.position()",
+        "L77:39  unknown external receiver state/result unresolved after visible calls · bytes.arrayOffset()",
+        "L76:20  unknown external receiver state/result unresolved after visible calls · bytes.limit()",
+        "L81:14  unknown external result semantics unavailable · reader.read(null, DecoderFactory.get().binaryDecoder(bytes.array(), offset, length, null))",
+        "L73:5  unknown Java catch dispatch and implicit exceptions unresolved; normal try body only"
+      ]
+    }
+  ]
+}

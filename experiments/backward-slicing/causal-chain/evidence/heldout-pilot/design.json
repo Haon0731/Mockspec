@@ -1,0 +1,56 @@
+{
+  "design": "Paired base vs frozen v3. Three fresh attempts per arm per case. No outcome-dependent case or candidate replacement. Both arms see the same mask and CUT.",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "primary": "Pass all original scenarios and detect the single frozen target through an assertion or interaction verification. Keep invalid, missing, compile-failed and original-failing attempts in denominator.",
+  "secondary": "Compare reference interaction semantics, extra or missing verifications, and whether ordinary assertions detect the target by themselves.",
+  "cases": {
+    "netty": {
+      "case_id": "com.netflix.netty.common.CloseOnIdleStateHandlerTest#incrementCounterOnIdleStateEvent@9f103844",
+      "cut": "src/main/java/com/netflix/netty/common/CloseOnIdleStateHandler.java",
+      "slot_ids": [
+        "MOCK-STUB",
+        "VERIFY"
+      ],
+      "prompts": {
+        "base": "c7ff336654498f4068aa565cf4ff9204c63c4157e11118f5c2f9e11983bdf9b1",
+        "v3": "3923abf0facbd509eeba7995f719253050b181aabda604b4d061b208f2e0a89c"
+      },
+      "snapshot": "6d3c0c78b8e8b58e3abb7a4f740a647f76964bbce4e5486d939ee4f3541aeec3",
+      "selection": "Event delivered through a Netty pipeline, observable counter and channel state.",
+      "target": "Duplicate counter.increment; either visible invocationCount or a matching times(1) verification can detect it."
+    },
+    "druid": {
+      "case_id": "org.apache.druid.data.input.avro.SchemaRegistryBasedAvroBytesDecoderTest#testParse@99198c02",
+      "cut": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java",
+      "slot_ids": [
+        "MOCK-STUB",
+        "VERIFY"
+      ],
+      "prompts": {
+        "base": "76b16ff130327335b5daca60086eeeaaa1236941ae962d3791288242e59f365d",
+        "v3": "8ed0d577050bf271defd4ca55f1c6fbbed07527a798a7383af2927fb669000f4"
+      },
+      "snapshot": "e8dabd94929cdcb8e12fb5cd9b37495a9c697a7d3672f999872ed9f58d8125e0",
+      "selection": "Schema ID read from a byte buffer feeds external schema lookup and decoded result fields.",
+      "target": "Duplicate registry.getSchemaById(id); check one lookup with ID 1234."
+    },
+    "flask": {
+      "case_id": "flask_309",
+      "cut": "src/src/flask/ctx.py",
+      "slot_ids": [
+        "mock_stub_001",
+        "mock_stub_002",
+        "mock_stub_003",
+        "verify_001"
+      ],
+      "prompts": {
+        "base": "1a3548d98e58df0de6e2b369534a48795518e20033fd686d994781d7a27f2dcc",
+        "v3": "7397d3997b0f4de093aeac6545df27898b32aab86eea8c1a437c5a340794b2b5"
+      },
+      "snapshot": "8a1644000c6b5b642c5edb1f97d04647e4481c09d60848d74a88bdf60c3089d9",
+      "selection": "Context state selects callback registration or RuntimeError.",
+      "target": "Duplicate _cv_app.get(None); check one lookup, with None, across scenarios."
+    }
+  }
+}

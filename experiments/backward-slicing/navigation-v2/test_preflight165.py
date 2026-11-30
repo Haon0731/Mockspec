@@ -167,3 +167,41 @@ def test_visible_java_test_type_resolves_same_package_candidate() -> None:
 def test_unsupported_language_is_rejected() -> None:
     with pytest.raises(ValueError, match="unsupported"):
         preflight.response_contract("kotlin")
+
+
+@pytest.mark.parametrize("body", [
+    "answer = 42",
+    "def inner():\n    with lock:\n        if ready:\n            run()\n\ninner()",
+    "with lock:\n    run()\n\nfinish()",
+])
+def test_python_common_slot_margin_preserves_nesting(body: str) -> None:
+    import textwrap
+    masked = "def test_x():\n    # === PY-SLOT-START:s ===\n    # === PY-SLOT-END:s ===\n"
+    actual = preflight.inject_candidate(masked, {"s": textwrap.indent(body, "        ")}, "python")
+    assert textwrap.indent(body, "    ") + "\n" in actual
+    compile(actual, "<test>", "exec")
+
+
+@pytest.mark.parametrize("prefix", ["", "r", "f"])
+def test_slot_alignment_preserves_multiline_string_token(prefix: str) -> None:
+    masked = "def test_x():\n    if True:\n        # === PY-SLOT-START:s ===\n        # === PY-SLOT-END:s ===\n"
+    literal = prefix + "'''first\n  second\n\n third\n  '''"
+    actual = preflight.inject_candidate(masked, {"s": "    value = " + literal + "\n    return value"}, "python")
+    assert "        value = " + literal + "\n        return value" in actual
+    compile(actual, "<test>", "exec")
+
+
+def test_java_does_not_normalize_common_margin() -> None:
+    masked = "  // === VERIFY-START ===\n  // === VERIFY-END ===\n"
+    fragment = "        verify(one);\n        verify(two);"
+    assert preflight.inject_candidate(masked, {"VERIFY": fragment}, "java") == masked.replace(
+        "  // === VERIFY-END", fragment + "\n  // === VERIFY-END"
+    )
+
+
+def test_slot_containing_a_backslash_continued_string_preserves_literal() -> None:
+    masked = "def test_x():\n    # === PY-SLOT-START:s ===\n    # === PY-SLOT-END:s ===\n"
+    literal = '"left' + chr(92) + '\n  right"'
+    actual = preflight.inject_candidate(masked, {"s": "    return " + literal}, "python")
+    assert "    return " + literal + "\n" in actual
+    compile(actual, "<test>", "exec")

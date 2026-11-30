@@ -10,10 +10,13 @@ from __future__ import annotations
 import argparse
 import ast
 import hashlib
+import io
 import json
 from pathlib import Path
+from os.path import commonprefix
 import posixpath
 import re
+import tokenize
 from typing import Any
 
 from mock_spec.adapters.frozen_dataset import FrozenDataset
@@ -65,7 +68,7 @@ def build_prompt(
     language: str,
     masked_test: dict[str, Any],
     permitted_cut_sources: list[dict[str, Any]],
-    navigation_view: dict[str, Any] | None,
+    navigation_view: dict[str, Any] | str | None,
     slot_ids: list[str],
 ) -> tuple[str, dict[str, int]]:
     """Build one arm while exposing exact component byte counts."""
@@ -77,11 +80,10 @@ def build_prompt(
         "permitted_cut_sources": permitted_cut_sources,
         "slot_ids": slot_ids,
     }
-    navigation = navigation_view if navigation_view is not None else None
     parts = {
         "instruction": instruction,
         "payload": _encode(payload),
-        "navigation": _encode(navigation),
+        "navigation": navigation_view if isinstance(navigation_view, str) else _encode(navigation_view),
     }
     prompt = (
         parts["instruction"]
@@ -107,6 +109,38 @@ def parse_fenced_candidate(
     if match is None or "```" in match.group(1):
         raise ValueError("response must contain exactly one text code block")
     return parse_tagged_slots(match.group(1) + "\n", slot_ids)
+
+
+def _align_python_slot(source: str, indent: str) -> str:
+    lines = source.split("\n")
+    literal_rows: set[int] = set()
+    # Parentheses suppress indentation tokens while scanning a fragment. Row 2
+    # in the scanner is the first physical row of the original slot.
+    stream = io.StringIO("(\n" + source + "\n)\n").readline
+    literal_starts: list[int] = []
+    try:
+        for token in tokenize.generate_tokens(stream):
+            kind = tokenize.tok_name[token.type]
+            if kind in {"FSTRING_START", "TSTRING_START"}:
+                literal_starts.append(token.start[0])
+            elif kind in {"FSTRING_END", "TSTRING_END"}:
+                literal_rows.update(range(literal_starts.pop() - 1, token.end[0] - 1))
+            elif token.type == tokenize.STRING:
+                literal_rows.update(range(token.start[0] - 1, token.end[0] - 1))
+    except (tokenize.TokenError, SyntaxError):
+        # Preserve a malformed fragment for the evaluator, including any
+        # unterminated literal whose boundaries the scanner could not establish.
+        return source
+    prefixes = [
+        line[:len(line) - len(line.lstrip(" \t"))]
+        for index, line in enumerate(lines)
+        if index not in literal_rows and line.strip()
+    ]
+    margin = len(commonprefix(prefixes))
+    return "\n".join(
+        indent + line[margin:] if index not in literal_rows and line.strip() else line
+        for index, line in enumerate(lines)
+    )
 
 
 def inject_candidate(
@@ -146,10 +180,7 @@ def inject_candidate(
         source = slots[slot]
         if source:
             if language == "python":
-                source = "\n".join(
-                    match.group("indent") + part if part else part
-                    for part in source.split("\n")
-                )
+                source = _align_python_slot(source, match.group("indent"))
             output.append(source + "\n")
         output.append(lines[position])
         position += 1

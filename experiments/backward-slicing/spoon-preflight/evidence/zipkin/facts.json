@@ -1,0 +1,195 @@
+{
+  "entries": [
+    {
+      "line": 41,
+      "method": "getKeyspaceMetadata",
+      "candidate_calls": []
+    }
+  ],
+  "observations": [
+    {
+      "line": 41,
+      "assertion": "assertThrows",
+      "expression": "assertThrows(RuntimeException.class, () -> Schema.getKeyspaceMetadata(session, \"zipkin2\"))",
+      "paths": [
+        {
+          "entry": 41,
+          "fact_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        },
+        {
+          "entry": 41,
+          "fact_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      ]
+    },
+    {
+      "line": 42,
+      "assertion": "assertEquals",
+      "expression": "assertEquals(\"Node 22222222-2222-2222-2222-222222222222 is running Cassandra 3.11.2, but minimum version is 3.11.3\", ex.getMessage())",
+      "paths": [
+        {
+          "entry": 41,
+          "fact_ids": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ]
+        }
+      ]
+    }
+  ],
+  "case_id": "zipkin2.storage.cassandra.SchemaTest#getKeyspaceMetadata_failsWhenOneVersionLessThan3_11_3@9674c46f",
+  "source": "src/main/java/zipkin2/storage/cassandra/Schema.java",
+  "test": "src/test/java/zipkin2/storage/cassandra/SchemaTest.java",
+  "snapshot_id": "93ec03acdbfffdf088e2677ec2439a7dfc5fff8d6dc85973669e6875d5e263a4",
+  "base_sha256": "1790aaceaf345e26962e020a6620718400aa470c7e7ad5af4fd929aa1ce9e641",
+  "prompt_sha256": "aa7efd872bdebc6cf6a60c0d875425bef26fc44f1e0499f56283b692f1c03767",
+  "prompt_equals_base": false,
+  "brief_bytes": 1489,
+  "fact_table": [
+    [
+      "call",
+      93,
+      "session.getMetadata()"
+    ],
+    [
+      "bind",
+      93,
+      "metadata = session.getMetadata()"
+    ],
+    [
+      "call",
+      94,
+      "metadata.getNodes()"
+    ],
+    [
+      "call",
+      94,
+      "metadata.getNodes().entrySet()"
+    ],
+    [
+      "iteration",
+      94,
+      "entry in metadata.getNodes().entrySet()"
+    ],
+    [
+      "call",
+      95,
+      "entry.getValue()"
+    ],
+    [
+      "call",
+      95,
+      "entry.getValue().getCassandraVersion()"
+    ],
+    [
+      "bind",
+      95,
+      "version = entry.getValue().getCassandraVersion()"
+    ],
+    [
+      "guard",
+      96,
+      "true version == null"
+    ],
+    [
+      "call",
+      96,
+      "entry.getValue()"
+    ],
+    [
+      "throw",
+      96,
+      "new RuntimeException(\"node had no version: \" + entry.getValue())"
+    ],
+    [
+      "guard",
+      96,
+      "false version == null"
+    ],
+    [
+      "call",
+      97,
+      "Version.parse(\"3.11.3\")"
+    ],
+    [
+      "call",
+      97,
+      "Version.parse(\"3.11.3\").compareTo(version)"
+    ],
+    [
+      "guard",
+      97,
+      "true Version.parse(\"3.11.3\").compareTo(version) > 0"
+    ],
+    [
+      "call",
+      100,
+      "entry.getKey()"
+    ],
+    [
+      "call",
+      100,
+      "entry.getValue()"
+    ],
+    [
+      "call",
+      100,
+      "entry.getValue().getCassandraVersion()"
+    ],
+    [
+      "call",
+      98,
+      "String.format(\"Node %s is running Cassandra %s, but minimum version is 3.11.3\", entry.getKey(), entry.getValue().getCassandraVersion())"
+    ],
+    [
+      "throw",
+      98,
+      "new RuntimeException(String.format(\"Node %s is running Cassandra %s, but minimum version is 3.11.3\", entry.getKey(), entry.getValue().getCassandraVersion()))"
+    ]
+  ]
+}

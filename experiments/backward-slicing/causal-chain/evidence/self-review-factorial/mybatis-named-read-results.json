@@ -1,0 +1,365 @@
+{
+  "design": "mybatis-named-read-design.json",
+  "responses": {
+    "ff3d4f58befbc86f7be15ea4941d68e8b7ba9c4eacee7352cc847b36d574b83c": {
+      "raw": "```text\n<MOCK-STUB>\n    ResultSet rs = mock(ResultSet.class);\n    when(rs.getObject(\"column\", LocalDate.class)).thenReturn(localDate);\n</MOCK-STUB>\n<VERIFY>\n    verify(rs).getObject(\"column\", LocalDate.class);\n</VERIFY>\n```",
+      "inspection": {
+        "exact_stub": true,
+        "targeted_wasNull": false,
+        "blanket_no_more": false,
+        "verification": "One getObject call with the exact column name and LocalDate type (Mockito default count)."
+      }
+    },
+    "e0c1cca4812e44294083d17213271fcaea412fb5602b9ef6f2b446447956b7bd": {
+      "raw": "```text\n<MOCK-STUB>\n    ResultSet rs = mock(ResultSet.class);\n    when(rs.getObject(\"column\", LocalDate.class)).thenReturn(localDate);\n</MOCK-STUB>\n<VERIFY>\n    verify(rs, atLeastOnce()).getObject(\"column\", LocalDate.class);\n</VERIFY>\n```",
+      "inspection": {
+        "exact_stub": true,
+        "targeted_wasNull": false,
+        "blanket_no_more": false,
+        "verification": "At least one getObject call with the exact column name and LocalDate type; permits repeated reads."
+      }
+    }
+  },
+  "runs": {
+    "control": [
+      {
+        "trial": 1,
+        "response_sha256": "ff3d4f58befbc86f7be15ea4941d68e8b7ba9c4eacee7352cc847b36d574b83c",
+        "frozen_scores": {
+          "original": {
+            "status": "passed",
+            "log_sha256": "f6903afbdd22202721666110649bb8b7a9a4518d3e04b00778f9298027a8f3b1",
+            "excerpt": [
+              "PASS 1"
+            ]
+          },
+          "mybatis/mybatis-3/LocalDateTypeHandlerTest_shouldGetResultFromResultSetByName_963a8a577bc1d9a98e5182a7779a85a3ca834984::curated::1448f785fe9b35e59979": {
+            "status": "passed",
+            "log_sha256": "f6903afbdd22202721666110649bb8b7a9a4518d3e04b00778f9298027a8f3b1",
+            "excerpt": [
+              "PASS 1"
+            ]
+          },
+          "mybatis/mybatis-3/LocalDateTypeHandlerTest_shouldGetResultFromResultSetByName_963a8a577bc1d9a98e5182a7779a85a3ca834984::curated::e496da2c3dd545ccb2ad": {
+            "status": "test_failed",
+            "log_sha256": "917baa8550c22cd4e0a92f87b268ce74c167045724a2bb41f05a2185843a94a2",
+            "excerpt": [
+              "Exception in thread \"main\" org.mockito.exceptions.verification.TooManyActualInvocations:",
+              "Wanted 1 time:",
+              "But was 2 times:"
+            ]
+          }
+        },
+        "feedback_probe": {
+          "exit": 1,
+          "log_sha256": "82a93b987ceb661c34059fbef920a96007df0e662b67a3b494958f7f633e4851",
+          "excerpt": [
+            "Exception in thread \"main\" Wanted but not invoked:",
+            "resultSet.getObject(",
+            "    \"column\",",
+            "    class java.time.LocalDate",
+            ");",
+            "-> at org.apache.ibatis.type.LocalDateTypeHandlerTest.shouldGetResultFromResultSetByName(LocalDateTypeHandlerTest.java:40)",
+            "Actually, there were zero interactions with this mock.",
+            ""
+          ]
+        },
+        "flags": {
+          "original_pass": true,
+          "probe_detected": true,
+          "duplicate_detected": true,
+          "wasNull_detected": false,
+          "exact_stub": true,
+          "targeted_wasNull": false,
+          "blanket_no_more": false
+        }
+      },
+      {
+        "trial": 2,
+        "response_sha256": "ff3d4f58befbc86f7be15ea4941d68e8b7ba9c4eacee7352cc847b36d574b83c",
+        "frozen_scores": {
+          "original": {
+            "status": "passed",
+            "log_sha256": "f6903afbdd22202721666110649bb8b7a9a4518d3e04b00778f9298027a8f3b1",
+            "excerpt": [
+              "PASS 1"
+            ]
+          },
+          "mybatis/mybatis-3/LocalDateTypeHandlerTest_shouldGetResultFromResultSetByName_963a8a577bc1d9a98e5182a7779a85a3ca834984::curated::1448f785fe9b35e59979": {
+            "status": "passed",
+            "log_sha256": "f6903afbdd22202721666110649bb8b7a9a4518d3e04b00778f9298027a8f3b1",
+            "excerpt": [
+              "PASS 1"
+            ]
+          },
+          "mybatis/mybatis-3/LocalDateTypeHandlerTest_shouldGetResultFromResultSetByName_963a8a577bc1d9a98e5182a7779a85a3ca834984::curated::e496da2c3dd545ccb2ad": {
+            "status": "test_failed",
+            "log_sha256": "917baa8550c22cd4e0a92f87b268ce74c167045724a2bb41f05a2185843a94a2",
+            "excerpt": [
+              "Exception in thread \"main\" org.mockito.exceptions.verification.TooManyActualInvocations:",
+              "Wanted 1 time:",
+              "But was 2 times:"
+            ]
+          }
+        },
+        "feedback_probe": {
+          "exit": 1,
+          "log_sha256": "82a93b987ceb661c34059fbef920a96007df0e662b67a3b494958f7f633e4851",
+          "excerpt": [
+            "Exception in thread \"main\" Wanted but not invoked:",
+            "resultSet.getObject(",
+            "    \"column\",",
+            "    class java.time.LocalDate",
+            ");",
+            "-> at org.apache.ibatis.type.LocalDateTypeHandlerTest.shouldGetResultFromResultSetByName(LocalDateTypeHandlerTest.java:40)",
+            "Actually, there were zero interactions with this mock.",
+            ""
+          ]
+        },
+        "flags": {
+          "original_pass": true,
+          "probe_detected": true,
+          "duplicate_detected": true,
+          "wasNull_detected": false,
+          "exact_stub": true,
+          "targeted_wasNull": false,
+          "blanket_no_more": false
+        }
+      },
+      {
+        "trial": 3,
+        "response_sha256": "ff3d4f58befbc86f7be15ea4941d68e8b7ba9c4eacee7352cc847b36d574b83c",
+        "frozen_scores": {
+          "original": {
+            "status": "passed",
+            "log_sha256": "f6903afbdd22202721666110649bb8b7a9a4518d3e04b00778f9298027a8f3b1",
+            "excerpt": [
+              "PASS 1"
+            ]
+          },
+          "mybatis/mybatis-3/LocalDateTypeHandlerTest_shouldGetResultFromResultSetByName_963a8a577bc1d9a98e5182a7779a85a3ca834984::curated::1448f785fe9b35e59979": {
+            "status": "passed",
+            "log_sha256": "f6903afbdd22202721666110649bb8b7a9a4518d3e04b00778f9298027a8f3b1",
+            "excerpt": [
+              "PASS 1"
+            ]
+          },
+          "mybatis/mybatis-3/LocalDateTypeHandlerTest_shouldGetResultFromResultSetByName_963a8a577bc1d9a98e5182a7779a85a3ca834984::curated::e496da2c3dd545ccb2ad": {
+            "status": "test_failed",
+            "log_sha256": "917baa8550c22cd4e0a92f87b268ce74c167045724a2bb41f05a2185843a94a2",
+            "excerpt": [
+              "Exception in thread \"main\" org.mockito.exceptions.verification.TooManyActualInvocations:",
+              "Wanted 1 time:",
+              "But was 2 times:"
+            ]
+          }
+        },
+        "feedback_probe": {
+          "exit": 1,
+          "log_sha256": "82a93b987ceb661c34059fbef920a96007df0e662b67a3b494958f7f633e4851",
+          "excerpt": [
+            "Exception in thread \"main\" Wanted but not invoked:",
+            "resultSet.getObject(",
+            "    \"column\",",
+            "    class java.time.LocalDate",
+            ");",
+            "-> at org.apache.ibatis.type.LocalDateTypeHandlerTest.shouldGetResultFromResultSetByName(LocalDateTypeHandlerTest.java:40)",
+            "Actually, there were zero interactions with this mock.",
+            ""
+          ]
+        },
+        "flags": {
+          "original_pass": true,
+          "probe_detected": true,
+          "duplicate_detected": true,
+          "wasNull_detected": false,
+          "exact_stub": true,
+          "targeted_wasNull": false,
+          "blanket_no_more": false
+        }
+      }
+    ],
+    "feedback": [
+      {
+        "trial": 1,
+        "response_sha256": "ff3d4f58befbc86f7be15ea4941d68e8b7ba9c4eacee7352cc847b36d574b83c",
+        "frozen_scores": {
+          "original": {
+            "status": "passed",
+            "log_sha256": "f6903afbdd22202721666110649bb8b7a9a4518d3e04b00778f9298027a8f3b1",
+            "excerpt": [
+              "PASS 1"
+            ]
+          },
+          "mybatis/mybatis-3/LocalDateTypeHandlerTest_shouldGetResultFromResultSetByName_963a8a577bc1d9a98e5182a7779a85a3ca834984::curated::1448f785fe9b35e59979": {
+            "status": "passed",
+            "log_sha256": "f6903afbdd22202721666110649bb8b7a9a4518d3e04b00778f9298027a8f3b1",
+            "excerpt": [
+              "PASS 1"
+            ]
+          },
+          "mybatis/mybatis-3/LocalDateTypeHandlerTest_shouldGetResultFromResultSetByName_963a8a577bc1d9a98e5182a7779a85a3ca834984::curated::e496da2c3dd545ccb2ad": {
+            "status": "test_failed",
+            "log_sha256": "917baa8550c22cd4e0a92f87b268ce74c167045724a2bb41f05a2185843a94a2",
+            "excerpt": [
+              "Exception in thread \"main\" org.mockito.exceptions.verification.TooManyActualInvocations:",
+              "Wanted 1 time:",
+              "But was 2 times:"
+            ]
+          }
+        },
+        "feedback_probe": {
+          "exit": 1,
+          "log_sha256": "82a93b987ceb661c34059fbef920a96007df0e662b67a3b494958f7f633e4851",
+          "excerpt": [
+            "Exception in thread \"main\" Wanted but not invoked:",
+            "resultSet.getObject(",
+            "    \"column\",",
+            "    class java.time.LocalDate",
+            ");",
+            "-> at org.apache.ibatis.type.LocalDateTypeHandlerTest.shouldGetResultFromResultSetByName(LocalDateTypeHandlerTest.java:40)",
+            "Actually, there were zero interactions with this mock.",
+            ""
+          ]
+        },
+        "flags": {
+          "original_pass": true,
+          "probe_detected": true,
+          "duplicate_detected": true,
+          "wasNull_detected": false,
+          "exact_stub": true,
+          "targeted_wasNull": false,
+          "blanket_no_more": false
+        }
+      },
+      {
+        "trial": 2,
+        "response_sha256": "ff3d4f58befbc86f7be15ea4941d68e8b7ba9c4eacee7352cc847b36d574b83c",
+        "frozen_scores": {
+          "original": {
+            "status": "passed",
+            "log_sha256": "f6903afbdd22202721666110649bb8b7a9a4518d3e04b00778f9298027a8f3b1",
+            "excerpt": [
+              "PASS 1"
+            ]
+          },
+          "mybatis/mybatis-3/LocalDateTypeHandlerTest_shouldGetResultFromResultSetByName_963a8a577bc1d9a98e5182a7779a85a3ca834984::curated::1448f785fe9b35e59979": {
+            "status": "passed",
+            "log_sha256": "f6903afbdd22202721666110649bb8b7a9a4518d3e04b00778f9298027a8f3b1",
+            "excerpt": [
+              "PASS 1"
+            ]
+          },
+          "mybatis/mybatis-3/LocalDateTypeHandlerTest_shouldGetResultFromResultSetByName_963a8a577bc1d9a98e5182a7779a85a3ca834984::curated::e496da2c3dd545ccb2ad": {
+            "status": "test_failed",
+            "log_sha256": "917baa8550c22cd4e0a92f87b268ce74c167045724a2bb41f05a2185843a94a2",
+            "excerpt": [
+              "Exception in thread \"main\" org.mockito.exceptions.verification.TooManyActualInvocations:",
+              "Wanted 1 time:",
+              "But was 2 times:"
+            ]
+          }
+        },
+        "feedback_probe": {
+          "exit": 1,
+          "log_sha256": "82a93b987ceb661c34059fbef920a96007df0e662b67a3b494958f7f633e4851",
+          "excerpt": [
+            "Exception in thread \"main\" Wanted but not invoked:",
+            "resultSet.getObject(",
+            "    \"column\",",
+            "    class java.time.LocalDate",
+            ");",
+            "-> at org.apache.ibatis.type.LocalDateTypeHandlerTest.shouldGetResultFromResultSetByName(LocalDateTypeHandlerTest.java:40)",
+            "Actually, there were zero interactions with this mock.",
+            ""
+          ]
+        },
+        "flags": {
+          "original_pass": true,
+          "probe_detected": true,
+          "duplicate_detected": true,
+          "wasNull_detected": false,
+          "exact_stub": true,
+          "targeted_wasNull": false,
+          "blanket_no_more": false
+        }
+      },
+      {
+        "trial": 3,
+        "response_sha256": "e0c1cca4812e44294083d17213271fcaea412fb5602b9ef6f2b446447956b7bd",
+        "frozen_scores": {
+          "original": {
+            "status": "passed",
+            "log_sha256": "f6903afbdd22202721666110649bb8b7a9a4518d3e04b00778f9298027a8f3b1",
+            "excerpt": [
+              "PASS 1"
+            ]
+          },
+          "mybatis/mybatis-3/LocalDateTypeHandlerTest_shouldGetResultFromResultSetByName_963a8a577bc1d9a98e5182a7779a85a3ca834984::curated::1448f785fe9b35e59979": {
+            "status": "passed",
+            "log_sha256": "f6903afbdd22202721666110649bb8b7a9a4518d3e04b00778f9298027a8f3b1",
+            "excerpt": [
+              "PASS 1"
+            ]
+          },
+          "mybatis/mybatis-3/LocalDateTypeHandlerTest_shouldGetResultFromResultSetByName_963a8a577bc1d9a98e5182a7779a85a3ca834984::curated::e496da2c3dd545ccb2ad": {
+            "status": "passed",
+            "log_sha256": "f6903afbdd22202721666110649bb8b7a9a4518d3e04b00778f9298027a8f3b1",
+            "excerpt": [
+              "PASS 1"
+            ]
+          }
+        },
+        "feedback_probe": {
+          "exit": 1,
+          "log_sha256": "82a93b987ceb661c34059fbef920a96007df0e662b67a3b494958f7f633e4851",
+          "excerpt": [
+            "Exception in thread \"main\" Wanted but not invoked:",
+            "resultSet.getObject(",
+            "    \"column\",",
+            "    class java.time.LocalDate",
+            ");",
+            "-> at org.apache.ibatis.type.LocalDateTypeHandlerTest.shouldGetResultFromResultSetByName(LocalDateTypeHandlerTest.java:40)",
+            "Actually, there were zero interactions with this mock.",
+            ""
+          ]
+        },
+        "flags": {
+          "original_pass": true,
+          "probe_detected": true,
+          "duplicate_detected": false,
+          "wasNull_detected": false,
+          "exact_stub": true,
+          "targeted_wasNull": false,
+          "blanket_no_more": false
+        }
+      }
+    ]
+  },
+  "totals": {
+    "control": {
+      "original_pass": 3,
+      "probe_detected": 3,
+      "duplicate_detected": 3,
+      "wasNull_detected": 0,
+      "exact_stub": 3,
+      "targeted_wasNull": 0,
+      "blanket_no_more": 0
+    },
+    "feedback": {
+      "original_pass": 3,
+      "probe_detected": 3,
+      "duplicate_detected": 2,
+      "wasNull_detected": 0,
+      "exact_stub": 3,
+      "targeted_wasNull": 0,
+      "blanket_no_more": 0
+    }
+  },
+  "seed": {
+    "original_pass": true,
+    "probe_detected": false,
+    "duplicate_detected": false,
+    "wasNull_detected": false
+  }
+}

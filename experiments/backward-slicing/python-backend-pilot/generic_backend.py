@@ -120,7 +120,8 @@ def loader_facts(sources: list[dict[str, Any]], selection: dict[str, Any],
     for statement in target.body:
         visitor.visit(statement)
     target_nodes = visitor.nodes
-    facts = []
+    facts = [row for row in selection.get("fixed_line_call_facts", [])
+             if target.lineno <= row[0] <= target.end_lineno]
     for binding in selection.get("dynamic_loader_bindings", []):
         if binding["status"] != "resolved":
             continue
@@ -626,7 +627,7 @@ def execute(entry: dict[str, Any], registry_root: Path, output: Path, codeql: Pa
                         for row in sources],
             "implementation_sha256": {str(path.relative_to(ROOT)): sha256_bytes(path.read_bytes())
                                       for path in (Path(__file__), QUERY, HERE.parent / "source_selection.py",
-                                                   HERE.parent / "criteria.py")},
+                                                   HERE.parent / "fixed_line_loader.py", HERE.parent / "criteria.py")},
         })
         test_source = next(row for row in selected if row["source_id"] == "test")
         entry_evidence["input_prepared"] = True

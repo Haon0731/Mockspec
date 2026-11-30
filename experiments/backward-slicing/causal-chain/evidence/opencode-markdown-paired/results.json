@@ -1,0 +1,520 @@
+{
+  "model": "deepseek-v4-pro",
+  "frame": "OpenCode",
+  "opencode_version": "1.19.6",
+  "opencode_binary_sha256": "aab0a58cd7fc5a1f17495b76c08e79989d331653d8b63156aca2f6e9e36d1173",
+  "timeout_seconds_per_task": 300,
+  "workers": 1,
+  "protocol": "developer_realistic_workspace_v1",
+  "docker_image": "stubtester-feedback-java-agent:11",
+  "image_id": "sha256:7268546607aefcf0ab62e58f9b58d9c890d7f3b50bd0bec1231314cbb357bd36",
+  "workspace_network": "none",
+  "inventory_revision": "e8ed1a717304ae6437602a4da6389aae46d96f4a805bc140883d0a626742811f",
+  "admitted_generation_tasks": 8,
+  "generation_order": [
+    "zipkin/base",
+    "zipkin/mockspec",
+    "apollo/mockspec",
+    "apollo/base",
+    "druid/base",
+    "druid/mockspec",
+    "jib/mockspec",
+    "jib/base"
+  ],
+  "gate_fallback_no_generation": [
+    "netty",
+    "mybatis"
+  ],
+  "runner_sha256": "5e5c95362d2e9a248c9c449122572ecb0d7738173ceba77a9afff09a6a9fffea",
+  "broker_sha256": "c5d5f15158161036782b90fa232402567b5fdde3f3156269f09d1415fb89f1a9",
+  "runtime_notes": "Local migration copy of Stub-Tester OpenCode direct-provider runner; compatible protocol, not a byte-identical historical toolchain. Druid and Jib missing jars restored in temporary workspaces only, against frozen hashes. Credentials supplied by process environment.",
+  "token_unit": "Sum of unique OpenCode step_finish.part.tokens, including cache reads and reasoning. This is event-reported usage, not invoiced amounts.",
+  "records": {
+    "zipkin": {
+      "case_id": "zipkin2.storage.cassandra.SchemaTest#getKeyspaceMetadata_failsWhenOneVersionLessThan3_11_3@9674c46f",
+      "snapshot": "93ec03acdbfffdf088e2677ec2439a7dfc5fff8d6dc85973669e6875d5e263a4",
+      "reference_test_sha256": "90787f0ecdb545b1b957a0c96d285eed0fdef00a056e390ca31840d5179b3bab",
+      "arms": {
+        "base": {
+          "run": {
+            "state": "returned",
+            "seconds": 125.6,
+            "slot_bytes": {
+              "mock_stub.txt": 416,
+              "verify.txt": 37
+            }
+          },
+          "test": {
+            "original": {
+              "code": 0,
+              "markers": []
+            },
+            "witness": {
+              "code": 0,
+              "markers": [
+                "MOCKSPEC_WITNESS L98 key=22222222-2222-2222-2222-222222222222 version=3.11.2"
+              ]
+            }
+          },
+          "tokens": {
+            "input": 16042,
+            "output": 984,
+            "reasoning": 8714,
+            "total": 149388,
+            "cache_read": 123648,
+            "cache_write": 0
+          },
+          "step_finishes": 9,
+          "step_starts": 9,
+          "last_reason": "stop",
+          "provider_errors": [],
+          "task_sha256": "0578c1ce9ac200814f802fbcc15928f748ac49b1196eaf3e1dc9b38f6193c455",
+          "slots": {
+            "mock_stub.txt": "Node node1 = mock(Node.class);\n    Node node2 = mock(Node.class);\n    when(node1.getCassandraVersion()).thenReturn(Version.parse(\"3.11.3\"));\n    when(node2.getCassandraVersion()).thenReturn(Version.parse(\"3.11.2\"));\n\n    Metadata metadata = mock(Metadata.class);\n    when(metadata.getNodes()).thenReturn(nodes);\n\n    CqlSession session = mock(CqlSession.class);\n    when(session.getMetadata()).thenReturn(metadata);\n",
+            "verify.txt": "verify(node1).getCassandraVersion();\n"
+          },
+          "static_validation": [
+            0
+          ],
+          "feedback_returncodes": [
+            0
+          ],
+          "submit_command": true,
+          "writes": [
+            "mock_stub.txt",
+            "verify.txt"
+          ],
+          "original_log_sha256": "699547d8c2d4e3942537c8ff700fbf557b92b650f7635eb83487256750bb9b50",
+          "witness_log_sha256": "b0be54a5f8920055b83f356e28f336cd9a22d0e7fb4055390c097a811d2ae624",
+          "native_events_sha256": "b6cf4bf47df290f2391e1c52acdfba2f078a9c4e948bdceb8ea3eacd3d95d26b"
+        },
+        "mockspec": {
+          "run": {
+            "state": "returned",
+            "seconds": 129.7,
+            "slot_bytes": {
+              "mock_stub.txt": 415,
+              "verify.txt": 63
+            }
+          },
+          "test": {
+            "original": {
+              "code": 0,
+              "markers": []
+            },
+            "witness": {
+              "code": 0,
+              "markers": [
+                "MOCKSPEC_WITNESS L98 key=22222222-2222-2222-2222-222222222222 version=3.11.2"
+              ]
+            }
+          },
+          "tokens": {
+            "input": 19449,
+            "output": 1231,
+            "reasoning": 8034,
+            "total": 167466,
+            "cache_read": 138752,
+            "cache_write": 0
+          },
+          "step_finishes": 11,
+          "step_starts": 11,
+          "last_reason": "stop",
+          "provider_errors": [],
+          "task_sha256": "4d4000d4087f53e47016608052b0593a6874d836d2a84fcad01395c6f02f581b",
+          "slots": {
+            "mock_stub.txt": "Node node1 = mock(Node.class);\n    when(node1.getCassandraVersion()).thenReturn(Version.parse(\"3.11.3\"));\n\n    Node node2 = mock(Node.class);\n    when(node2.getCassandraVersion()).thenReturn(Version.parse(\"3.11.2\"));\n\n    CqlSession session = mock(CqlSession.class);\n    Metadata metadata = mock(Metadata.class);\n    when(session.getMetadata()).thenReturn(metadata);\n    when(metadata.getNodes()).thenReturn(nodes);",
+            "verify.txt": "verify(session).getMetadata();\n    verify(metadata).getNodes();"
+          },
+          "static_validation": [
+            0
+          ],
+          "feedback_returncodes": [
+            0
+          ],
+          "submit_command": true,
+          "writes": [
+            "mock_stub.txt",
+            "verify.txt"
+          ],
+          "original_log_sha256": "3793ebf371fa04062233c4c4a1f23257da7fa98fb977f48ee5b941d4f9456c8d",
+          "witness_log_sha256": "4315be6b7a8a4ed1bb10bd037614934850256f34cf1bf8e59ab86d658258ddd3",
+          "native_events_sha256": "331755d40bf99a02f67d6a6af958800a0b0e0abcbfcf19bd3f07d1b79ebf0978"
+        }
+      }
+    },
+    "apollo": {
+      "case_id": "com.ctrip.framework.apollo.configservice.controller.ConfigFileControllerTest#testQueryConfigWithGrayRelease@67a78efb",
+      "snapshot": "1b7cb859c4c025b3505a499a8286fe282c24130da3c021e69dde9bfe2d0430f5",
+      "reference_test_sha256": "429ed5e9a3411668c671772190e000b414986f475261807da72680e74332c073",
+      "arms": {
+        "base": {
+          "run": {
+            "state": "returned",
+            "seconds": 122.0,
+            "slot_bytes": {
+              "mock_stub.txt": 1238,
+              "verify.txt": 539
+            }
+          },
+          "test": {
+            "original": {
+              "code": 0,
+              "markers": []
+            },
+            "witness": {
+              "code": 0,
+              "markers": [
+                "MOCKSPEC_WITNESS L186",
+                "MOCKSPEC_WITNESS L162",
+                "MOCKSPEC_WITNESS L186",
+                "MOCKSPEC_WITNESS L162"
+              ]
+            }
+          },
+          "tokens": {
+            "input": 22598,
+            "output": 1978,
+            "reasoning": 7529,
+            "total": 287849,
+            "cache_read": 255744,
+            "cache_write": 0
+          },
+          "step_finishes": 13,
+          "step_starts": 13,
+          "last_reason": "stop",
+          "provider_errors": [],
+          "task_sha256": "367e26985b6cc8bac6a511fe9c629224aa1c1b29e97f47b51f783166e0e20d6e",
+          "slots": {
+            "mock_stub.txt": "ConfigController configController = mock(ConfigController.class);\n    NamespaceUtil namespaceUtil = mock(NamespaceUtil.class);\n    WatchKeysUtil watchKeysUtil = mock(WatchKeysUtil.class);\n    GrayReleaseRulesHolder grayReleaseRulesHolder = mock(GrayReleaseRulesHolder.class);\n    HttpServletRequest someRequest = mock(HttpServletRequest.class);\n    HttpServletResponse someResponse = mock(HttpServletResponse.class);\n\n    when(namespaceUtil.filterNamespaceName(someNamespace)).thenReturn(someNamespace);\n    when(namespaceUtil.normalizeNamespace(someAppId, someNamespace)).thenReturn(someNamespace);\n    when(grayReleaseRulesHolder.hasGrayReleaseRule(someAppId, someClientIp, someNamespace))\n        .thenReturn(true);\n\n    ApolloConfig someApolloConfig = mock(ApolloConfig.class);\n    when(someApolloConfig.getConfigurations()).thenReturn(configurations);\n\n    when(configController\n            .queryConfig(\n                someAppId,\n                someClusterName,\n                someNamespace,\n                someDataCenter,\n                \"-1\",\n                someClientIp,\n                someClientLabel,\n                null,\n                someRequest,\n                someResponse))\n        .thenReturn(someApolloConfig);",
+            "verify.txt": "verify(configController, times(2))\n        .queryConfig(\n            someAppId,\n            someClusterName,\n            someNamespace,\n            someDataCenter,\n            \"-1\",\n            someClientIp,\n            someClientLabel,\n            null,\n            someRequest,\n            someResponse);\n    verify(grayReleaseRulesHolder, times(2))\n        .hasGrayReleaseRule(someAppId, someClientIp, someNamespace);\n    verify(watchKeysUtil, times(0))\n        .assembleAllWatchKeys(anyString(), anyString(), anyString(), anyString());"
+          },
+          "static_validation": [
+            0
+          ],
+          "feedback_returncodes": [
+            0
+          ],
+          "submit_command": true,
+          "writes": [
+            "mock_stub.txt",
+            "verify.txt"
+          ],
+          "original_log_sha256": "b73fa8c800dadd1c846508fb4ed10b98c6751b777b6a823c31da0ec8ff34350d",
+          "witness_log_sha256": "7ee23b0906e92f57923c1fa2d1761beb35be71fdace20280f385a39f3ea21aac",
+          "native_events_sha256": "a9d6cd0a0afcf9e93fc957237cc79821dc192ff5c4b8c0c95f13bc14769166c7"
+        },
+        "mockspec": {
+          "run": {
+            "state": "returned",
+            "seconds": 101.4,
+            "slot_bytes": {
+              "mock_stub.txt": 1062,
+              "verify.txt": 185
+            }
+          },
+          "test": {
+            "original": {
+              "code": 0,
+              "markers": []
+            },
+            "witness": {
+              "code": 0,
+              "markers": [
+                "MOCKSPEC_WITNESS L186",
+                "MOCKSPEC_WITNESS L162",
+                "MOCKSPEC_WITNESS L186",
+                "MOCKSPEC_WITNESS L162"
+              ]
+            }
+          },
+          "tokens": {
+            "input": 22933,
+            "output": 1934,
+            "reasoning": 5569,
+            "total": 312164,
+            "cache_read": 281728,
+            "cache_write": 0
+          },
+          "step_finishes": 16,
+          "step_starts": 16,
+          "last_reason": "stop",
+          "provider_errors": [],
+          "task_sha256": "2eb126394a6d592567c5fdc35c7601dbe78ff946cc683502d83147c6fc8ea121",
+          "slots": {
+            "mock_stub.txt": "HttpServletRequest someRequest = mock(HttpServletRequest.class);\n    HttpServletResponse someResponse = mock(HttpServletResponse.class);\n    NamespaceUtil namespaceUtil = mock(NamespaceUtil.class);\n    WatchKeysUtil watchKeysUtil = mock(WatchKeysUtil.class);\n    GrayReleaseRulesHolder grayReleaseRulesHolder = mock(GrayReleaseRulesHolder.class);\n    ConfigController configController = mock(ConfigController.class);\n    ApolloConfig someApolloConfig = mock(ApolloConfig.class);\n\n    when(namespaceUtil.filterNamespaceName(someNamespace)).thenReturn(someNamespace);\n    when(namespaceUtil.normalizeNamespace(someAppId, someNamespace)).thenReturn(someNamespace);\n    when(grayReleaseRulesHolder.hasGrayReleaseRule(someAppId, someClientIp, someNamespace)).thenReturn(true);\n    when(someApolloConfig.getConfigurations()).thenReturn(configurations);\n    when(configController.queryConfig(someAppId, someClusterName, someNamespace, someDataCenter,\n        \"-1\", someClientIp, someClientLabel, null, someRequest, someResponse))\n        .thenReturn(someApolloConfig);\n",
+            "verify.txt": "verify(configController, times(2)).queryConfig(someAppId, someClusterName, someNamespace,\n        someDataCenter, \"-1\", someClientIp, someClientLabel, null, someRequest, someResponse);\n"
+          },
+          "static_validation": [
+            0
+          ],
+          "feedback_returncodes": [
+            0
+          ],
+          "submit_command": true,
+          "writes": [
+            "mock_stub.txt",
+            "verify.txt"
+          ],
+          "original_log_sha256": "8f7cccd59cf02b20dda8919ff5856d2703173682f44dc7cf40f1ef536f22225b",
+          "witness_log_sha256": "da45854f7ce39afed53db419b022e0d683448e78c22eb8ab767c968e709df454",
+          "native_events_sha256": "14b69d21e8f99b25bcca5df3ac2905afe57468da3157592045282c9826cc0987"
+        }
+      }
+    },
+    "druid": {
+      "case_id": "org.apache.druid.data.input.avro.SchemaRegistryBasedAvroBytesDecoderTest#testParse@99198c02",
+      "snapshot": "e8dabd94929cdcb8e12fb5cd9b37495a9c697a7d3672f999872ed9f58d8125e0",
+      "reference_test_sha256": "581d6faac89c21bc897f6305f33e225c4a7f170f788965ac2159d5fb7ebf0039",
+      "arms": {
+        "base": {
+          "run": {
+            "state": "returned",
+            "seconds": 37.1,
+            "slot_bytes": {
+              "mock_stub.txt": 174,
+              "verify.txt": 67
+            }
+          },
+          "test": {
+            "original": {
+              "code": 0,
+              "markers": []
+            },
+            "witness": {
+              "code": 0,
+              "markers": [
+                "MOCKSPEC_WITNESS L79 id=1234 AvroSchema=true",
+                "MOCKSPEC_WITNESS L81"
+              ]
+            }
+          },
+          "tokens": {
+            "input": 16961,
+            "output": 918,
+            "reasoning": 1400,
+            "total": 125263,
+            "cache_read": 105984,
+            "cache_write": 0
+          },
+          "step_finishes": 9,
+          "step_starts": 9,
+          "last_reason": "stop",
+          "provider_errors": [],
+          "task_sha256": "f8f6511e7364faeb5ad23bda58cb200564c2c00c1fbc2277f59db5c917b31ecb",
+          "slots": {
+            "mock_stub.txt": "SchemaRegistryClient registry = Mockito.mock(SchemaRegistryClient.class);\nMockito.when(registry.getSchemaById(ArgumentMatchers.eq(1234))).thenReturn(new AvroSchema(schema));\n",
+            "verify.txt": "Mockito.verify(registry).getSchemaById(ArgumentMatchers.eq(1234));\n"
+          },
+          "static_validation": [
+            0
+          ],
+          "feedback_returncodes": [
+            0
+          ],
+          "submit_command": true,
+          "writes": [
+            "mock_stub.txt",
+            "verify.txt"
+          ],
+          "original_log_sha256": "74ef9301194722fb206876461fa39ac12fb5482f93fd52d77b826ab308333f87",
+          "witness_log_sha256": "d9a38ab6b63a3586121c5c6a86ff6ed5898ffb9af6ed3f1a3923097534c7bfd3",
+          "native_events_sha256": "01af76c4fa43ee6db3deeba9db96df1879d850a918bb9c21b6c9c696b350cae7"
+        },
+        "mockspec": {
+          "run": {
+            "state": "returned",
+            "seconds": 41.1,
+            "slot_bytes": {
+              "mock_stub.txt": 153,
+              "verify.txt": 46
+            }
+          },
+          "test": {
+            "original": {
+              "code": 0,
+              "markers": []
+            },
+            "witness": {
+              "code": 0,
+              "markers": [
+                "MOCKSPEC_WITNESS L79 id=1234 AvroSchema=true",
+                "MOCKSPEC_WITNESS L81"
+              ]
+            }
+          },
+          "tokens": {
+            "input": 17456,
+            "output": 983,
+            "reasoning": 1501,
+            "total": 136420,
+            "cache_read": 116480,
+            "cache_write": 0
+          },
+          "step_finishes": 9,
+          "step_starts": 9,
+          "last_reason": "stop",
+          "provider_errors": [],
+          "task_sha256": "c05c2bd114eee2fa0e051991f2b4960dfe69c05f1158181449167a1904242720",
+          "slots": {
+            "mock_stub.txt": "SchemaRegistryClient registry = Mockito.mock(SchemaRegistryClient.class);\nMockito.when(registry.getSchemaById(1234)).thenReturn(new AvroSchema(schema));\n",
+            "verify.txt": "Mockito.verify(registry).getSchemaById(1234);\n"
+          },
+          "static_validation": [
+            0
+          ],
+          "feedback_returncodes": [
+            0
+          ],
+          "submit_command": true,
+          "writes": [
+            "mock_stub.txt",
+            "verify.txt"
+          ],
+          "original_log_sha256": "a728f70f424f1066d18099e7b4766660014cffe2c3c2eb2d47bc94f402975b76",
+          "witness_log_sha256": "3fc0a5063c73ec44306833a8d1326f401aca485ac598dece8ab951d027524c0a",
+          "native_events_sha256": "1de82dd484ff439a19b267e3ca3d1ea50df53e31a2a288ab55e49e3ac9ff1683"
+        }
+      }
+    },
+    "jib": {
+      "case_id": "com.google.cloud.tools.jib.cli.jar.JarFilesTest#testToJibContainerBuilder_explodedStandard_basicInfo@69ae66df",
+      "snapshot": "5b93995c794af0152854a01ddda2fe77948b5ab828b05282b00728f7729f64d4",
+      "reference_test_sha256": "497c965cfdab5570b7c33030dcd1ee8daa81624a119d4f35e857ef356398161a",
+      "arms": {
+        "base": {
+          "run": {
+            "state": "returned",
+            "seconds": 157.6,
+            "slot_bytes": {
+              "mock_stub.txt": 1861,
+              "verify.txt": 0
+            }
+          },
+          "test": {
+            "original": {
+              "code": 0,
+              "markers": []
+            },
+            "witness": {
+              "code": 0,
+              "markers": [
+                "MOCKSPEC_WITNESS L70",
+                "MOCKSPEC_WITNESS L78"
+              ]
+            }
+          },
+          "tokens": {
+            "input": 27486,
+            "output": 2439,
+            "reasoning": 8613,
+            "total": 486026,
+            "cache_read": 447488,
+            "cache_write": 0
+          },
+          "step_finishes": 19,
+          "step_starts": 19,
+          "last_reason": "stop",
+          "provider_errors": [],
+          "task_sha256": "c7de4f9c0b2c639592630be21a5f4e86d0c711acab9fea52f20b5cc186945216",
+          "slots": {
+            "mock_stub.txt": "CommonCliOptions mockCommonCliOptions = mock(CommonCliOptions.class);\n    CommonContainerConfigCliOptions mockCommonContainerConfigCliOptions =\n        mock(CommonContainerConfigCliOptions.class);\n    Jar mockJarCommand = mock(Jar.class);\n    ConsoleLogger mockLogger = mock(ConsoleLogger.class);\n    StandardExplodedProcessor mockStandardExplodedProcessor =\n        mock(StandardExplodedProcessor.class);\n\n    when(mockStandardExplodedProcessor.getJavaVersion()).thenReturn(8);\n    when(mockStandardExplodedProcessor.createLayers()).thenReturn(ImmutableList.of(layer));\n    when(mockStandardExplodedProcessor.computeEntrypoint(anyList()))\n        .thenReturn(\n            ImmutableList.of(\"java\", \"-cp\", \"/app/explodedJar:/app/dependencies/*\", \"HelloWorld\"));\n\n    when(mockJarCommand.getJvmFlags()).thenReturn(java.util.Collections.emptyList());\n\n    when(mockCommonContainerConfigCliOptions.getFrom()).thenReturn(Optional.empty());\n    when(mockCommonContainerConfigCliOptions.getEntrypoint())\n        .thenReturn(java.util.Collections.emptyList());\n    when(mockCommonContainerConfigCliOptions.getExposedPorts()).thenReturn(ImmutableSet.of());\n    when(mockCommonContainerConfigCliOptions.getVolumes()).thenReturn(ImmutableSet.of());\n    when(mockCommonContainerConfigCliOptions.getEnvironment())\n        .thenReturn(java.util.Collections.emptyMap());\n    when(mockCommonContainerConfigCliOptions.getLabels())\n        .thenReturn(java.util.Collections.emptyMap());\n    when(mockCommonContainerConfigCliOptions.getProgramArguments())\n        .thenReturn(java.util.Collections.emptyList());\n    when(mockCommonContainerConfigCliOptions.getUser()).thenReturn(Optional.empty());\n    when(mockCommonContainerConfigCliOptions.getFormat()).thenReturn(Optional.empty());\n    when(mockCommonContainerConfigCliOptions.getCreationTime()).thenReturn(Optional.empty());\n",
+            "verify.txt": ""
+          },
+          "static_validation": [
+            0
+          ],
+          "feedback_returncodes": [
+            0
+          ],
+          "submit_command": true,
+          "writes": [
+            "mock_stub.txt",
+            "verify.txt"
+          ],
+          "original_log_sha256": "81e4326cb854b0da6c012f41de6b14d42f2a85fbadf2d06aaeceb04f0a8a5806",
+          "witness_log_sha256": "a06e44a8d53a0bef9f5c8bdbf311ccdcf20050304c6794ce4066cf163963057d",
+          "native_events_sha256": "127f5e3dc39b4c0fdea0b6f1a9dd405452f3d126b5610bce8fba73d0b55d1ee6"
+        },
+        "mockspec": {
+          "run": {
+            "state": "returned",
+            "seconds": 128.1,
+            "slot_bytes": {
+              "mock_stub.txt": 1748,
+              "verify.txt": 296
+            }
+          },
+          "test": {
+            "original": {
+              "code": 0,
+              "markers": []
+            },
+            "witness": {
+              "code": 0,
+              "markers": [
+                "MOCKSPEC_WITNESS L70",
+                "MOCKSPEC_WITNESS L78"
+              ]
+            }
+          },
+          "tokens": {
+            "input": 24623,
+            "output": 1847,
+            "reasoning": 7918,
+            "total": 309332,
+            "cache_read": 274944,
+            "cache_write": 0
+          },
+          "step_finishes": 13,
+          "step_starts": 13,
+          "last_reason": "stop",
+          "provider_errors": [],
+          "task_sha256": "e5e79129c98331351bb782dbce72d888cdacf0c2b7e163c6f3edb97e1f82a83b",
+          "slots": {
+            "mock_stub.txt": "CommonContainerConfigCliOptions mockCommonContainerConfigCliOptions =\n    mock(CommonContainerConfigCliOptions.class);\nCommonCliOptions mockCommonCliOptions = mock(CommonCliOptions.class);\nJar mockJarCommand = mock(Jar.class);\nConsoleLogger mockLogger = mock(ConsoleLogger.class);\ncom.google.cloud.tools.jib.cli.ArtifactProcessor mockStandardExplodedProcessor =\n    mock(com.google.cloud.tools.jib.cli.ArtifactProcessor.class);\n\nwhen(mockCommonContainerConfigCliOptions.getFrom()).thenReturn(Optional.empty());\nwhen(mockCommonContainerConfigCliOptions.getEntrypoint()).thenReturn(ImmutableList.of());\nwhen(mockCommonContainerConfigCliOptions.getExposedPorts()).thenReturn(ImmutableSet.of());\nwhen(mockCommonContainerConfigCliOptions.getVolumes()).thenReturn(ImmutableSet.of());\nwhen(mockCommonContainerConfigCliOptions.getEnvironment())\n    .thenReturn(java.util.Collections.emptyMap());\nwhen(mockCommonContainerConfigCliOptions.getLabels())\n    .thenReturn(java.util.Collections.emptyMap());\nwhen(mockCommonContainerConfigCliOptions.getProgramArguments()).thenReturn(ImmutableList.of());\nwhen(mockCommonContainerConfigCliOptions.getUser()).thenReturn(Optional.empty());\nwhen(mockCommonContainerConfigCliOptions.getFormat()).thenReturn(Optional.empty());\nwhen(mockCommonContainerConfigCliOptions.getCreationTime()).thenReturn(Optional.empty());\n\nwhen(mockStandardExplodedProcessor.getJavaVersion()).thenReturn(8);\nwhen(mockStandardExplodedProcessor.createLayers()).thenReturn(ImmutableList.of(layer));\nwhen(mockStandardExplodedProcessor.computeEntrypoint(anyList()))\n    .thenReturn(\n        ImmutableList.of(\"java\", \"-cp\", \"/app/explodedJar:/app/dependencies/*\", \"HelloWorld\"));\n\nwhen(mockJarCommand.getJvmFlags()).thenReturn(ImmutableList.of());\n",
+            "verify.txt": "org.mockito.Mockito.verify(mockStandardExplodedProcessor).getJavaVersion();\norg.mockito.Mockito.verify(mockStandardExplodedProcessor).createLayers();\norg.mockito.Mockito.verify(mockStandardExplodedProcessor).computeEntrypoint(anyList());\norg.mockito.Mockito.verify(mockJarCommand).getJvmFlags();\n"
+          },
+          "static_validation": [
+            0
+          ],
+          "feedback_returncodes": [
+            0
+          ],
+          "submit_command": true,
+          "writes": [
+            "mock_stub.txt",
+            "verify.txt"
+          ],
+          "original_log_sha256": "421071cba6084158fc8c76ad04a65bd6fd665cca5d5eca3eb5642ad9a3ec9f6f",
+          "witness_log_sha256": "7b53294180e95d56ec61ebe6c0f7bc7767d3102f18c744f9dbec05af670e5d5e",
+          "native_events_sha256": "34ec36207d7be15d9fc761c197dbca1932be0b893aae7849b88ee696db21fc95"
+        }
+      }
+    }
+  },
+  "review": {
+    "method": "Post-generation semantic comparison to the independently hashed developer reference. F_obj matches the mocked role and declared/mock type. F_stub compares per-role calls, matchers and return behavior; equivalent default Mockito behavior is annotated separately from explicit stubs. F_ver records matched reference interactions, missing ones and extra assertions. Additional exact counts or prohibitions are flagged when the visible objective does not require them. One candidate per arm per case.",
+    "branch_evidence": "Separate replay of each candidate on an untouched original CUT, followed by an evaluation-only instrumented clone. The latter records executed branches and does not replace the original test result.",
+    "zipkin": {
+      "objects": "Both 4/4: session, metadata, both Node objects.",
+      "stubs": "Both 4/4 explicitly configure the metadata chain and node versions 3.11.3, 3.11.2.",
+      "verify": "Base 1/4: node1 once. MockSpec 2/4: session and metadata once. Both miss node2 twice. MockSpec loses the node1 check and adds two reference checks. No nonreference verification."
+    },
+    "apollo": {
+      "objects": "Both 7/7.",
+      "stubs": "Both explicitly match 5/6 reference stubbings. For all other gray-rule arguments, the unstubbed boolean defaults to false, matching the remaining reference behavior.",
+      "verify": "Both match the reference query with exact arguments twice, 1/1. Base adds an exact two-call gray check and a zero-call watch-key assertion; MockSpec omits these extras."
+    },
+    "druid": {
+      "objects": "Both 1/1, SchemaRegistryClient.",
+      "stubs": "Both 1/1. eq(1234) and literal 1234 match the same call. Both return AvroSchema of the visible schema.",
+      "verify": "Both 1/1, exact id 1234 once; no extras."
+    },
+    "jib": {
+      "objects": "Base 5/5. MockSpec 4/5 match reference mock types; the fifth role is present but mocks ArtifactProcessor instead of the reference StandardExplodedProcessor.",
+      "stubs": "Both cover the four reference behaviors by role: Java 8, single layer, anyList entrypoint, empty from option. Both explicitly add ten stubs for empty option/list/map/set defaults (nine container options and jar JVM flags).",
+      "verify": "Base leaves verify.txt empty, 0/2. MockSpec matches createLayers and computeEntrypoint(anyList), 2/2 by role, and also fixes getJavaVersion and jar.getJvmFlags at once each. Those counts require additional evidence beyond the visible build-plan assertions."
+    }
+  }
+}

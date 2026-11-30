@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Observation-guided path hints",
+  "type": "object",
+  "required": ["schema", "case_id", "snapshot", "language", "observations"],
+  "additionalProperties": false,
+  "properties": {
+    "schema": {"const": "mock-spec.causal-chain/3"},
+    "case_id": {"$ref": "#/$defs/text"},
+    "snapshot": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "language": {"enum": ["java", "python"]},
+    "observations": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/hint"}}
+  },
+  "$defs": {
+    "text": {"type": "string", "pattern": "\\S"},
+    "optionalText": {"anyOf": [{"$ref": "#/$defs/text"}, {"type": "null"}]},
+    "lines": {"type": "array", "items": {"$ref": "#/$defs/text"}},
+    "hint": {
+      "type": "object",
+      "required": ["observation", "invocation", "method", "paths"],
+      "additionalProperties": false,
+      "properties": {
+        "observation": {"$ref": "#/$defs/optionalText"},
+        "invocation": {"$ref": "#/$defs/optionalText"},
+        "method": {"$ref": "#/$defs/optionalText"},
+        "paths": {"type": "array", "items": {"$ref": "#/$defs/path"}},
+        "unknowns": {"$ref": "#/$defs/lines"}
+      }
+    },
+    "path": {
+      "type": "object",
+      "required": ["conditions", "outcome"],
+      "additionalProperties": false,
+      "properties": {
+        "conditions": {"$ref": "#/$defs/lines"},
+        "outcome": {"$ref": "#/$defs/optionalText"},
+        "context": {"$ref": "#/$defs/lines"}
+      }
+    }
+  }
+}

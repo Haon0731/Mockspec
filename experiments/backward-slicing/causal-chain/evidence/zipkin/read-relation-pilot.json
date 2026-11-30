@@ -1,0 +1,87 @@
+{
+  "case_id": "zipkin2.storage.cassandra.SchemaTest#getKeyspaceMetadata_failsWhenOneVersionLessThan3_11_3@9674c46f",
+  "snapshot": "93ec03acdbfffdf088e2677ec2439a7dfc5fff8d6dc85973669e6875d5e263a4",
+  "addition": "L95:15  In the iteration that throws, the version read here feeds the guard at L97; at L100 the message reads the version again from the same entry.",
+  "location": "/observations/1/paths/0/context/-",
+  "primary_endpoint": "Pass original and detect the previously calibrated second-read diagnostic through the test body. Inspect the actual failing assertion and generated Verify.",
+  "arms": {
+    "v3": {
+      "prompt_sha256": "5843842cc5c080ddde97325e4d629469b98e8816914cd282c5ced952420e83d1",
+      "raw_response": "```text\n<MOCK-STUB>\n    CqlSession session = mock(CqlSession.class);\n    Metadata metadata = mock(Metadata.class);\n    Node node1 = mock(Node.class);\n    Node node2 = mock(Node.class);\n\n    when(session.getMetadata()).thenReturn(metadata);\n    when(metadata.getNodes()).thenReturn(nodes);\n    when(node1.getCassandraVersion()).thenReturn(Version.parse(\"3.11.3\"));\n    when(node2.getCassandraVersion()).thenReturn(Version.parse(\"3.11.2\"));\n</MOCK-STUB>\n<VERIFY>\n    verify(session).getMetadata();\n    verify(metadata).getNodes();\n    verify(node1).getCassandraVersion();\n    verify(node2, org.mockito.Mockito.times(2)).getCassandraVersion();\n</VERIFY>\n```",
+      "candidate_sha256": "27f4360ef40bf02c6f45c3b47a7241266b3de91d4ec4f8528fad144577cc8423",
+      "injected_test_sha256": "6d00d603c9342c88aaa0f01206ff7279a5798bc3d78f3fb861f63b34a84cb016",
+      "executions": {
+        "original": {
+          "result": "passed",
+          "junit_evidence": [
+            "OK (1 test)"
+          ]
+        },
+        "openzipkin/zipkin/SchemaTest_getKeyspaceMetadata_failsWhenOneVersionLessThan3_11_3_9674c46fa82b5f281fee30c23138aa09c18ee816::curated::1342927e8773f420d3a7": {
+          "result": "failed",
+          "junit_evidence": [
+            "org.mockito.exceptions.verification.TooManyActualInvocations:",
+            "cqlSession.getMetadata();",
+            "Wanted 1 time:",
+            "But was 2 times:",
+            "Tests run: 1,  Failures: 1"
+          ]
+        },
+        "reuse_version": {
+          "result": "failed",
+          "junit_evidence": [
+            "org.mockito.exceptions.verification.TooFewActualInvocations:",
+            "node.getCassandraVersion();",
+            "Wanted 2 times:",
+            "But was 1 time:",
+            "Tests run: 1,  Failures: 1"
+          ]
+        }
+      }
+    },
+    "v3_relation": {
+      "prompt_sha256": "266245e80963e2283c96e72a55a478ede41951989c6823f4f5ec9d98cb8a5174",
+      "raw_response": "```text\n<MOCK-STUB>\n    CqlSession session = mock(CqlSession.class);\n    Metadata metadata = mock(Metadata.class);\n    Node node1 = mock(Node.class);\n    Node node2 = mock(Node.class);\n\n    when(session.getMetadata()).thenReturn(metadata);\n    when(metadata.getNodes()).thenReturn(nodes);\n    when(node1.getCassandraVersion()).thenReturn(Version.parse(\"3.11.3\"));\n    when(node2.getCassandraVersion()).thenReturn(Version.parse(\"3.11.2\"));\n</MOCK-STUB>\n<VERIFY>\n    verify(session).getMetadata();\n    verify(metadata).getNodes();\n    verify(node1).getCassandraVersion();\n    verify(node2, org.mockito.Mockito.times(2)).getCassandraVersion();\n</VERIFY>\n```",
+      "candidate_sha256": "27f4360ef40bf02c6f45c3b47a7241266b3de91d4ec4f8528fad144577cc8423",
+      "injected_test_sha256": "6d00d603c9342c88aaa0f01206ff7279a5798bc3d78f3fb861f63b34a84cb016",
+      "executions": {
+        "original": {
+          "result": "passed",
+          "junit_evidence": [
+            "OK (1 test)"
+          ]
+        },
+        "openzipkin/zipkin/SchemaTest_getKeyspaceMetadata_failsWhenOneVersionLessThan3_11_3_9674c46fa82b5f281fee30c23138aa09c18ee816::curated::1342927e8773f420d3a7": {
+          "result": "failed",
+          "junit_evidence": [
+            "org.mockito.exceptions.verification.TooManyActualInvocations:",
+            "cqlSession.getMetadata();",
+            "Wanted 1 time:",
+            "But was 2 times:",
+            "Tests run: 1,  Failures: 1"
+          ]
+        },
+        "reuse_version": {
+          "result": "failed",
+          "junit_evidence": [
+            "org.mockito.exceptions.verification.TooFewActualInvocations:",
+            "node.getCassandraVersion();",
+            "Wanted 2 times:",
+            "But was 1 time:",
+            "Tests run: 1,  Failures: 1"
+          ]
+        }
+      }
+    }
+  },
+  "generation": {
+    "client": "OpenAI Codex CLI 0.170.0",
+    "model": "CLI default; resolved model not recorded",
+    "effort": "medium",
+    "samples_per_arm": 1,
+    "same_as_prior_v3_prompt": true,
+    "note": "Manual single-case presentation experiment, fresh ephemeral contexts. The diagnostic was known before this comparison."
+  },
+  "runtime": "openjdk version \"11.0.33.1\" 2026-11-17",
+  "identical_injected_tests": true
+}

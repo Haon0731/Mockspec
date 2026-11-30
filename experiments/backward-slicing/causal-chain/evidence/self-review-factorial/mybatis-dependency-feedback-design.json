@@ -1,0 +1,108 @@
+{
+  "parent_protocol": "protocol.json",
+  "probe_evidence": {
+    "original_source_sha256": "8b0189829752b219aa88ce6032c98f51edc84b7fdc3802f0c26f7afe56bb0857",
+    "probe_source_sha256": "717a19c93f9841231148fc9e36f5aa63d688a397bbfd3ec62e5066fe5cd63545",
+    "focal_edit": [
+      "return rs.getObject(columnName, LocalDate.class);",
+      "return LocalDate.now();"
+    ],
+    "unchanged_test_sha256": "55fed7412692c0987e55afa8d7c5059f70209cd2e12c73c1d8ef69dea0558677",
+    "target_calls_in_test": 1,
+    "calibration": {
+      "seed": {
+        "original": {
+          "exit": 0,
+          "log_sha256": "f6903afbdd22202721666110649bb8b7a9a4518d3e04b00778f9298027a8f3b1",
+          "excerpt": [
+            "PASS 1"
+          ]
+        },
+        "bypass": {
+          "exit": 0,
+          "log_sha256": "f6903afbdd22202721666110649bb8b7a9a4518d3e04b00778f9298027a8f3b1",
+          "excerpt": [
+            "PASS 1"
+          ]
+        }
+      },
+      "diagnostic_no_read": {
+        "original": {
+          "exit": 1,
+          "log_sha256": "1f9bd1e6460e99af492e2be3ea6f316d9810449e9649319fff99e5fba8bc1ae2",
+          "excerpt": [
+            "Exception in thread \"main\" org.mockito.exceptions.verification.NeverWantedButInvoked: ",
+            "resultSet.getObject(",
+            "    \"column\",",
+            "    class java.time.LocalDate",
+            ");",
+            "Never wanted here:",
+            "-> at org.apache.ibatis.type.LocalDateTypeHandlerTest.shouldGetResultFromResultSetByName(LocalDateTypeHandlerTest.java:40)",
+            "But invoked here:"
+          ]
+        },
+        "bypass": {
+          "exit": 0,
+          "log_sha256": "f6903afbdd22202721666110649bb8b7a9a4518d3e04b00778f9298027a8f3b1",
+          "excerpt": [
+            "PASS 1"
+          ]
+        }
+      }
+    }
+  },
+  "case_id": "org.apache.ibatis.type.LocalDateTypeHandlerTest#shouldGetResultFromResultSetByName@963a8a57",
+  "snapshot": "4e8fb6d3ce57324f36645f4adda5fb80d1415adcf1dd5a9e31ac372d34a43078",
+  "seed_sha256": "fd6d32a59eebc9258a6e11848c1409111bb6fa1bbefec3a9d63fdc1c5c56cb42",
+  "shared_prompt_sha256": "48c63c5ec3c29c74f9ecd524e4735752384842543da02d852dff19cc3b886596",
+  "cut_paths": [
+    "src/main/java/org/apache/ibatis/type/LocalDateTypeHandler.java",
+    "src/main/java/org/apache/ibatis/type/BaseTypeHandler.java",
+    "src/main/java/org/apache/ibatis/type/TypeHandler.java"
+  ],
+  "revision_instruction": "Review this existing completion using the visible test goal and CUT. Check whether its stubbing and interaction checks capture the intended behavior, including whether any constraints would be justified. Keep or revise the slots as warranted. Return only the complete slots in the required format.",
+  "feedback_only": "Execution feedback on this completion: the test invoked the CUT once. It passed both with the original implementation and with an implementation that skipped the named-column ResultSet.getObject call entirely and returned the same date without reading the ResultSet.",
+  "arm_sha256": {
+    "control": "00f2570f93b57406694131a56592adfdb1f0e0ff517b0633d2a69990a9dd84dc",
+    "feedback": "d585633a7ca6edb18c3277b095712201dca9b8093fe484685188b7a2afd64117"
+  },
+  "order": [
+    [
+      "control",
+      2
+    ],
+    [
+      "feedback",
+      2
+    ],
+    [
+      "control",
+      3
+    ],
+    [
+      "feedback",
+      1
+    ],
+    [
+      "feedback",
+      3
+    ],
+    [
+      "control",
+      1
+    ]
+  ],
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "new_calls": 6,
+  "selection": "One retrospective diagnostic case; identical empty-Verify starting completion across all six trials. No navigation hint.",
+  "metrics": [
+    "original implementation pass",
+    "omission probe detection (feedback fault, separately scored)",
+    "frozen duplicate exact getter detection",
+    "frozen extra wasNull call detection",
+    "exact stub retained",
+    "reference checks matched; distinguish an explicit never().wasNull() from blanket restrictions"
+  ],
+  "analysis": "One deliberately selected retrospective case. Separate the feedback-only omission from the frozen duplicate and additional-call outcomes. All groups are fresh and have identical inputs except for the stated feedback. Accept alternative assertions when justified and inspect actual failures."
+}

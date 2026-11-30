@@ -357,3 +357,61 @@ def test_input_identity_failure_is_not_swallowed():
 
     with pytest.raises(InputValidationError, match="differs from manifest"):
         select_sources(case)
+
+
+_FIXED_TEST = '''PATH = "src/target.py"
+def load():
+    lines = open(PATH, encoding="utf-8").read().splitlines()
+    body = "\\n".join(lines[1:4])
+    ns = {}
+    exec(compile(body, PATH, "exec"), ns)
+    return ns["target"]
+def test_example():
+    fn = load()
+    assert fn(1)
+'''
+_FIXED_PRODUCT = "# header\ndef target(x):\n    y = x + 1\n    return y\n"
+
+
+def _fixed_selection(text, product):
+    case = Case("python", "tests/test_example.py", text, {"src/target.py": product})
+    case.target_selector = "tests/test_example.py::test_example"
+    return select_sources(case).get("fixed_line_call_facts", [])
+
+
+def test_fixed_span_authenticates_the_definition_and_actual_call():
+    assert _fixed_selection(_FIXED_TEST, _FIXED_PRODUCT) == [
+        [10, "fn", "src/target.py", 2, "target", 4]]
+
+
+@pytest.mark.parametrize(("before", "after"), [
+    ("1:4", "1:3"), ("1:4", "1:400"), ("1:4", "start:4"),
+    ("body, PATH", 'body, "other.py"'), ('ns["target"]', 'ns["other"]'),
+    ("return ns", 'ns["target"] = other\n    return ns'),
+    ("assert fn(1)", "assert fn"), ("assert fn(1)", "return\n    assert fn(1)"),
+    ("assert fn(1)", "assert False and fn(1)"), ("assert fn(1)", "def inner():\n        fn(1)"),
+    ("assert fn(1)", "fn = other\n    assert fn(1)"), ("def load():", "def load(*, missing):"),
+    ("def load():", "open = fake\ndef load():"), ('"src/target.py"', '"../src/target.py"'),
+])
+def test_fixed_span_rejects_incomplete_proof(before, after):
+    assert _fixed_selection(_FIXED_TEST.replace(before, after), _FIXED_PRODUCT) == []
+
+
+def test_fixed_span_rejects_a_decorator_outside_the_selected_lines():
+    assert _fixed_selection(_FIXED_TEST, _FIXED_PRODUCT.replace("# header", "@wrapper")) == []
+
+
+def test_fixed_span_inline_lookup_from_a_complete_dedented_method():
+    text = '''import textwrap
+def test_example():
+    path = "src/target.py"
+    lines = open(path, encoding="utf-8").read().splitlines()
+    start, end = 2, 3
+    ns = {}
+    code = textwrap.dedent("\\n".join(lines[start - 1:end]))
+    exec(compile(code, path, "exec"), ns)
+    chosen = ns["method"]
+    assert chosen(owner)
+'''
+    product = "class Example:\n    def method(self):\n        return self.value\n"
+    assert _fixed_selection(text, product) == [[10, "chosen", "src/target.py", 2, "method", 3]]

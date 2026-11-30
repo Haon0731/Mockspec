@@ -13,6 +13,7 @@ import posixpath
 import re
 from typing import Any
 
+from fixed_line_loader import fixed_line_calls
 from mock_spec.validation import InputValidationError
 
 
@@ -674,9 +675,55 @@ def select_sources(case: Any, *, max_files: int = 8, max_bytes: int = 200_000) -
                     else _java_opaque(source_id, selected.text)
                 )
 
+    # Only add a new source for this rule after the exact span and call both validate.
+    fixed_facts = []
+    if case.language == "python":
+        symbol = getattr(case, "target_selector", "").rsplit("::", 1)[-1]
+        calls = fixed_line_calls(test.text, test.logical_path, symbol)
+        for path in dict.fromkeys(call.span.path for call in calls):
+            if path not in available:
+                continue
+            existing = next((row for row in sources if row["logical_path"] == path), None)
+            if existing is None:
+                if budget_stopped or path in attempted_paths:
+                    continue
+                if attempted_files >= max_files - 1:
+                    truncated = True
+                    diagnostics.append("file_budget_exhausted")
+                    break
+                attempted_files += 1
+                try:
+                    selected = case.read_source(path)
+                except InputValidationError as exc:
+                    if str(exc) != "frozen source is empty":
+                        raise
+                    source_rejections.append({"logical_path": path, "reason": str(exc)})
+                    diagnostics.append(f"empty_source_rejected:{path}")
+                    continue
+                size = len(selected.text.encode("utf-8"))
+                read_bytes += size
+                if used_bytes + size > max_bytes:
+                    truncated = True
+                    diagnostics.append(f"byte_budget_omitted:{path}")
+                    break
+                record = {"source_id": f"source:{len(sources)}", "logical_path": path,
+                          "text": selected.text, "start_line": selected.start_line}
+            else:
+                record = existing
+            facts = [fact for call in calls if call.span.path == path
+                     and (fact := call.fact(record["text"])) is not None]
+            if facts and existing is None:
+                sources.append(record)
+                used_bytes += size
+                opaque_methods.extend(_python_opaque(record["source_id"], record["text"]))
+                evidence.append({"stage": "masked_test", "hint_kind": "fixed_line_loader",
+                                 "hint": path, "candidates": [path], "precision": "exact_visible_path"})
+            fixed_facts.extend(facts)
+
     dynamic_loader_bindings = (python_dynamic_loader_evidence(sources)
                                if case.language == "python" else [])
-    return {"sources": sources, "evidence": evidence, "diagnostics": diagnostics,
+    return {**({"fixed_line_call_facts": fixed_facts} if fixed_facts else {}),
+            "sources": sources, "evidence": evidence, "diagnostics": diagnostics,
             "source_rejections": source_rejections,
             "dynamic_loader_bindings": dynamic_loader_bindings,
             "truncated": truncated, "opaque_methods": opaque_methods,

@@ -1,0 +1,215 @@
+{
+  "generation": {
+    "client": "OpenAI Codex CLI 0.170.0",
+    "model_selection": "CLI default, resolved model not recorded",
+    "reasoning_effort": "medium",
+    "repetitions_per_arm": 1,
+    "common_input": "Reviewed masked test and the selected CUT, with identical slot contract and prompt prefix for each pair.",
+    "tool_calls": 0
+  },
+  "evaluation": {
+    "mode": "Native offline evaluation after generation",
+    "java": "OpenJDK 11.0.33.1",
+    "python": "3.12.13",
+    "manifest": "out/mockbench-study/navigation-v2-preflight165-issue37-fix23/eval-manifest.csv",
+    "manifest_sha256": "f304ee30a1cf9fb88519a4348c76ee96732a55746c73a87a8b24ee5ffa3be25e",
+    "reference_interaction_matching": "Manual comparison of receiver, arguments, count and conditional branch, against the frozen developer reference. A test passing is scored separately.",
+    "checks": "Developer reference passed all originals and failed every listed mutant at the expected assertion."
+  },
+  "cases": {
+    "zipkin": {
+      "case_id": "zipkin2.storage.cassandra.SchemaTest#getKeyspaceMetadata_failsWhenOneVersionLessThan3_11_3@9674c46f",
+      "snapshot": "93ec03acdbfffdf088e2677ec2439a7dfc5fff8d6dc85973669e6875d5e263a4",
+      "reference_sha256": "90787f0ecdb545b1b957a0c96d285eed0fdef00a056e390ca31840d5179b3bab",
+      "hint_sha256": "91fbd8eb67c17457494004adf2e948f061dc168cdbfbc09590ab8485b426218b",
+      "slot_ids": [
+        "MOCK-STUB",
+        "VERIFY"
+      ],
+      "arms": {
+        "reference": {
+          "executions": {
+            "original": {
+              "result": "passed",
+              "log_excerpt": "OK (1 test)"
+            },
+            "openzipkin/zipkin/SchemaTest_getKeyspaceMetadata_failsWhenOneVersionLessThan3_11_3_9674c46fa82b5f281fee30c23138aa09c18ee816::curated::1342927e8773f420d3a7": {
+              "result": "failed",
+              "log_excerpt": "But was 2 times:"
+            }
+          }
+        },
+        "base": {
+          "executions": {
+            "original": {
+              "result": "passed",
+              "log_excerpt": "OK (1 test)"
+            },
+            "openzipkin/zipkin/SchemaTest_getKeyspaceMetadata_failsWhenOneVersionLessThan3_11_3_9674c46fa82b5f281fee30c23138aa09c18ee816::curated::1342927e8773f420d3a7": {
+              "result": "failed",
+              "log_excerpt": "But was 2 times:"
+            }
+          },
+          "prompt_sha256": "a33c07b0c38326760d675d6c691ff3654f057c8f60ed0c92f3434abf61015917",
+          "candidate_sha256": "7b5a80592b7a94460e113054e598ab75943461d2f8fc0b5bebf42ce3f7af8a32",
+          "raw_response": "```text\n<MOCK-STUB>\n    CqlSession session = mock(CqlSession.class);\n    Metadata metadata = mock(Metadata.class);\n    Node node1 = mock(Node.class);\n    Node node2 = mock(Node.class);\n\n    when(session.getMetadata()).thenReturn(metadata);\n    when(metadata.getNodes()).thenReturn(nodes);\n    when(node1.getCassandraVersion()).thenReturn(Version.parse(\"3.11.3\"));\n    when(node2.getCassandraVersion()).thenReturn(Version.parse(\"3.11.2\"));\n</MOCK-STUB>\n<VERIFY>\n    verify(session).getMetadata();\n    verify(metadata).getNodes();\n    verify(metadata, org.mockito.Mockito.never()).getKeyspace(\"zipkin2\");\n</VERIFY>\n```",
+          "reference_verifies_matched": 2,
+          "reference_verifies_total": 4
+        },
+        "v3": {
+          "executions": {
+            "original": {
+              "result": "passed",
+              "log_excerpt": "OK (1 test)"
+            },
+            "openzipkin/zipkin/SchemaTest_getKeyspaceMetadata_failsWhenOneVersionLessThan3_11_3_9674c46fa82b5f281fee30c23138aa09c18ee816::curated::1342927e8773f420d3a7": {
+              "result": "failed",
+              "log_excerpt": "But was 2 times:"
+            }
+          },
+          "prompt_sha256": "5843842cc5c080ddde97325e4d629469b98e8816914cd282c5ced952420e83d1",
+          "candidate_sha256": "ef9874c8fe3e8e4f65f797d316e6314118b0bf5ed3692d2c0f16b69e6a92e15f",
+          "raw_response": "```text\n<MOCK-STUB>\n    CqlSession session = mock(CqlSession.class);\n    Metadata metadata = mock(Metadata.class);\n    Node node1 = mock(Node.class);\n    Node node2 = mock(Node.class);\n\n    when(session.getMetadata()).thenReturn(metadata);\n    when(metadata.getNodes()).thenReturn(nodes);\n    when(node1.getCassandraVersion()).thenReturn(Version.parse(\"3.11.3\"));\n    when(node2.getCassandraVersion()).thenReturn(Version.parse(\"3.11.2\"));\n</MOCK-STUB>\n<VERIFY>\n    verify(session).getMetadata();\n    verify(metadata).getNodes();\n</VERIFY>\n```",
+          "reference_verifies_matched": 2,
+          "reference_verifies_total": 4
+        }
+      }
+    },
+    "apollo": {
+      "case_id": "com.ctrip.framework.apollo.configservice.controller.ConfigFileControllerTest#testQueryConfigWithGrayRelease@67a78efb",
+      "snapshot": "1b7cb859c4c025b3505a499a8286fe282c24130da3c021e69dde9bfe2d0430f5",
+      "reference_sha256": "429ed5e9a3411668c671772190e000b414986f475261807da72680e74332c073",
+      "hint_sha256": "126822297d64293c8d9e49b06def981f41597dcbac8c871fec8224d2306e4588",
+      "slot_ids": [
+        "MOCK-STUB",
+        "VERIFY"
+      ],
+      "arms": {
+        "reference": {
+          "executions": {
+            "original": {
+              "result": "passed",
+              "log_excerpt": "OK (1 test)"
+            },
+            "apolloconfig/apollo/ConfigFileControllerTest_testQueryConfigWithGrayRelease_67a78efb0f109cc0c8086a8fa2218bf6f03b00ae::curated::4ae2f0586c611f58a672": {
+              "result": "failed",
+              "log_excerpt": "But was 4 times:"
+            }
+          }
+        },
+        "base": {
+          "executions": {
+            "original": {
+              "result": "passed",
+              "log_excerpt": "OK (1 test)"
+            },
+            "apolloconfig/apollo/ConfigFileControllerTest_testQueryConfigWithGrayRelease_67a78efb0f109cc0c8086a8fa2218bf6f03b00ae::curated::4ae2f0586c611f58a672": {
+              "result": "failed",
+              "log_excerpt": "But was 4 times:"
+            }
+          },
+          "prompt_sha256": "7012b326bb48b34275a8dd51a7a259fe089161eb511e994f19f28fd723ddcec4",
+          "candidate_sha256": "a045cc3ac01bcd3d8c729fbee9cb54720f6e1a6e75291d10a542fb8f856fefb7",
+          "raw_response": "```text\n<MOCK-STUB>\n    ConfigController configController = mock(ConfigController.class);\n    NamespaceUtil namespaceUtil = mock(NamespaceUtil.class);\n    WatchKeysUtil watchKeysUtil = mock(WatchKeysUtil.class);\n    GrayReleaseRulesHolder grayReleaseRulesHolder = mock(GrayReleaseRulesHolder.class);\n    HttpServletRequest someRequest = mock(HttpServletRequest.class);\n    HttpServletResponse someResponse = mock(HttpServletResponse.class);\n    ApolloConfig apolloConfig = mock(ApolloConfig.class);\n\n    when(namespaceUtil.filterNamespaceName(someNamespace)).thenReturn(someNamespace);\n    when(namespaceUtil.normalizeNamespace(someAppId, someNamespace)).thenReturn(someNamespace);\n    when(grayReleaseRulesHolder.hasGrayReleaseRule(someAppId, someClientIp, someNamespace))\n        .thenReturn(true);\n    when(configController.queryConfig(someAppId, someClusterName, someNamespace, someDataCenter,\n        \"-1\", someClientIp, someClientLabel, null, someRequest, someResponse))\n        .thenReturn(apolloConfig);\n    when(apolloConfig.getConfigurations()).thenReturn(configurations);\n</MOCK-STUB>\n<VERIFY>\n    verify(configController, times(2))\n        .queryConfig(someAppId, someClusterName, someNamespace, someDataCenter, \"-1\",\n            someClientIp, someClientLabel, null, someRequest, someResponse);\n</VERIFY>\n```",
+          "reference_verifies_matched": 1,
+          "reference_verifies_total": 1
+        },
+        "v3": {
+          "executions": {
+            "original": {
+              "result": "passed",
+              "log_excerpt": "OK (1 test)"
+            },
+            "apolloconfig/apollo/ConfigFileControllerTest_testQueryConfigWithGrayRelease_67a78efb0f109cc0c8086a8fa2218bf6f03b00ae::curated::4ae2f0586c611f58a672": {
+              "result": "failed",
+              "log_excerpt": "But was 4 times:"
+            }
+          },
+          "prompt_sha256": "b573b09d073f0110907ef0557a17de804a3f1a7f6d3d5d3239691205740e2335",
+          "candidate_sha256": "5345ffd7ed4bda0bfd16e24da8185965023770c4fd0c412378cac493a360e268",
+          "raw_response": "```text\n<MOCK-STUB>\n    ConfigController configController = mock(ConfigController.class);\n    NamespaceUtil namespaceUtil = mock(NamespaceUtil.class);\n    WatchKeysUtil watchKeysUtil = mock(WatchKeysUtil.class);\n    GrayReleaseRulesHolder grayReleaseRulesHolder = mock(GrayReleaseRulesHolder.class);\n    HttpServletRequest someRequest = mock(HttpServletRequest.class);\n    HttpServletResponse someResponse = mock(HttpServletResponse.class);\n    ApolloConfig apolloConfig = mock(ApolloConfig.class);\n\n    when(namespaceUtil.filterNamespaceName(someNamespace)).thenReturn(someNamespace);\n    when(namespaceUtil.normalizeNamespace(someAppId, someNamespace)).thenReturn(someNamespace);\n    when(grayReleaseRulesHolder.hasGrayReleaseRule(someAppId, someClientIp, someNamespace))\n        .thenReturn(true);\n    when(apolloConfig.getConfigurations()).thenReturn(configurations);\n    when(configController.queryConfig(someAppId, someClusterName, someNamespace,\n        someDataCenter, \"-1\", someClientIp, someClientLabel, null, someRequest, someResponse))\n        .thenReturn(apolloConfig);\n</MOCK-STUB>\n<VERIFY>\n    verify(configController, times(2)).queryConfig(someAppId, someClusterName, someNamespace,\n        someDataCenter, \"-1\", someClientIp, someClientLabel, null, someRequest, someResponse);\n</VERIFY>\n```",
+          "reference_verifies_matched": 1,
+          "reference_verifies_total": 1
+        }
+      }
+    },
+    "flask": {
+      "case_id": "flask_308",
+      "snapshot": "241ef457f8d071c23e6acd658b684b11b54f13fa955e097d6bebe35dc755f47d",
+      "reference_sha256": "a2d2bbc07bd45affd43cefc5255bfd71317a8331a5d4e494404502b4fcb32149",
+      "hint_sha256": "5292f1c67a26f59c62e70e188bd304fb7c982f57150dbfa8402ba5389e463a36",
+      "slot_ids": [
+        "mock_stub_001",
+        "mock_stub_002",
+        "mock_stub_003",
+        "mock_stub_004",
+        "mock_stub_005",
+        "mock_stub_006",
+        "verify_001",
+        "verify_002",
+        "verify_003",
+        "verify_004"
+      ],
+      "arms": {
+        "reference": {
+          "executions": {
+            "original": {
+              "result": "passed",
+              "log_excerpt": "5 passed"
+            },
+            "flask_308::pyinteraction::0001": {
+              "result": "failed",
+              "log_excerpt": "Expected 'get' to be called once. Called 2 times."
+            },
+            "flask_308::pyinteraction::0002": {
+              "result": "failed",
+              "log_excerpt": "_wz_abort(403, 'Bad Request', description='Invalid input')"
+            }
+          }
+        },
+        "base": {
+          "executions": {
+            "original": {
+              "result": "passed",
+              "log_excerpt": "5 passed"
+            },
+            "flask_308::pyinteraction::0001": {
+              "result": "failed",
+              "log_excerpt": "Expected 'get' to be called once. Called 2 times."
+            },
+            "flask_308::pyinteraction::0002": {
+              "result": "failed",
+              "log_excerpt": "_wz_abort(403, 'Bad Request', description='Invalid input')"
+            }
+          },
+          "prompt_sha256": "c6ce83a6b79d34ac113a9aad84478759578496a25cead67ecf59cebdc8c78cb2",
+          "candidate_sha256": "54b217795776b6b330af3f6a7e6d94bf95e78955229189a0dc39e902c3a85b29",
+          "raw_response": "```text\n<mock_stub_001>\nmock_cv_app = mocker.patch(\"flask.helpers._cv_app\")\n</mock_stub_001>\n<mock_stub_002>\nmock_app = mocker.Mock()\n</mock_stub_002>\n<mock_stub_003>\nmock_aborter = mocker.Mock(side_effect=Exception(f\"Aborted with {code}\"))\n</mock_stub_003>\n<mock_stub_004>\nmock_ctx = mocker.Mock()\nmock_cv_app.get.return_value = None\n</mock_stub_004>\n<mock_stub_005>\nmock_cv_app.get.return_value = mock_ctx\n</mock_stub_005>\n<mock_stub_006>\nmock_wz_abort = mocker.patch(\n    \"flask.helpers._wz_abort\",\n    side_effect=Exception(f\"Werkzeug abort {code}\"),\n)\n</mock_stub_006>\n<verify_001>\nmock_cv_app.get.assert_called_once_with(None)\n</verify_001>\n<verify_002>\nmock_aborter.assert_called_once_with(code, *args, **kwargs)\n</verify_002>\n<verify_003>\nmock_wz_abort.assert_not_called()\n</verify_003>\n<verify_004>\nmock_wz_abort.assert_called_once_with(code, *args, **kwargs)\n</verify_004>\n```",
+          "reference_verifies_matched": 4,
+          "reference_verifies_total": 4
+        },
+        "v3": {
+          "executions": {
+            "original": {
+              "result": "passed",
+              "log_excerpt": "5 passed"
+            },
+            "flask_308::pyinteraction::0001": {
+              "result": "failed",
+              "log_excerpt": "Expected 'get' to be called once. Called 2 times."
+            },
+            "flask_308::pyinteraction::0002": {
+              "result": "failed",
+              "log_excerpt": "_wz_abort(403, 'Bad Request', description='Invalid input')"
+            }
+          },
+          "prompt_sha256": "bf81df875284ce98dcc957d8262478c4d86e95c75a28d2415c6c6c60be6756e8",
+          "candidate_sha256": "7c2ad9d34f5341191f2bb553b3a4d193a591f63f62a5e268611d816fed54c143",
+          "raw_response": "```text\n<mock_stub_001>\nmock_ctx = mocker.Mock()\n</mock_stub_001>\n<mock_stub_002>\nmock_app = mocker.Mock()\n</mock_stub_002>\n<mock_stub_003>\nmock_aborter = mocker.Mock()\n</mock_stub_003>\n<mock_stub_004>\nmock_cv_app = mocker.patch(\"flask.helpers._cv_app\")\nmock_cv_app.get.return_value = mock_ctx if has_app_context else None\n</mock_stub_004>\n<mock_stub_005>\nmock_aborter.side_effect = Exception(f\"Aborted with {code}\")\n</mock_stub_005>\n<mock_stub_006>\nmock_wz_abort = mocker.patch(\n    \"flask.helpers._wz_abort\",\n    side_effect=Exception(f\"Werkzeug abort {code}\"),\n)\n</mock_stub_006>\n<verify_001>\nmock_cv_app.get.assert_called_once_with(None)\n</verify_001>\n<verify_002>\nmock_aborter.assert_called_once_with(code, *args, **kwargs)\n</verify_002>\n<verify_003>\nmock_wz_abort.assert_not_called()\n</verify_003>\n<verify_004>\nmock_wz_abort.assert_called_once_with(code, *args, **kwargs)\n</verify_004>\n```",
+          "reference_verifies_matched": 4,
+          "reference_verifies_total": 4
+        }
+      }
+    }
+  }
+}

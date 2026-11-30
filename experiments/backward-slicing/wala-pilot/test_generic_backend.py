@@ -1,4 +1,6 @@
 import importlib.util
+import json
+import os
 from pathlib import Path
 import subprocess
 
@@ -298,3 +300,62 @@ def test_unparsed_or_generic_overload_keeps_competing_signature_unknown():
         "    method Other.consume(Other,List<?>) is not applicable\n",
     ):
         assert subject._type_updates(text + competing, ["dep"]) == {}
+
+
+def test_array_summary_and_assert_throws_callback_cardinality(tmp_path):
+    """Exercise the bytecode bootstrap and projection without executing the fixture."""
+    cp = Path("/tmp/wala-cp.txt").read_text().strip()
+    classes = tmp_path / "classes"
+    classes.mkdir()
+    files = {
+        "ThrowingRunnable.java": "package org.junit.function; public interface ThrowingRunnable { void run(); }",
+        "Assert.java": """package org.junit;
+            public class Assert {
+                public static native Throwable assertThrows(Class<?> type, org.junit.function.ThrowingRunnable body);
+            }""",
+        "Selected.java": """package fixture;
+            import org.junit.Assert;
+            class Product { static void call() {} }
+            interface ArrayConsumer { void accept(int[] values); }
+            class Selected {
+                static void single() { Assert.assertThrows(Exception.class, () -> Product.call()); }
+                static void twice() { Assert.assertThrows(Exception.class, () -> { Product.call(); Product.call(); }); }
+                static void helper(org.junit.function.ThrowingRunnable r) {}
+                static void other() { helper(() -> Product.call()); }
+            }""",
+    }
+    for name, source in files.items():
+        (tmp_path / name).write_text(source)
+    subprocess.run(["javac", "-g", "-d", classes, *(tmp_path / name for name in files)], check=True)
+    application = tmp_path / "fixture.jar"
+    subprocess.run(["jar", "cf", application, "-C", classes, "."], check=True)
+    subprocess.run(["javac", "-cp", cp, "-d", classes, subject.BACKEND_SOURCE], check=True)
+
+    for method, fragment, expected in (("single", "assertThrows", 1), ("twice", "assertThrows", 0),
+                                       ("other", "helper", 0)):
+        entry = f"fixture.Selected.{method}()V"
+        line = next(i for i, text in enumerate(files["Selected.java"].splitlines(), 1)
+                    if f"void {method}(" in text)
+        probe = subprocess.run(
+            ["java", "-Xmx1g", "-cp", os.pathsep.join((str(classes), cp)),
+             "org.mockspec.research.WalaSliceProbe", application, "-", "fixture.Selected",
+             f"{method}()V", f"SOURCE_LINE:{line}:-1:.{fragment}(", "OPAQUE_SUMMARIES", "GENERIC_NO_HEAP"],
+            check=True, capture_output=True, text=True, timeout=120)
+        raw = json.loads(probe.stdout)
+        assert "arrays and collection contents" in raw["opaque_effect_model_scope"]["unknown"]
+        if method == "twice":
+            assert len(raw["assert_throws_callback"]["calls"]) == 2
+        if method == "other":
+            assert "assert_throws_callback" not in raw
+        _, evidence = subject._contract(
+            {"case_id": "fixture", "dataset": "fixture", "snapshot_id": "fixture"},
+            {"entry_signature": entry, "test_path": "Selected.java", "target_selector": method,
+             "target_scope": [], "masked_test_sha256": None, "masking_contract": None},
+            [{"source_id": "product", "logical_path": "src/main/java/fixture/Product.java",
+              "sha256": "0" * 64, "bytes": 0}],
+            [{"criterion_id": "obs", "line": line, "kind": "value_assertion",
+              "confidence": "explicit", "reason": "fixture"}],
+            [{"observation_id": "obs", "raw": raw}],
+            {"timings_seconds": {}, "peak_memory": {}, "cache_state": {},
+             "input_size": {}, "unavailable_phases": []}, [], [], [])
+        assert evidence["product_call_bindings"] == expected

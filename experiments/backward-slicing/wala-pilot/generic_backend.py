@@ -607,6 +607,25 @@ def _contract(entry: dict[str, Any], context: dict[str, Any], sources: list[dict
                               "precision": "homogeneous typed NO_HEAP SDG dependency path to exact observation seed",
                               "observation_ids": [observation_id],
                               "assumptions": ["context-insensitive predecessor traversal does not enforce matched calls"]})
+        callback = raw.get("assert_throws_callback")
+        if callback:
+            product_calls = [
+                (call, path) for call in callback["calls"]
+                if "<init>" not in call["declared_target"]
+                and (path := _source_for_signature(call["declared_target"], classes))
+            ]
+            if len(product_calls) == 1:
+                call, path = product_calls[0]
+                target = call["declared_target"]
+                origin = _endpoint(context["test_path"], call["line"], symbol=callback["callback"])
+                candidates[(path, target)] = {"logical_path": path, "symbol": target, "evidence": origin}
+                if len(relations) < MAX_RELATIONS:
+                    relations.append({"kind": "call_binding", "modality": "analysis_may",
+                                      "from": origin, "to": _endpoint(path, None, symbol=target),
+                                      "provenance": {"backend": "WALA 1.7.2", "assertion": callback["assertion"],
+                                                     "ssa_instruction": call["instruction"]},
+                                      "precision": "single declared product call in the exact assertThrows callback",
+                                      "observation_ids": [observation_id], "assumptions": []})
         for statement in raw.get("slice_statements", []):
             product_path = _source_for_signature(statement.get("method"), classes)
             line = statement.get("line")

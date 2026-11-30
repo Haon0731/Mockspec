@@ -1,0 +1,30 @@
+{
+  "schema": "mock-spec.causal-chain/3",
+  "case_id": "zipkin2.storage.cassandra.SchemaTest#getKeyspaceMetadata_failsWhenOneVersionLessThan3_11_3@9674c46f",
+  "snapshot": "93ec03acdbfffdf088e2677ec2439a7dfc5fff8d6dc85973669e6875d5e263a4",
+  "language": "java",
+  "observations": [
+    {
+      "observation": "src/test/java/zipkin2/storage/cassandra/SchemaTest.java:42  assertEquals(\"Node 22222222-2222-2222-2222-222222222222 is running Cassandra 3.11.2, but minimum version is 3.11.3\", ex.getMessage());",
+      "invocation": "src/test/java/zipkin2/storage/cassandra/SchemaTest.java:41:70  Schema.getKeyspaceMetadata(session, \"zipkin2\")",
+      "method": "src/main/java/zipkin2/storage/cassandra/Schema.java:92  @Nullable static KeyspaceMetadata getKeyspaceMetadata(CqlSession session, String keyspace)",
+      "paths": [
+        {
+          "conditions": [
+            "L96  false  version == null",
+            "L97  true  Version.parse(\"3.11.3\").compareTo(version) > 0"
+          ],
+          "outcome": "L98-100  throw new RuntimeException(String.format( \"Node %s is running Cassandra %s, but minimum version is 3.11.3\", entry.getKey(), entry.getValue().getCassandraVersion()));",
+          "context": [
+            "L93-94  com.datastax.oss.driver.api.core.metadata.Metadata metadata = session.getMetadata();  for (Map.Entry<UUID, Node> entry : metadata.getNodes().entrySet())",
+            "L95  Version version = entry.getValue().getCassandraVersion();  (guard operand at L97)",
+            "L100  entry.getKey(), entry.getValue().getCassandraVersion()  (message arguments; the version is read again)"
+          ]
+        }
+      ],
+      "unknowns": [
+        "L94  Loop limited to one entry; an earlier entry may throw first."
+      ]
+    }
+  ]
+}

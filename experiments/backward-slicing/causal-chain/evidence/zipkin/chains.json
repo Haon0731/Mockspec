@@ -1,0 +1,604 @@
+{
+  "schema": "mock-spec.causal-chain/1",
+  "case_id": "zipkin2.storage.cassandra.SchemaTest#getKeyspaceMetadata_failsWhenOneVersionLessThan3_11_3@9674c46f",
+  "snapshot": "93ec03acdbfffdf088e2677ec2439a7dfc5fff8d6dc85973669e6875d5e263a4",
+  "language": "java",
+  "observations": [
+    {
+      "observation": {
+        "at": "src/test/java/zipkin2/storage/cassandra/SchemaTest.java:41:27",
+        "read": "assertThrows(RuntimeException.class, () -> Schema.getKeyspaceMetadata(session, \"zipkin2\"))",
+        "channel": "type",
+        "expected": "RuntimeException",
+        "conditions": []
+      },
+      "invocation": {
+        "at": "src/test/java/zipkin2/storage/cassandra/SchemaTest.java:41:70",
+        "call": "Schema.getKeyspaceMetadata(session, \"zipkin2\")"
+      },
+      "paths": [
+        {
+          "steps": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7,
+            8,
+            3,
+            9,
+            10,
+            11
+          ],
+          "edges": [
+            [
+              1,
+              "reads",
+              2
+            ],
+            [
+              1,
+              "requires",
+              3
+            ],
+            [
+              2,
+              "operand",
+              4
+            ],
+            [
+              4,
+              "reads",
+              5
+            ],
+            [
+              5,
+              "operand",
+              6
+            ],
+            [
+              6,
+              "operand",
+              7
+            ],
+            [
+              7,
+              "reads",
+              8
+            ],
+            [
+              3,
+              "reads",
+              9
+            ],
+            [
+              9,
+              "reads",
+              10
+            ],
+            [
+              9,
+              "requires",
+              4
+            ],
+            [
+              10,
+              "operand",
+              11
+            ],
+            [
+              11,
+              "operand",
+              4
+            ]
+          ],
+          "on_path": []
+        },
+        {
+          "steps": [
+            12,
+            13,
+            16,
+            4,
+            5,
+            6,
+            7,
+            8,
+            17,
+            18,
+            14,
+            19,
+            20,
+            9,
+            10,
+            11,
+            15
+          ],
+          "edges": [
+            [
+              12,
+              "reads",
+              13
+            ],
+            [
+              12,
+              "requires",
+              14
+            ],
+            [
+              12,
+              "requires",
+              15
+            ],
+            [
+              13,
+              "operand",
+              16
+            ],
+            [
+              13,
+              "operand",
+              17
+            ],
+            [
+              16,
+              "operand",
+              4
+            ],
+            [
+              4,
+              "reads",
+              5
+            ],
+            [
+              5,
+              "operand",
+              6
+            ],
+            [
+              6,
+              "operand",
+              7
+            ],
+            [
+              7,
+              "reads",
+              8
+            ],
+            [
+              17,
+              "operand",
+              18
+            ],
+            [
+              18,
+              "operand",
+              4
+            ],
+            [
+              14,
+              "reads",
+              19
+            ],
+            [
+              19,
+              "operand",
+              20
+            ],
+            [
+              19,
+              "operand",
+              9
+            ],
+            [
+              9,
+              "reads",
+              10
+            ],
+            [
+              9,
+              "requires",
+              4
+            ],
+            [
+              10,
+              "operand",
+              11
+            ],
+            [
+              11,
+              "operand",
+              4
+            ],
+            [
+              15,
+              "reads",
+              9
+            ]
+          ],
+          "on_path": []
+        }
+      ],
+      "unknowns": [
+        {
+          "kind": "unknown",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:94:40",
+          "text": "loop limited to zero or one iteration · metadata.getNodes().entrySet()"
+        }
+      ],
+      "facts": {
+        "1": {
+          "kind": "throw",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:96:28",
+          "text": "new RuntimeException(\"node had no version: \" + entry.getValue())",
+          "context": []
+        },
+        "2": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:96:81",
+          "text": "entry.getValue()",
+          "context": []
+        },
+        "3": {
+          "kind": "guard",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:96:11",
+          "text": "true · version == null",
+          "context": []
+        },
+        "4": {
+          "kind": "guard",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:94:40",
+          "text": "one iteration · metadata.getNodes().entrySet()",
+          "context": []
+        },
+        "5": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:94:40",
+          "text": "metadata.getNodes().entrySet()",
+          "context": []
+        },
+        "6": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:94:40",
+          "text": "metadata.getNodes()",
+          "context": []
+        },
+        "7": {
+          "kind": "bind",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:93:56",
+          "text": "metadata = session.getMetadata()",
+          "context": []
+        },
+        "8": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:93:67",
+          "text": "session.getMetadata()",
+          "context": []
+        },
+        "9": {
+          "kind": "bind",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:95:15",
+          "text": "version = entry.getValue().getCassandraVersion()",
+          "context": []
+        },
+        "10": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:95:25",
+          "text": "entry.getValue().getCassandraVersion()",
+          "context": []
+        },
+        "11": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:95:25",
+          "text": "entry.getValue()",
+          "context": []
+        },
+        "12": {
+          "kind": "throw",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:98:9",
+          "text": "new RuntimeException(String.format(\"Node %s is running Cassandra %s, but minimum version is 3.11.3\", entry.getKey(), entry.getValue().getCassandraVersion()))",
+          "context": []
+        },
+        "13": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:98:36",
+          "text": "String.format(\"Node %s is running Cassandra %s, but minimum version is 3.11.3\", entry.getKey(), entry.getValue().getCassandraVersion())",
+          "context": []
+        },
+        "14": {
+          "kind": "guard",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:97:11",
+          "text": "true · Version.parse(\"3.11.3\").compareTo(version) > 0",
+          "context": []
+        },
+        "15": {
+          "kind": "guard",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:96:11",
+          "text": "false · version == null",
+          "context": []
+        },
+        "16": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:100:11",
+          "text": "entry.getKey()",
+          "context": []
+        },
+        "17": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:100:27",
+          "text": "entry.getValue().getCassandraVersion()",
+          "context": []
+        },
+        "18": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:100:27",
+          "text": "entry.getValue()",
+          "context": []
+        },
+        "19": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:97:11",
+          "text": "Version.parse(\"3.11.3\").compareTo(version)",
+          "context": []
+        },
+        "20": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:97:11",
+          "text": "Version.parse(\"3.11.3\")",
+          "context": []
+        }
+      }
+    },
+    {
+      "observation": {
+        "at": "src/test/java/zipkin2/storage/cassandra/SchemaTest.java:42:5",
+        "read": "assertEquals(\"Node 22222222-2222-2222-2222-222222222222 is running Cassandra 3.11.2, but minimum version is 3.11.3\", ex.getMessage())",
+        "channel": "message",
+        "expected": "Node 22222222-2222-2222-2222-222222222222 is running Cassandra 3.11.2, but minimum version is 3.11.3",
+        "conditions": []
+      },
+      "invocation": {
+        "at": "src/test/java/zipkin2/storage/cassandra/SchemaTest.java:41:70",
+        "call": "Schema.getKeyspaceMetadata(session, \"zipkin2\")"
+      },
+      "paths": [
+        {
+          "steps": [
+            1,
+            2,
+            5,
+            7,
+            8,
+            9,
+            10,
+            11,
+            6,
+            12,
+            3,
+            13,
+            14,
+            15,
+            16,
+            17,
+            4
+          ],
+          "edges": [
+            [
+              1,
+              "reads",
+              2
+            ],
+            [
+              1,
+              "requires",
+              3
+            ],
+            [
+              1,
+              "requires",
+              4
+            ],
+            [
+              2,
+              "operand",
+              5
+            ],
+            [
+              2,
+              "operand",
+              6
+            ],
+            [
+              5,
+              "operand",
+              7
+            ],
+            [
+              7,
+              "reads",
+              8
+            ],
+            [
+              8,
+              "operand",
+              9
+            ],
+            [
+              9,
+              "operand",
+              10
+            ],
+            [
+              10,
+              "reads",
+              11
+            ],
+            [
+              6,
+              "operand",
+              12
+            ],
+            [
+              12,
+              "operand",
+              7
+            ],
+            [
+              3,
+              "reads",
+              13
+            ],
+            [
+              13,
+              "operand",
+              14
+            ],
+            [
+              13,
+              "operand",
+              15
+            ],
+            [
+              15,
+              "reads",
+              16
+            ],
+            [
+              15,
+              "requires",
+              7
+            ],
+            [
+              16,
+              "operand",
+              17
+            ],
+            [
+              17,
+              "operand",
+              7
+            ],
+            [
+              4,
+              "reads",
+              15
+            ]
+          ],
+          "on_path": []
+        }
+      ],
+      "unknowns": [
+        {
+          "kind": "unknown",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:94:40",
+          "text": "loop limited to zero or one iteration · metadata.getNodes().entrySet()"
+        }
+      ],
+      "facts": {
+        "1": {
+          "kind": "throw",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:98:9",
+          "text": "new RuntimeException(String.format(\"Node %s is running Cassandra %s, but minimum version is 3.11.3\", entry.getKey(), entry.getValue().getCassandraVersion()))",
+          "context": []
+        },
+        "2": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:98:36",
+          "text": "String.format(\"Node %s is running Cassandra %s, but minimum version is 3.11.3\", entry.getKey(), entry.getValue().getCassandraVersion())",
+          "context": []
+        },
+        "3": {
+          "kind": "guard",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:97:11",
+          "text": "true · Version.parse(\"3.11.3\").compareTo(version) > 0",
+          "context": []
+        },
+        "4": {
+          "kind": "guard",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:96:11",
+          "text": "false · version == null",
+          "context": []
+        },
+        "5": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:100:11",
+          "text": "entry.getKey()",
+          "context": []
+        },
+        "6": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:100:27",
+          "text": "entry.getValue().getCassandraVersion()",
+          "context": []
+        },
+        "7": {
+          "kind": "guard",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:94:40",
+          "text": "one iteration · metadata.getNodes().entrySet()",
+          "context": []
+        },
+        "8": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:94:40",
+          "text": "metadata.getNodes().entrySet()",
+          "context": []
+        },
+        "9": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:94:40",
+          "text": "metadata.getNodes()",
+          "context": []
+        },
+        "10": {
+          "kind": "bind",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:93:56",
+          "text": "metadata = session.getMetadata()",
+          "context": []
+        },
+        "11": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:93:67",
+          "text": "session.getMetadata()",
+          "context": []
+        },
+        "12": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:100:27",
+          "text": "entry.getValue()",
+          "context": []
+        },
+        "13": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:97:11",
+          "text": "Version.parse(\"3.11.3\").compareTo(version)",
+          "context": []
+        },
+        "14": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:97:11",
+          "text": "Version.parse(\"3.11.3\")",
+          "context": []
+        },
+        "15": {
+          "kind": "bind",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:95:15",
+          "text": "version = entry.getValue().getCassandraVersion()",
+          "context": []
+        },
+        "16": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:95:25",
+          "text": "entry.getValue().getCassandraVersion()",
+          "context": []
+        },
+        "17": {
+          "kind": "call",
+          "at": "src/main/java/zipkin2/storage/cassandra/Schema.java:95:25",
+          "text": "entry.getValue()",
+          "context": []
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "schema": "mock-spec.causal-chain/3",
+  "case_id": "flask_308",
+  "snapshot": "241ef457f8d071c23e6acd658b684b11b54f13fa955e097d6bebe35dc755f47d",
+  "language": "python",
+  "observations": [
+    {
+      "observation": "tests/test_308abort.py:102:10  pytest.raises(Exception)",
+      "invocation": "tests/test_308abort.py:103:9  abort(code, *args, **kwargs)",
+      "method": "src/src/flask/helpers.py:265  def abort(code: int | BaseResponse, *args: t.Any, **kwargs: t.Any)",
+      "paths": [
+        {
+          "conditions": [],
+          "outcome": "L282:9  may propagate if _cv_app.get(None) raises; type and message supplied at boundary"
+        },
+        {
+          "conditions": [
+            "L282:8  requires true · (ctx := _cv_app.get(None)) is not None"
+          ],
+          "outcome": "L283:9  may propagate if ctx.app.aborter(code, *args, **kwargs) raises; type and message supplied at boundary",
+          "context": [
+            "L282:9  value (ctx := _cv_app.get(None))"
+          ]
+        },
+        {
+          "conditions": [
+            "L282:8  requires false · (ctx := _cv_app.get(None)) is not None"
+          ],
+          "outcome": "L285:5  may propagate if _wz_abort(code, *args, **kwargs) raises; type and message supplied at boundary",
+          "context": [
+            "L282:9  value (ctx := _cv_app.get(None))"
+          ]
+        },
+        {
+          "conditions": [
+            "L282:8  requires true · (ctx := _cv_app.get(None)) is not None"
+          ],
+          "outcome": "L285:5  may propagate if _wz_abort(code, *args, **kwargs) raises; type and message supplied at boundary",
+          "context": [
+            "L282:9  value (ctx := _cv_app.get(None))",
+            "L283:9  on path normal completion · ctx.app.aborter(code, *args, **kwargs)"
+          ]
+        }
+      ]
+    },
+    {
+      "observation": "tests/test_308abort.py:120:9  f'Aborted with {code}' in str(exc_info.value)  [tests/test_308abort.py:111:8  test guard true · has_app_context]",
+      "invocation": "tests/test_308abort.py:103:9  abort(code, *args, **kwargs)",
+      "method": "src/src/flask/helpers.py:265  def abort(code: int | BaseResponse, *args: t.Any, **kwargs: t.Any)",
+      "paths": [
+        {
+          "conditions": [],
+          "outcome": "L282:9  may propagate if _cv_app.get(None) raises; type and message supplied at boundary"
+        },
+        {
+          "conditions": [
+            "L282:8  requires true · (ctx := _cv_app.get(None)) is not None"
+          ],
+          "outcome": "L283:9  may propagate if ctx.app.aborter(code, *args, **kwargs) raises; type and message supplied at boundary",
+          "context": [
+            "L282:9  value (ctx := _cv_app.get(None))"
+          ]
+        },
+        {
+          "conditions": [
+            "L282:8  requires false · (ctx := _cv_app.get(None)) is not None"
+          ],
+          "outcome": "L285:5  may propagate if _wz_abort(code, *args, **kwargs) raises; type and message supplied at boundary",
+          "context": [
+            "L282:9  value (ctx := _cv_app.get(None))"
+          ]
+        },
+        {
+          "conditions": [
+            "L282:8  requires true · (ctx := _cv_app.get(None)) is not None"
+          ],
+          "outcome": "L285:5  may propagate if _wz_abort(code, *args, **kwargs) raises; type and message supplied at boundary",
+          "context": [
+            "L282:9  value (ctx := _cv_app.get(None))",
+            "L283:9  on path normal completion · ctx.app.aborter(code, *args, **kwargs)"
+          ]
+        }
+      ]
+    },
+    {
+      "observation": "tests/test_308abort.py:126:9  f'Werkzeug abort {code}' in str(exc_info.value)  [tests/test_308abort.py:111:8  test guard false · has_app_context]",
+      "invocation": "tests/test_308abort.py:103:9  abort(code, *args, **kwargs)",
+      "method": "src/src/flask/helpers.py:265  def abort(code: int | BaseResponse, *args: t.Any, **kwargs: t.Any)",
+      "paths": [
+        {
+          "conditions": [],
+          "outcome": "L282:9  may propagate if _cv_app.get(None) raises; type and message supplied at boundary"
+        },
+        {
+          "conditions": [
+            "L282:8  requires true · (ctx := _cv_app.get(None)) is not None"
+          ],
+          "outcome": "L283:9  may propagate if ctx.app.aborter(code, *args, **kwargs) raises; type and message supplied at boundary",
+          "context": [
+            "L282:9  value (ctx := _cv_app.get(None))"
+          ]
+        },
+        {
+          "conditions": [
+            "L282:8  requires false · (ctx := _cv_app.get(None)) is not None"
+          ],
+          "outcome": "L285:5  may propagate if _wz_abort(code, *args, **kwargs) raises; type and message supplied at boundary",
+          "context": [
+            "L282:9  value (ctx := _cv_app.get(None))"
+          ]
+        },
+        {
+          "conditions": [
+            "L282:8  requires true · (ctx := _cv_app.get(None)) is not None"
+          ],
+          "outcome": "L285:5  may propagate if _wz_abort(code, *args, **kwargs) raises; type and message supplied at boundary",
+          "context": [
+            "L282:9  value (ctx := _cv_app.get(None))",
+            "L283:9  on path normal completion · ctx.app.aborter(code, *args, **kwargs)"
+          ]
+        }
+      ]
+    }
+  ]
+}

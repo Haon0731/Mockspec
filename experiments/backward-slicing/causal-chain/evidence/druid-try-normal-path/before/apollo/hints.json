@@ -1,0 +1,282 @@
+{
+  "schema": "mock-spec.causal-chain/3",
+  "case_id": "com.ctrip.framework.apollo.configservice.controller.ConfigFileControllerTest#testQueryConfigWithGrayRelease@67a78efb",
+  "snapshot": "1b7cb859c4c025b3505a499a8286fe282c24130da3c021e69dde9bfe2d0430f5",
+  "language": "java",
+  "observations": [
+    {
+      "observation": "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:104:5  Assert.assertEquals(HttpStatus.OK, response.getStatusCode())",
+      "invocation": "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:80:9  configFileController.queryConfigAsJson(someAppId, someClusterName, someNamespace, someDataCenter, someClientIp, someClientLabel, someRequest, someResponse)",
+      "method": "src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:145  ResponseEntity queryConfigAsJson(String appId, String clusterName, String namespace, String dataCenter, String clientIp, String clientLabel, HttpServletRequest request, HttpServletResponse response)",
+      "paths": [
+        {
+          "conditions": [
+            "L243:13  requires ConfigFileController.ConfigFileOutputFormat.JSON · outputFormat",
+            "L237:9  requires false · (apolloConfig == null) || (apolloConfig.getConfigurations() == null)",
+            "L237:9  requires false · (apolloConfig == null)",
+            "L185:9  requires true · hasGrayReleaseRule",
+            "L174:9  requires false · Strings.isNullOrEmpty(clientIp)",
+            "L158:9  requires false · result == null"
+          ],
+          "outcome": "L162:5  returns new ResponseEntity<>(result, jsonResponseHeaders, HttpStatus.OK)",
+          "context": [
+            "L154:12  value result = queryConfig(ConfigFileController.ConfigFileOutputFormat.JSON, appId, clusterName, namespace, dataCenter, clientIp, clientLabel, request, response)",
+            "L155:9  enters queryConfig(ConfigFileController.ConfigFileOutputFormat.JSON, appId, clusterName, namespace, dataCenter, clientIp, clientLabel, request, response)",
+            "L187:7  returns loadConfig(outputFormat, appId, clusterName, namespace, dataCenter, clientIp, clientLabel, request, response)",
+            "L187:14  enters loadConfig(outputFormat, appId, clusterName, namespace, dataCenter, clientIp, clientLabel, request, response)",
+            "L254:5  returns result",
+            "L250:9  value result = ConfigFileController.GSON.toJson(apolloConfig.getConfigurations())",
+            "L80:36  initialized by new Gson()",
+            "L234:18  value apolloConfig = configController.queryConfig(appId, clusterName, namespace, dataCenter, \"-1\", clientIp, clientLabel, null, request, response)",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:51:24  input someAppId = \"someAppId\"",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:52:30  input someClusterName = \"someClusterName\"",
+            "L172:5  value namespace = namespaceUtil.normalizeNamespace(appId, namespace)",
+            "L170:5  value namespace = namespaceUtil.filterNamespaceName(namespace)",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:53:28  input someNamespace = \"someNamespace\"",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:54:29  input someDataCenter = \"someDataCenter\"",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:55:27  input someClientIp = \"10.1.1.1\"",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:56:30  input someClientLabel = \"myLabel\"",
+            "L179:13  value hasGrayReleaseRule = grayReleaseRulesHolder.hasGrayReleaseRule(appId, clientIp, namespace)",
+            "L113:27  initialized by new HttpHeaders()",
+            "L186:7  on path normal completion · Tracer.logEvent(\"ConfigFile.Cache.GrayRelease\", cacheKey)"
+          ]
+        },
+        {
+          "conditions": [
+            "L262:9  requires true · !Strings.isNullOrEmpty(dataCenter)",
+            "L174:9  requires false · Strings.isNullOrEmpty(clientIp)",
+            "L185:9  requires false · hasGrayReleaseRule",
+            "L195:9  requires false · Strings.isNullOrEmpty(result)",
+            "L158:9  requires false · result == null"
+          ],
+          "outcome": "L162:5  returns new ResponseEntity<>(result, jsonResponseHeaders, HttpStatus.OK)",
+          "context": [
+            "L154:12  shared with path 1, context 1–2",
+            "L227:5  returns result",
+            "L192:12  value result = localCache.getIfPresent(cacheKey)",
+            "L182:12  value cacheKey = assembleCacheKey(outputFormat, appId, clusterName, namespace, dataCenter)",
+            "L182:23  enters assembleCacheKey(outputFormat, appId, clusterName, namespace, dataCenter)",
+            "L265:5  returns ConfigFileController.STRING_JOINER.join(keyParts)",
+            "L260:18  value keyParts = Lists.newArrayList(outputFormat.getValue(), appId, clusterName, namespace)",
+            "L261:9  reads Lists.newArrayList(outputFormat.getValue(), appId, clusterName, namespace)",
+            "L261:28  enters outputFormat.getValue()",
+            "L300:7  returns value",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:51:24  shared with path 1, context 9–15",
+            "L179:13  shared with path 1, context 17–18",
+            "L263:7  on path normal completion · keyParts.add(dataCenter)",
+            "L224:7  on path normal completion · Tracer.logEvent(\"ConfigFile.Cache.Hit\", cacheKey)"
+          ]
+        },
+        {
+          "conditions": [
+            "L158:9  requires true · result == null",
+            "L237:9  requires true · (apolloConfig == null) || (apolloConfig.getConfigurations() == null)",
+            "L237:9  requires true · (apolloConfig == null)",
+            "L185:9  requires true · hasGrayReleaseRule",
+            "L174:9  requires false · Strings.isNullOrEmpty(clientIp)"
+          ],
+          "outcome": "L159:7  returns NOT_FOUND_RESPONSE",
+          "context": [
+            "L115:26  initialized by new ResponseEntity<>(HttpStatus.NOT_FOUND)",
+            "L154:12  value result = queryConfig(ConfigFileController.ConfigFileOutputFormat.JSON, appId, clusterName, namespace, dataCenter, clientIp, clientLabel, request, response)",
+            "L155:9  enters queryConfig(ConfigFileController.ConfigFileOutputFormat.JSON, appId, clusterName, namespace, dataCenter, clientIp, clientLabel, request, response)",
+            "L187:7  returns loadConfig(outputFormat, appId, clusterName, namespace, dataCenter, clientIp, clientLabel, request, response)",
+            "L187:14  enters loadConfig(outputFormat, appId, clusterName, namespace, dataCenter, clientIp, clientLabel, request, response)",
+            "L238:7  returns null",
+            "L234:18  value apolloConfig = configController.queryConfig(appId, clusterName, namespace, dataCenter, \"-1\", clientIp, clientLabel, null, request, response)",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:51:24  input someAppId = \"someAppId\"",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:52:30  input someClusterName = \"someClusterName\"",
+            "L172:5  value namespace = namespaceUtil.normalizeNamespace(appId, namespace)",
+            "L170:5  value namespace = namespaceUtil.filterNamespaceName(namespace)",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:53:28  input someNamespace = \"someNamespace\"",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:54:29  input someDataCenter = \"someDataCenter\"",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:55:27  input someClientIp = \"10.1.1.1\"",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:56:30  input someClientLabel = \"myLabel\"",
+            "L179:13  value hasGrayReleaseRule = grayReleaseRulesHolder.hasGrayReleaseRule(appId, clientIp, namespace)",
+            "L186:7  on path normal completion · Tracer.logEvent(\"ConfigFile.Cache.GrayRelease\", cacheKey)"
+          ]
+        },
+        {
+          "conditions": [
+            "L158:9  requires true · result == null",
+            "L262:9  requires true · !Strings.isNullOrEmpty(dataCenter)",
+            "L174:9  requires false · Strings.isNullOrEmpty(clientIp)",
+            "L185:9  requires false · hasGrayReleaseRule",
+            "L195:9  requires false · Strings.isNullOrEmpty(result)"
+          ],
+          "outcome": "L159:7  returns NOT_FOUND_RESPONSE",
+          "context": [
+            "L115:26  shared with path 3, context 1–3",
+            "L227:5  returns result",
+            "L192:12  value result = localCache.getIfPresent(cacheKey)",
+            "L182:12  value cacheKey = assembleCacheKey(outputFormat, appId, clusterName, namespace, dataCenter)",
+            "L182:23  enters assembleCacheKey(outputFormat, appId, clusterName, namespace, dataCenter)",
+            "L265:5  returns ConfigFileController.STRING_JOINER.join(keyParts)",
+            "L260:18  value keyParts = Lists.newArrayList(outputFormat.getValue(), appId, clusterName, namespace)",
+            "L261:9  reads Lists.newArrayList(outputFormat.getValue(), appId, clusterName, namespace)",
+            "L261:28  enters outputFormat.getValue()",
+            "L300:7  returns value",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:51:24  shared with path 3, context 8–14",
+            "L179:13  value hasGrayReleaseRule = grayReleaseRulesHolder.hasGrayReleaseRule(appId, clientIp, namespace)",
+            "L263:7  on path normal completion · keyParts.add(dataCenter)",
+            "L224:7  on path normal completion · Tracer.logEvent(\"ConfigFile.Cache.Hit\", cacheKey)"
+          ]
+        }
+      ],
+      "unknowns": [
+        "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:104:5  unknown observation path limit 4; more alternatives exist",
+        "L185:9  unknown branch expansion limit reached here",
+        "L217:32  unknown loop limited to zero or one iteration · watchedKeys",
+        "L195:9  unknown branch expansion limit reached here",
+        "L158:9  unknown branch expansion limit reached here",
+        "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:104:5  unknown mapping from the constructed return object through the observed accessor or conversion"
+      ]
+    },
+    {
+      "observation": "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:105:5  Assert.assertEquals(configurations, ConfigFileControllerTest.GSON.fromJson(response.getBody(), responseType))",
+      "invocation": "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:80:9  configFileController.queryConfigAsJson(someAppId, someClusterName, someNamespace, someDataCenter, someClientIp, someClientLabel, someRequest, someResponse)",
+      "method": "src/main/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileController.java:145  ResponseEntity queryConfigAsJson(String appId, String clusterName, String namespace, String dataCenter, String clientIp, String clientLabel, HttpServletRequest request, HttpServletResponse response)",
+      "paths": [
+        {
+          "conditions": [
+            "L158:9  requires true · result == null",
+            "L237:9  requires true · (apolloConfig == null) || (apolloConfig.getConfigurations() == null)",
+            "L237:9  requires true · (apolloConfig == null)",
+            "L185:9  requires true · hasGrayReleaseRule",
+            "L174:9  requires false · Strings.isNullOrEmpty(clientIp)"
+          ],
+          "outcome": "L159:7  returns NOT_FOUND_RESPONSE",
+          "context": [
+            "L115:26  initialized by new ResponseEntity<>(HttpStatus.NOT_FOUND)",
+            "L154:12  value result = queryConfig(ConfigFileController.ConfigFileOutputFormat.JSON, appId, clusterName, namespace, dataCenter, clientIp, clientLabel, request, response)",
+            "L155:9  enters queryConfig(ConfigFileController.ConfigFileOutputFormat.JSON, appId, clusterName, namespace, dataCenter, clientIp, clientLabel, request, response)",
+            "L187:7  returns loadConfig(outputFormat, appId, clusterName, namespace, dataCenter, clientIp, clientLabel, request, response)",
+            "L187:14  enters loadConfig(outputFormat, appId, clusterName, namespace, dataCenter, clientIp, clientLabel, request, response)",
+            "L238:7  returns null",
+            "L234:18  value apolloConfig = configController.queryConfig(appId, clusterName, namespace, dataCenter, \"-1\", clientIp, clientLabel, null, request, response)",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:51:24  input someAppId = \"someAppId\"",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:52:30  input someClusterName = \"someClusterName\"",
+            "L172:5  value namespace = namespaceUtil.normalizeNamespace(appId, namespace)",
+            "L170:5  value namespace = namespaceUtil.filterNamespaceName(namespace)",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:53:28  input someNamespace = \"someNamespace\"",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:54:29  input someDataCenter = \"someDataCenter\"",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:55:27  input someClientIp = \"10.1.1.1\"",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:56:30  input someClientLabel = \"myLabel\"",
+            "L179:13  value hasGrayReleaseRule = grayReleaseRulesHolder.hasGrayReleaseRule(appId, clientIp, namespace)",
+            "L186:7  on path normal completion · Tracer.logEvent(\"ConfigFile.Cache.GrayRelease\", cacheKey)"
+          ]
+        },
+        {
+          "conditions": [
+            "L243:13  requires ConfigFileController.ConfigFileOutputFormat.JSON · outputFormat",
+            "L237:9  requires false · (apolloConfig == null) || (apolloConfig.getConfigurations() == null)",
+            "L237:9  requires false · (apolloConfig == null)",
+            "L185:9  requires true · hasGrayReleaseRule",
+            "L174:9  requires false · Strings.isNullOrEmpty(clientIp)",
+            "L158:9  requires false · result == null"
+          ],
+          "outcome": "L162:5  returns new ResponseEntity<>(result, jsonResponseHeaders, HttpStatus.OK)",
+          "context": [
+            "L154:12  value result = queryConfig(ConfigFileController.ConfigFileOutputFormat.JSON, appId, clusterName, namespace, dataCenter, clientIp, clientLabel, request, response)",
+            "L155:9  enters queryConfig(ConfigFileController.ConfigFileOutputFormat.JSON, appId, clusterName, namespace, dataCenter, clientIp, clientLabel, request, response)",
+            "L187:7  returns loadConfig(outputFormat, appId, clusterName, namespace, dataCenter, clientIp, clientLabel, request, response)",
+            "L187:14  enters loadConfig(outputFormat, appId, clusterName, namespace, dataCenter, clientIp, clientLabel, request, response)",
+            "L254:5  returns result",
+            "L250:9  value result = ConfigFileController.GSON.toJson(apolloConfig.getConfigurations())",
+            "L80:36  initialized by new Gson()",
+            "L234:18  value apolloConfig = configController.queryConfig(appId, clusterName, namespace, dataCenter, \"-1\", clientIp, clientLabel, null, request, response)",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:51:24  input someAppId = \"someAppId\"",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:52:30  input someClusterName = \"someClusterName\"",
+            "L172:5  value namespace = namespaceUtil.normalizeNamespace(appId, namespace)",
+            "L170:5  value namespace = namespaceUtil.filterNamespaceName(namespace)",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:53:28  input someNamespace = \"someNamespace\"",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:54:29  input someDataCenter = \"someDataCenter\"",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:55:27  input someClientIp = \"10.1.1.1\"",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:56:30  input someClientLabel = \"myLabel\"",
+            "L179:13  value hasGrayReleaseRule = grayReleaseRulesHolder.hasGrayReleaseRule(appId, clientIp, namespace)",
+            "L113:27  initialized by new HttpHeaders()",
+            "L186:7  on path normal completion · Tracer.logEvent(\"ConfigFile.Cache.GrayRelease\", cacheKey)"
+          ]
+        },
+        {
+          "conditions": [
+            "L262:9  requires true · !Strings.isNullOrEmpty(dataCenter)",
+            "L174:9  requires false · Strings.isNullOrEmpty(clientIp)",
+            "L185:9  requires false · hasGrayReleaseRule",
+            "L195:9  requires false · Strings.isNullOrEmpty(result)",
+            "L158:9  requires false · result == null"
+          ],
+          "outcome": "L162:5  returns new ResponseEntity<>(result, jsonResponseHeaders, HttpStatus.OK)",
+          "context": [
+            "L154:12  shared with path 2, context 1–2",
+            "L227:5  returns result",
+            "L192:12  value result = localCache.getIfPresent(cacheKey)",
+            "L182:12  value cacheKey = assembleCacheKey(outputFormat, appId, clusterName, namespace, dataCenter)",
+            "L182:23  enters assembleCacheKey(outputFormat, appId, clusterName, namespace, dataCenter)",
+            "L265:5  returns ConfigFileController.STRING_JOINER.join(keyParts)",
+            "L260:18  value keyParts = Lists.newArrayList(outputFormat.getValue(), appId, clusterName, namespace)",
+            "L261:9  reads Lists.newArrayList(outputFormat.getValue(), appId, clusterName, namespace)",
+            "L261:28  enters outputFormat.getValue()",
+            "L300:7  returns value",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:51:24  shared with path 2, context 9–15",
+            "L179:13  shared with path 2, context 17–18",
+            "L263:7  on path normal completion · keyParts.add(dataCenter)",
+            "L224:7  on path normal completion · Tracer.logEvent(\"ConfigFile.Cache.Hit\", cacheKey)"
+          ]
+        },
+        {
+          "conditions": [
+            "L158:9  requires true · result == null",
+            "L262:9  requires true · !Strings.isNullOrEmpty(dataCenter)",
+            "L174:9  requires false · Strings.isNullOrEmpty(clientIp)",
+            "L185:9  requires false · hasGrayReleaseRule",
+            "L195:9  requires false · Strings.isNullOrEmpty(result)"
+          ],
+          "outcome": "L159:7  returns NOT_FOUND_RESPONSE",
+          "context": [
+            "L115:26  shared with path 1, context 1–3",
+            "L227:5  returns result",
+            "L192:12  value result = localCache.getIfPresent(cacheKey)",
+            "L182:12  value cacheKey = assembleCacheKey(outputFormat, appId, clusterName, namespace, dataCenter)",
+            "L182:23  enters assembleCacheKey(outputFormat, appId, clusterName, namespace, dataCenter)",
+            "L265:5  returns ConfigFileController.STRING_JOINER.join(keyParts)",
+            "L260:18  value keyParts = Lists.newArrayList(outputFormat.getValue(), appId, clusterName, namespace)",
+            "L261:9  reads Lists.newArrayList(outputFormat.getValue(), appId, clusterName, namespace)",
+            "L261:28  enters outputFormat.getValue()",
+            "L300:7  returns value",
+            "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:51:24  shared with path 1, context 8–14",
+            "L179:13  value hasGrayReleaseRule = grayReleaseRulesHolder.hasGrayReleaseRule(appId, clientIp, namespace)",
+            "L263:7  on path normal completion · keyParts.add(dataCenter)",
+            "L224:7  on path normal completion · Tracer.logEvent(\"ConfigFile.Cache.Hit\", cacheKey)"
+          ]
+        }
+      ],
+      "unknowns": [
+        "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:105:5  unknown observation path limit 4; more alternatives exist",
+        "L185:9  unknown branch expansion limit reached here",
+        "L217:32  unknown loop limited to zero or one iteration · watchedKeys",
+        "L195:9  unknown branch expansion limit reached here",
+        "L158:9  unknown branch expansion limit reached here",
+        "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:105:5  unknown mapping from the constructed return object through the observed accessor or conversion"
+      ]
+    },
+    {
+      "observation": "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:106:5  Assert.assertTrue(watchedKeys2CacheKey.isEmpty())",
+      "invocation": null,
+      "method": null,
+      "paths": [],
+      "unknowns": [
+        "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:72:13  unknown state or alias has no established producing invocation · ((Multimap<String, String>) (ReflectionTestUtils.getField(configFileController, \"watchedKeys2CacheKey\")))"
+      ]
+    },
+    {
+      "observation": "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:107:5  Assert.assertTrue(cacheKey2WatchedKeys.isEmpty())",
+      "invocation": null,
+      "method": null,
+      "paths": [],
+      "unknowns": [
+        "src/test/java/com/ctrip/framework/apollo/configservice/controller/ConfigFileControllerTest.java:75:13  unknown state or alias has no established producing invocation · ((Multimap<String, String>) (ReflectionTestUtils.getField(configFileController, \"cacheKey2WatchedKeys\")))"
+      ]
+    }
+  ]
+}

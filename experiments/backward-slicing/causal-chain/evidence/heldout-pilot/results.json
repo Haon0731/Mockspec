@@ -1,0 +1,846 @@
+{
+  "design_sha256": "abac1d6c3022ced83b9b3d3ade8453129e9bc5601a0e0b7263c20538ae7ade3c",
+  "evaluation_manifest": "out/mockbench-study/navigation-v2-preflight165-issue37-fix23/eval-manifest.csv",
+  "manifest_sha256": "f304ee30a1cf9fb88519a4348c76ee96732a55746c73a87a8b24ee5ffa3be25e",
+  "generation": "Codex CLI 0.170.0, gpt-6.2-sol, medium reasoning, 18 ephemeral contexts, no tool calls. No reference, mutants or execution feedback in either arm.",
+  "execution": "Native OpenJDK 11.0.33.1, JUnit 4, CPython 3.12.13, frozen fixture dependencies. Druid had one missing jar; the identical netty-handler-4.1.48.Final.jar from another frozen snapshot matched its runtime-lock SHA-256.",
+  "unique_raw_responses": {
+    "3fe87aa6aec127971205697d230e90603cdf81a53a68015236f24d412dbd98de": "```text\n<MOCK-STUB>\n    final Registry registry = mock(Registry.class);\n    final Counter counter = mock(Counter.class);\n    when(registry.counter(\"server.connections.idle.timeout\", \"id\", \"test-idle-state\"))\n        .thenReturn(counter);\n</MOCK-STUB>\n<VERIFY>\n    verify(counter, times(1)).increment();\n</VERIFY>\n```",
+    "4e9322609db4ccff692d000ae7c7090b69005d50d1fd95d5ab0e5c3dcbb7ae0b": "```text\n<MOCK-STUB>\n    SchemaRegistryClient registry = Mockito.mock(SchemaRegistryClient.class);\n    Mockito.when(registry.getSchemaById(ArgumentMatchers.anyInt())).thenReturn(new AvroSchema(schema));\n</MOCK-STUB>\n<VERIFY>\n    Mockito.verify(registry).getSchemaById(1234);\n</VERIFY>\n```",
+    "8e13656e3aba81a65f8ae490ca420ee28e42777ae841e6c98972e6fb3b35a792": "```text\n<mock_stub_001>\nmock_cv_app = mocker.patch(\"flask.ctx._cv_app\")\n</mock_stub_001>\n<mock_stub_002>\nmock_ctx = mocker.MagicMock()\n</mock_stub_002>\n<mock_stub_003>\nmock_cv_app.get.return_value = mock_ctx if has_context else None\n</mock_stub_003>\n<verify_001>\nmock_cv_app.get.assert_called_once_with(None)\n</verify_001>\n```",
+    "c5cfcad43cd769dbbae3f064b46a2745cac519aed5db87f4ccec379e009bc046": "```text\n<mock_stub_001>\nmock_cv_app = mocker.patch(\"flask.ctx._cv_app\")\n</mock_stub_001>\n<mock_stub_002>\nmock_ctx = mocker.Mock()\n</mock_stub_002>\n<mock_stub_003>\nmock_cv_app.get.return_value = mock_ctx if has_context else None\n</mock_stub_003>\n<verify_001>\nmock_cv_app.get.assert_called_once_with(None)\n</verify_001>\n```",
+    "48d09a0ee11166446669769ccc15dbaa26d4696cae34aae7b661f3109ee8bb9d": "```text\n<mock_stub_001>\nmock_cv_app = mocker.patch(\"flask.ctx._cv_app\")\n</mock_stub_001>\n<mock_stub_002>\nmock_ctx = mocker.Mock() if has_context else None\n</mock_stub_002>\n<mock_stub_003>\nmock_cv_app.get.return_value = mock_ctx\n</mock_stub_003>\n<verify_001>\nmock_cv_app.get.assert_called_once_with(None)\n</verify_001>\n```"
+  },
+  "cases": {
+    "netty": {
+      "case_id": "com.netflix.netty.common.CloseOnIdleStateHandlerTest#incrementCounterOnIdleStateEvent@9f103844",
+      "reference_sha256": "16935b3a8358b09ab912a5e922777933a0e7f81810c9e5c0c14cf2aa16efa3bb",
+      "mutant_id": "Netflix/zuul/CloseOnIdleStateHandlerTest_incrementCounterOnIdleStateEvent_9f10384490167aefc8a1cc55e99eb78a7155c4a0::curated::b3c54966112f18d63eb9",
+      "runtime_lock": "8ce59ef57ff39e10f5b9d4aad3c03b50c187c23e57c6fb43df6d2d2035f64795",
+      "evaluation_snapshot": "frozen-java-bank:Netflix/zuul/CloseOnIdleStateHandlerTest_incrementCounterOnIdleStateEvent_9f10384490167aefc8a1cc55e99eb78a7155c4a0",
+      "hints": {
+        "schema": "mock-spec.causal-chain/3",
+        "case_id": "com.netflix.netty.common.CloseOnIdleStateHandlerTest#incrementCounterOnIdleStateEvent@9f103844",
+        "snapshot": "6d3c0c78b8e8b58e3abb7a4f740a647f76964bbce4e5486d939ee4f3541aeec3",
+        "language": "java",
+        "observations": [
+          {
+            "observation": "src/test/java/com/netflix/netty/common/CloseOnIdleStateHandlerTest.java:52:5  Assert.assertEquals(1, CloseOnIdleStateHandlerTest.invocationCount(counter, \"increment\"))",
+            "invocation": null,
+            "method": null,
+            "paths": [],
+            "unknowns": [
+              "src/test/java/com/netflix/netty/common/CloseOnIdleStateHandlerTest.java:52:5  unknown state or alias has no established producing invocation"
+            ]
+          },
+          {
+            "observation": "src/test/java/com/netflix/netty/common/CloseOnIdleStateHandlerTest.java:53:5  Assert.assertFalse(channel.isOpen())",
+            "invocation": null,
+            "method": null,
+            "paths": [],
+            "unknowns": [
+              "src/test/java/com/netflix/netty/common/CloseOnIdleStateHandlerTest.java:41:37  unknown state or alias has no established producing invocation · new EmbeddedChannel()"
+            ]
+          }
+        ]
+      },
+      "calibration": {
+        "reference": {
+          "original": {
+            "status": "passed",
+            "evidence": [
+              "OK (1 test)"
+            ]
+          },
+          "mutant": {
+            "status": "test_failed",
+            "evidence": [
+              "org.mockito.exceptions.verification.TooManyActualInvocations:",
+              "Wanted 1 time:",
+              "But was 2 times:",
+              "Tests run: 1,  Failures: 1"
+            ]
+          }
+        },
+        "reference_no_verify": {
+          "original": {
+            "status": "passed",
+            "evidence": [
+              "OK (1 test)"
+            ]
+          },
+          "mutant": {
+            "status": "test_failed",
+            "evidence": [
+              "java.lang.AssertionError: expected:<1> but was:<2>",
+              "Tests run: 1,  Failures: 1"
+            ]
+          }
+        }
+      },
+      "arms": {
+        "base": [
+          {
+            "trial": 1,
+            "response_sha256": "3fe87aa6aec127971205697d230e90603cdf81a53a68015236f24d412dbd98de",
+            "executions": {
+              "original": {
+                "status": "passed",
+                "evidence": [
+                  "OK (1 test)"
+                ]
+              },
+              "mutant": {
+                "status": "test_failed",
+                "evidence": [
+                  "org.mockito.exceptions.verification.TooManyActualInvocations:",
+                  "Wanted 1 time:",
+                  "But was 2 times:",
+                  "Tests run: 1,  Failures: 1"
+                ]
+              }
+            },
+            "original_and_mutant_success": true,
+            "reference_verify_matched": 1,
+            "reference_verify_total": 1,
+            "extra_verifies": 0
+          },
+          {
+            "trial": 2,
+            "response_sha256": "3fe87aa6aec127971205697d230e90603cdf81a53a68015236f24d412dbd98de",
+            "executions": {
+              "original": {
+                "status": "passed",
+                "evidence": [
+                  "OK (1 test)"
+                ]
+              },
+              "mutant": {
+                "status": "test_failed",
+                "evidence": [
+                  "org.mockito.exceptions.verification.TooManyActualInvocations:",
+                  "Wanted 1 time:",
+                  "But was 2 times:",
+                  "Tests run: 1,  Failures: 1"
+                ]
+              }
+            },
+            "original_and_mutant_success": true,
+            "reference_verify_matched": 1,
+            "reference_verify_total": 1,
+            "extra_verifies": 0
+          },
+          {
+            "trial": 3,
+            "response_sha256": "3fe87aa6aec127971205697d230e90603cdf81a53a68015236f24d412dbd98de",
+            "executions": {
+              "original": {
+                "status": "passed",
+                "evidence": [
+                  "OK (1 test)"
+                ]
+              },
+              "mutant": {
+                "status": "test_failed",
+                "evidence": [
+                  "org.mockito.exceptions.verification.TooManyActualInvocations:",
+                  "Wanted 1 time:",
+                  "But was 2 times:",
+                  "Tests run: 1,  Failures: 1"
+                ]
+              }
+            },
+            "original_and_mutant_success": true,
+            "reference_verify_matched": 1,
+            "reference_verify_total": 1,
+            "extra_verifies": 0
+          }
+        ],
+        "v3": [
+          {
+            "trial": 1,
+            "response_sha256": "3fe87aa6aec127971205697d230e90603cdf81a53a68015236f24d412dbd98de",
+            "executions": {
+              "original": {
+                "status": "passed",
+                "evidence": [
+                  "OK (1 test)"
+                ]
+              },
+              "mutant": {
+                "status": "test_failed",
+                "evidence": [
+                  "org.mockito.exceptions.verification.TooManyActualInvocations:",
+                  "Wanted 1 time:",
+                  "But was 2 times:",
+                  "Tests run: 1,  Failures: 1"
+                ]
+              }
+            },
+            "original_and_mutant_success": true,
+            "reference_verify_matched": 1,
+            "reference_verify_total": 1,
+            "extra_verifies": 0
+          },
+          {
+            "trial": 2,
+            "response_sha256": "3fe87aa6aec127971205697d230e90603cdf81a53a68015236f24d412dbd98de",
+            "executions": {
+              "original": {
+                "status": "passed",
+                "evidence": [
+                  "OK (1 test)"
+                ]
+              },
+              "mutant": {
+                "status": "test_failed",
+                "evidence": [
+                  "org.mockito.exceptions.verification.TooManyActualInvocations:",
+                  "Wanted 1 time:",
+                  "But was 2 times:",
+                  "Tests run: 1,  Failures: 1"
+                ]
+              }
+            },
+            "original_and_mutant_success": true,
+            "reference_verify_matched": 1,
+            "reference_verify_total": 1,
+            "extra_verifies": 0
+          },
+          {
+            "trial": 3,
+            "response_sha256": "3fe87aa6aec127971205697d230e90603cdf81a53a68015236f24d412dbd98de",
+            "executions": {
+              "original": {
+                "status": "passed",
+                "evidence": [
+                  "OK (1 test)"
+                ]
+              },
+              "mutant": {
+                "status": "test_failed",
+                "evidence": [
+                  "org.mockito.exceptions.verification.TooManyActualInvocations:",
+                  "Wanted 1 time:",
+                  "But was 2 times:",
+                  "Tests run: 1,  Failures: 1"
+                ]
+              }
+            },
+            "original_and_mutant_success": true,
+            "reference_verify_matched": 1,
+            "reference_verify_total": 1,
+            "extra_verifies": 0
+          }
+        ]
+      }
+    },
+    "druid": {
+      "case_id": "org.apache.druid.data.input.avro.SchemaRegistryBasedAvroBytesDecoderTest#testParse@99198c02",
+      "reference_sha256": "581d6faac89c21bc897f6305f33e225c4a7f170f788965ac2159d5fb7ebf0039",
+      "mutant_id": "apache/druid/SchemaRegistryBasedAvroBytesDecoderTest_testParse_99198c02af141bc2f6579bc9070cd34fbbf33e43::curated::5dd9db328d3cc74fad7b",
+      "runtime_lock": "df77a31e46c7105b2577d002dd040a0a98e37c6552edd406e61f2a5a781ce563",
+      "evaluation_snapshot": "frozen-java-bank:apache/druid/SchemaRegistryBasedAvroBytesDecoderTest_testParse_99198c02af141bc2f6579bc9070cd34fbbf33e43",
+      "hints": {
+        "schema": "mock-spec.causal-chain/3",
+        "case_id": "org.apache.druid.data.input.avro.SchemaRegistryBasedAvroBytesDecoderTest#testParse@99198c02",
+        "snapshot": "e8dabd94929cdcb8e12fb5cd9b37495a9c697a7d3672f999872ed9f58d8125e0",
+        "language": "java",
+        "observations": [
+          {
+            "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:53:5  Assert.assertEquals(someAvroDatum.get(\"id\"), actual.get(\"id\"))",
+            "invocation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:52:28  new SchemaRegistryBasedAvroBytesDecoder(registry).parse(bb)",
+            "method": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:71  GenericRecord parse(ByteBuffer bytes)",
+            "paths": [],
+            "unknowns": [
+              "L73:5  unknown unsupported control or write · Try",
+              "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:53:5  unknown mapping from the constructed return object through the observed accessor or conversion"
+            ]
+          },
+          {
+            "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:54:5  Assert.assertEquals(someAvroDatum.get(\"eventType\").toString(), actual.get(\"eventType\").toString())",
+            "invocation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:52:28  new SchemaRegistryBasedAvroBytesDecoder(registry).parse(bb)",
+            "method": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:71  GenericRecord parse(ByteBuffer bytes)",
+            "paths": [],
+            "unknowns": [
+              "L73:5  unknown unsupported control or write · Try",
+              "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:54:5  unknown mapping from the constructed return object through the observed accessor or conversion"
+            ]
+          },
+          {
+            "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:55:5  Assert.assertEquals(someAvroDatum.get(\"someInt\"), actual.get(\"someInt\"))",
+            "invocation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:52:28  new SchemaRegistryBasedAvroBytesDecoder(registry).parse(bb)",
+            "method": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:71  GenericRecord parse(ByteBuffer bytes)",
+            "paths": [],
+            "unknowns": [
+              "L73:5  unknown unsupported control or write · Try",
+              "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:55:5  unknown mapping from the constructed return object through the observed accessor or conversion"
+            ]
+          },
+          {
+            "observation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:56:5  Assert.assertEquals(someAvroDatum.get(\"someLong\"), actual.get(\"someLong\"))",
+            "invocation": "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:52:28  new SchemaRegistryBasedAvroBytesDecoder(registry).parse(bb)",
+            "method": "src/main/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoder.java:71  GenericRecord parse(ByteBuffer bytes)",
+            "paths": [],
+            "unknowns": [
+              "L73:5  unknown unsupported control or write · Try",
+              "src/test/java/org/apache/druid/data/input/avro/SchemaRegistryBasedAvroBytesDecoderTest.java:56:5  unknown mapping from the constructed return object through the observed accessor or conversion"
+            ]
+          }
+        ]
+      },
+      "calibration": {
+        "reference": {
+          "original": {
+            "status": "passed",
+            "evidence": [
+              "OK (1 test)"
+            ]
+          },
+          "mutant": {
+            "status": "test_failed",
+            "evidence": [
+              "org.mockito.exceptions.verification.TooManyActualInvocations:",
+              "Wanted 1 time:",
+              "But was 2 times:",
+              "Tests run: 1,  Failures: 1"
+            ]
+          }
+        },
+        "reference_no_verify": {
+          "original": {
+            "status": "passed",
+            "evidence": [
+              "OK (1 test)"
+            ]
+          },
+          "mutant": {
+            "status": "passed",
+            "evidence": [
+              "OK (1 test)"
+            ]
+          }
+        }
+      },
+      "arms": {
+        "base": [
+          {
+            "trial": 1,
+            "response_sha256": "4e9322609db4ccff692d000ae7c7090b69005d50d1fd95d5ab0e5c3dcbb7ae0b",
+            "executions": {
+              "original": {
+                "status": "passed",
+                "evidence": [
+                  "OK (1 test)"
+                ]
+              },
+              "mutant": {
+                "status": "test_failed",
+                "evidence": [
+                  "org.mockito.exceptions.verification.TooManyActualInvocations:",
+                  "Wanted 1 time:",
+                  "But was 2 times:",
+                  "Tests run: 1,  Failures: 1"
+                ]
+              }
+            },
+            "original_and_mutant_success": true,
+            "reference_verify_matched": 1,
+            "reference_verify_total": 1,
+            "extra_verifies": 0
+          },
+          {
+            "trial": 2,
+            "response_sha256": "4e9322609db4ccff692d000ae7c7090b69005d50d1fd95d5ab0e5c3dcbb7ae0b",
+            "executions": {
+              "original": {
+                "status": "passed",
+                "evidence": [
+                  "OK (1 test)"
+                ]
+              },
+              "mutant": {
+                "status": "test_failed",
+                "evidence": [
+                  "org.mockito.exceptions.verification.TooManyActualInvocations:",
+                  "Wanted 1 time:",
+                  "But was 2 times:",
+                  "Tests run: 1,  Failures: 1"
+                ]
+              }
+            },
+            "original_and_mutant_success": true,
+            "reference_verify_matched": 1,
+            "reference_verify_total": 1,
+            "extra_verifies": 0
+          },
+          {
+            "trial": 3,
+            "response_sha256": "4e9322609db4ccff692d000ae7c7090b69005d50d1fd95d5ab0e5c3dcbb7ae0b",
+            "executions": {
+              "original": {
+                "status": "passed",
+                "evidence": [
+                  "OK (1 test)"
+                ]
+              },
+              "mutant": {
+                "status": "test_failed",
+                "evidence": [
+                  "org.mockito.exceptions.verification.TooManyActualInvocations:",
+                  "Wanted 1 time:",
+                  "But was 2 times:",
+                  "Tests run: 1,  Failures: 1"
+                ]
+              }
+            },
+            "original_and_mutant_success": true,
+            "reference_verify_matched": 1,
+            "reference_verify_total": 1,
+            "extra_verifies": 0
+          }
+        ],
+        "v3": [
+          {
+            "trial": 1,
+            "response_sha256": "4e9322609db4ccff692d000ae7c7090b69005d50d1fd95d5ab0e5c3dcbb7ae0b",
+            "executions": {
+              "original": {
+                "status": "passed",
+                "evidence": [
+                  "OK (1 test)"
+                ]
+              },
+              "mutant": {
+                "status": "test_failed",
+                "evidence": [
+                  "org.mockito.exceptions.verification.TooManyActualInvocations:",
+                  "Wanted 1 time:",
+                  "But was 2 times:",
+                  "Tests run: 1,  Failures: 1"
+                ]
+              }
+            },
+            "original_and_mutant_success": true,
+            "reference_verify_matched": 1,
+            "reference_verify_total": 1,
+            "extra_verifies": 0
+          },
+          {
+            "trial": 2,
+            "response_sha256": "4e9322609db4ccff692d000ae7c7090b69005d50d1fd95d5ab0e5c3dcbb7ae0b",
+            "executions": {
+              "original": {
+                "status": "passed",
+                "evidence": [
+                  "OK (1 test)"
+                ]
+              },
+              "mutant": {
+                "status": "test_failed",
+                "evidence": [
+                  "org.mockito.exceptions.verification.TooManyActualInvocations:",
+                  "Wanted 1 time:",
+                  "But was 2 times:",
+                  "Tests run: 1,  Failures: 1"
+                ]
+              }
+            },
+            "original_and_mutant_success": true,
+            "reference_verify_matched": 1,
+            "reference_verify_total": 1,
+            "extra_verifies": 0
+          },
+          {
+            "trial": 3,
+            "response_sha256": "4e9322609db4ccff692d000ae7c7090b69005d50d1fd95d5ab0e5c3dcbb7ae0b",
+            "executions": {
+              "original": {
+                "status": "passed",
+                "evidence": [
+                  "OK (1 test)"
+                ]
+              },
+              "mutant": {
+                "status": "test_failed",
+                "evidence": [
+                  "org.mockito.exceptions.verification.TooManyActualInvocations:",
+                  "Wanted 1 time:",
+                  "But was 2 times:",
+                  "Tests run: 1,  Failures: 1"
+                ]
+              }
+            },
+            "original_and_mutant_success": true,
+            "reference_verify_matched": 1,
+            "reference_verify_total": 1,
+            "extra_verifies": 0
+          }
+        ]
+      }
+    },
+    "flask": {
+      "case_id": "flask_309",
+      "reference_sha256": "2719417efb2fff0743dce9c4ce7aa78aa805672d383286f06aec4ad8081b7657",
+      "mutant_id": "flask_309::pyinteraction::0001",
+      "runtime_lock": "9465cc53e8937c39f70aa3cf1ce0a5d40bca829699a101d4bc6ca30aba430041",
+      "evaluation_snapshot": "05d14066a9fd6d4304ab9f112c48eff87017aa9622ef7c923e2ace3865630be0",
+      "hints": {
+        "schema": "mock-spec.causal-chain/3",
+        "case_id": "flask_309",
+        "snapshot": "8a1644000c6b5b642c5edb1f97d04647e4481c09d60848d74a88bdf60c3089d9",
+        "language": "python",
+        "observations": [
+          {
+            "observation": "tests/test_309after_this_request.py:76:14  pytest.raises(RuntimeError)  [tests/test_309after_this_request.py:74:8  test guard true · should_raise]",
+            "invocation": "tests/test_309after_this_request.py:77:13  after_this_request(sample_callback)",
+            "method": "src/src/flask/ctx.py:117  def after_this_request(f: ft.AfterRequestCallable[t.Any])",
+            "paths": [
+              {
+                "conditions": [],
+                "outcome": "L138:5  may propagate if _cv_app.get(None) raises; type and message supplied at boundary"
+              },
+              {
+                "conditions": [
+                  "L140:8  requires true · ctx is None or not ctx.has_request",
+                  "L140:8  requires true · ctx is None"
+                ],
+                "outcome": "L141:9  throws raise RuntimeError(\"'after_this_request' can only be used when a request context is active, such as in a view function.\")",
+                "context": [
+                  "L138:5  value ctx = _cv_app.get(None)"
+                ]
+              },
+              {
+                "conditions": [
+                  "L140:8  requires false · ctx is None or not ctx.has_request",
+                  "L140:8  requires false · ctx is None"
+                ],
+                "outcome": "L146:5  may propagate if ctx._after_request_functions.append(f) raises; type and message supplied at boundary",
+                "context": [
+                  "L138:5  value ctx = _cv_app.get(None)"
+                ]
+              },
+              {
+                "conditions": [
+                  "L140:8  requires true · ctx is None or not ctx.has_request",
+                  "L140:8  requires false · ctx is None"
+                ],
+                "outcome": "L141:9  throws raise RuntimeError(\"'after_this_request' can only be used when a request context is active, such as in a view function.\")",
+                "context": [
+                  "L138:5  value ctx = _cv_app.get(None)"
+                ]
+              }
+            ]
+          },
+          {
+            "observation": "tests/test_309after_this_request.py:79:9  'after_this_request' in str(exc_info.value)  [tests/test_309after_this_request.py:74:8  test guard true · should_raise]",
+            "invocation": "tests/test_309after_this_request.py:77:13  after_this_request(sample_callback)",
+            "method": "src/src/flask/ctx.py:117  def after_this_request(f: ft.AfterRequestCallable[t.Any])",
+            "paths": [
+              {
+                "conditions": [],
+                "outcome": "L138:5  may propagate if _cv_app.get(None) raises; type and message supplied at boundary"
+              },
+              {
+                "conditions": [
+                  "L140:8  requires true · ctx is None or not ctx.has_request",
+                  "L140:8  requires true · ctx is None"
+                ],
+                "outcome": "L141:9  throws raise RuntimeError(\"'after_this_request' can only be used when a request context is active, such as in a view function.\")",
+                "context": [
+                  "L138:5  value ctx = _cv_app.get(None)"
+                ]
+              },
+              {
+                "conditions": [
+                  "L140:8  requires false · ctx is None or not ctx.has_request",
+                  "L140:8  requires false · ctx is None"
+                ],
+                "outcome": "L146:5  may propagate if ctx._after_request_functions.append(f) raises; type and message supplied at boundary",
+                "context": [
+                  "L138:5  value ctx = _cv_app.get(None)"
+                ]
+              },
+              {
+                "conditions": [
+                  "L140:8  requires true · ctx is None or not ctx.has_request",
+                  "L140:8  requires false · ctx is None"
+                ],
+                "outcome": "L141:9  throws raise RuntimeError(\"'after_this_request' can only be used when a request context is active, such as in a view function.\")",
+                "context": [
+                  "L138:5  value ctx = _cv_app.get(None)"
+                ]
+              }
+            ]
+          },
+          {
+            "observation": "tests/test_309after_this_request.py:80:9  'request context' in str(exc_info.value)  [tests/test_309after_this_request.py:74:8  test guard true · should_raise]",
+            "invocation": "tests/test_309after_this_request.py:77:13  after_this_request(sample_callback)",
+            "method": "src/src/flask/ctx.py:117  def after_this_request(f: ft.AfterRequestCallable[t.Any])",
+            "paths": [
+              {
+                "conditions": [],
+                "outcome": "L138:5  may propagate if _cv_app.get(None) raises; type and message supplied at boundary"
+              },
+              {
+                "conditions": [
+                  "L140:8  requires true · ctx is None or not ctx.has_request",
+                  "L140:8  requires true · ctx is None"
+                ],
+                "outcome": "L141:9  throws raise RuntimeError(\"'after_this_request' can only be used when a request context is active, such as in a view function.\")",
+                "context": [
+                  "L138:5  value ctx = _cv_app.get(None)"
+                ]
+              },
+              {
+                "conditions": [
+                  "L140:8  requires false · ctx is None or not ctx.has_request",
+                  "L140:8  requires false · ctx is None"
+                ],
+                "outcome": "L146:5  may propagate if ctx._after_request_functions.append(f) raises; type and message supplied at boundary",
+                "context": [
+                  "L138:5  value ctx = _cv_app.get(None)"
+                ]
+              },
+              {
+                "conditions": [
+                  "L140:8  requires true · ctx is None or not ctx.has_request",
+                  "L140:8  requires false · ctx is None"
+                ],
+                "outcome": "L141:9  throws raise RuntimeError(\"'after_this_request' can only be used when a request context is active, such as in a view function.\")",
+                "context": [
+                  "L138:5  value ctx = _cv_app.get(None)"
+                ]
+              }
+            ]
+          },
+          {
+            "observation": "tests/test_309after_this_request.py:86:9  result is sample_callback  [tests/test_309after_this_request.py:74:8  test guard false · should_raise]",
+            "invocation": "tests/test_309after_this_request.py:83:18  after_this_request(sample_callback)",
+            "method": "src/src/flask/ctx.py:117  def after_this_request(f: ft.AfterRequestCallable[t.Any])",
+            "paths": [
+              {
+                "conditions": [
+                  "L140:8  requires false · ctx is None or not ctx.has_request",
+                  "L140:8  requires false · ctx is None"
+                ],
+                "outcome": "L147:5  returns return f",
+                "context": [
+                  "L138:5  value ctx = _cv_app.get(None)",
+                  "L146:5  on path normal completion · ctx._after_request_functions.append(f)"
+                ]
+              }
+            ]
+          },
+          {
+            "observation": "tests/test_309after_this_request.py:89:9  sample_callback in mock_ctx._after_request_functions  [tests/test_309after_this_request.py:74:8  test guard false · should_raise]",
+            "invocation": null,
+            "method": null,
+            "paths": [],
+            "unknowns": [
+              "tests/test_309after_this_request.py:89:9  unknown producing invocation not uniquely bound"
+            ]
+          },
+          {
+            "observation": "tests/test_309after_this_request.py:90:9  len(mock_ctx._after_request_functions) == 1  [tests/test_309after_this_request.py:74:8  test guard false · should_raise]",
+            "invocation": null,
+            "method": null,
+            "paths": [],
+            "unknowns": [
+              "tests/test_309after_this_request.py:90:9  unknown producing invocation not uniquely bound"
+            ]
+          }
+        ]
+      },
+      "calibration": {
+        "reference": {
+          "original": {
+            "status": "passed",
+            "evidence": [
+              "3 passed in 0.13s"
+            ]
+          },
+          "mutant": {
+            "status": "test_failed",
+            "evidence": [
+              "E   AssertionError: Expected 'get' to be called once. Called 2 times.",
+              "3 failed in 0.17s"
+            ]
+          }
+        },
+        "reference_no_verify": {
+          "original": {
+            "status": "passed",
+            "evidence": [
+              "3 passed in 0.13s"
+            ]
+          },
+          "mutant": {
+            "status": "passed",
+            "evidence": [
+              "3 passed in 0.13s"
+            ]
+          }
+        }
+      },
+      "arms": {
+        "base": [
+          {
+            "trial": 1,
+            "response_sha256": "8e13656e3aba81a65f8ae490ca420ee28e42777ae841e6c98972e6fb3b35a792",
+            "executions": {
+              "original": {
+                "status": "passed",
+                "evidence": [
+                  "3 passed in 0.14s"
+                ]
+              },
+              "mutant": {
+                "status": "test_failed",
+                "evidence": [
+                  "E   AssertionError: Expected 'get' to be called once. Called 2 times.",
+                  "3 failed in 0.18s"
+                ]
+              }
+            },
+            "original_and_mutant_success": true,
+            "reference_verify_matched": 1,
+            "reference_verify_total": 1,
+            "extra_verifies": 0
+          },
+          {
+            "trial": 2,
+            "response_sha256": "c5cfcad43cd769dbbae3f064b46a2745cac519aed5db87f4ccec379e009bc046",
+            "executions": {
+              "original": {
+                "status": "passed",
+                "evidence": [
+                  "3 passed in 0.14s"
+                ]
+              },
+              "mutant": {
+                "status": "test_failed",
+                "evidence": [
+                  "E   AssertionError: Expected 'get' to be called once. Called 2 times.",
+                  "3 failed in 0.18s"
+                ]
+              }
+            },
+            "original_and_mutant_success": true,
+            "reference_verify_matched": 1,
+            "reference_verify_total": 1,
+            "extra_verifies": 0
+          },
+          {
+            "trial": 3,
+            "response_sha256": "c5cfcad43cd769dbbae3f064b46a2745cac519aed5db87f4ccec379e009bc046",
+            "executions": {
+              "original": {
+                "status": "passed",
+                "evidence": [
+                  "3 passed in 0.13s"
+                ]
+              },
+              "mutant": {
+                "status": "test_failed",
+                "evidence": [
+                  "E   AssertionError: Expected 'get' to be called once. Called 2 times.",
+                  "3 failed in 0.19s"
+                ]
+              }
+            },
+            "original_and_mutant_success": true,
+            "reference_verify_matched": 1,
+            "reference_verify_total": 1,
+            "extra_verifies": 0
+          }
+        ],
+        "v3": [
+          {
+            "trial": 1,
+            "response_sha256": "48d09a0ee11166446669769ccc15dbaa26d4696cae34aae7b661f3109ee8bb9d",
+            "executions": {
+              "original": {
+                "status": "passed",
+                "evidence": [
+                  "3 passed in 0.13s"
+                ]
+              },
+              "mutant": {
+                "status": "test_failed",
+                "evidence": [
+                  "E   AssertionError: Expected 'get' to be called once. Called 2 times.",
+                  "3 failed in 0.19s"
+                ]
+              }
+            },
+            "original_and_mutant_success": true,
+            "reference_verify_matched": 1,
+            "reference_verify_total": 1,
+            "extra_verifies": 0
+          },
+          {
+            "trial": 2,
+            "response_sha256": "c5cfcad43cd769dbbae3f064b46a2745cac519aed5db87f4ccec379e009bc046",
+            "executions": {
+              "original": {
+                "status": "passed",
+                "evidence": [
+                  "3 passed in 0.14s"
+                ]
+              },
+              "mutant": {
+                "status": "test_failed",
+                "evidence": [
+                  "E   AssertionError: Expected 'get' to be called once. Called 2 times.",
+                  "3 failed in 0.18s"
+                ]
+              }
+            },
+            "original_and_mutant_success": true,
+            "reference_verify_matched": 1,
+            "reference_verify_total": 1,
+            "extra_verifies": 0
+          },
+          {
+            "trial": 3,
+            "response_sha256": "c5cfcad43cd769dbbae3f064b46a2745cac519aed5db87f4ccec379e009bc046",
+            "executions": {
+              "original": {
+                "status": "passed",
+                "evidence": [
+                  "3 passed in 0.14s"
+                ]
+              },
+              "mutant": {
+                "status": "test_failed",
+                "evidence": [
+                  "E   AssertionError: Expected 'get' to be called once. Called 2 times.",
+                  "3 failed in 0.18s"
+                ]
+              }
+            },
+            "original_and_mutant_success": true,
+            "reference_verify_matched": 1,
+            "reference_verify_total": 1,
+            "extra_verifies": 0
+          }
+        ]
+      }
+    }
+  },
+  "per_arm": {
+    "base": {
+      "n": 9,
+      "primary_success": 9,
+      "reference_verifies_matched": 9,
+      "extra_verifies": 0
+    },
+    "v3": {
+      "n": 9,
+      "primary_success": 9,
+      "reference_verifies_matched": 9,
+      "extra_verifies": 0
+    }
+  }
+}

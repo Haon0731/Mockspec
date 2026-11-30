@@ -1,5 +1,27 @@
 # 测试目标导向后向切片与 Mock 生成：有界探索
 
+## 当前进度
+
+**2026-11-30 最新记录** · [v3 扩样、Java 8 例配对、Apollo Oracle Path 隔离诊断与下一步](causal-chain/evidence/java8-path-audit/README.md)。
+
+当前验收 [causal-chain 原型](causal-chain/README.md)。从残缺测试的一条断言倒推，能否定位依赖对象，并说明哪次调用的返回值决定了 CUT 分支和断言结果？Mock 对象和 Stub 的最终选择交给 Coding Agent。
+
+| 路线 | 角色与证据 |
+| --- | --- |
+| 当前切片实现 · causal-chain | Java 用 Spoon、Python 用 AST 提取源码事实，共享切片器沿守卫和数据依赖回溯。v3 指 Agent 交付格式，同一实现也能输出详细事实表。比较实现改动时，分别链接改动前后的产物。[运行入口](causal-chain/run.py) · [v3 格式](causal-chain/causal-chain.schema.json) |
+| 历史基线 · navigation-v2 | Stage 1 的 74 条案例记录属于旧导航实验。引用该批结果时标明 v2。[基线说明](navigation-v2/README.md) · [Stage 1 清单](../../out/mockbench-study/navigation-v2-issue37-final-64u/stage1-74-manifest.csv) |
+| 生成后诊断 · MyBatis | 固定起始候选和已有 Stub，比较点名依赖调用与额外提供扰动反馈对 Verify 的影响。两组均保留精确 Stub，这组对照只检验反馈的增量。[设计](causal-chain/evidence/self-review-factorial/mybatis-named-read-design.json) · [逐次结果](causal-chain/evidence/self-review-factorial/mybatis-named-read-results.json) |
+
+### Case 8、5、6 的 v3 只读验收
+
+| 案例与归档 | 自动链追到哪里 | 证据断在哪里 |
+| --- | --- | --- |
+| Case 8 · Zipkin · `ensureKeyspaceMetadata_failsWhenKeyspaceMetadataIsNotNull` · [准入筛查记录](causal-chain/evidence/self-review-factorial/connected-screen.json) | 案例列在 `pending_intake`，该次筛查在读取源码前停止，尚无该例的 v3 提示。 | 待输入审核后才能判断对象、Stub 和分支。此例不计作切片失败。 |
+| Case 5 · Apollo · `testQueryConfigWithGrayRelease` · [修复后归档的提示](causal-chain/evidence/druid-try-normal-path/after/apollo/hints.json) | 测试第 104、105 行都读第 80 行调用的结果。CUT 第 179 行的 `grayReleaseRulesHolder.hasGrayReleaseRule(...)` 返回值控制第 185 行的灰度分支。一条返回 OK 的候选路径要求它为真。 | 第 104 行期望 OK，仍保留 NOT_FOUND 候选。响应 getter 和 JSON 转换的语义未知，无法仅凭灰度 Stub 确定断言结果。第 106、107 行的反射字段也未绑定到产生该状态的调用。 |
+| Case 6 · Zipkin · `getKeyspaceMetadata_failsWhenOneVersionLessThan3_11_3` · [异常消息提示](causal-chain/evidence/zipkin/hints.json) | 从 `session.getMetadata()` 追到节点。CUT 第 95 行读取的版本非空且低于 3.11.3 时走到第 98 行抛出。第 100 行再读节点键和版本以构造消息。测试第 42 行的消息断言把出口缩小到这一处，期望版本为 3.11.2。 | 循环最多展开一次。链能说明当前节点怎样触发异常，仍需结合测试中的节点顺序判断较早节点能否先退出。 |
+
+## 历史探索与对照
+
 2026-11-09 更新：[完整 MockBench 上的方案调研](full-benchmark-research.md)回到测试目标导向
 后向切片主线，结合165例目标测试盘点重新提出验证设计。下文保留三例历史探索；其中的
 后端优先级属于当时建议，不代表当前已经选定 WALA 或符号执行。

@@ -1,0 +1,448 @@
+--- before/chain.py
++++ after/chain.py
+@@ -73,6 +73,7 @@
+     last_field_write: dict = field(default_factory=dict)
+     end: str = ""
+     value: Value | None = None
++    in_java_try: bool = False
+ 
+ 
+ def interleave(streams):
+@@ -130,6 +131,11 @@
+             groups.setdefault(shape, []).append(item)
+         yield from islice(interleave(groups.values()), width)
+ 
++    def external_java_result(self, node):
++        if self.language == "java" and node.kind == "call" and node.key not in self.methods:
++            return (self.fact("unknown", node.at, "external result semantics unavailable · " + node.text),)
++        return ()
++
+     def evaluate(self, n, f):
+         self.work += 1
+         if self.work > 16000:
+@@ -161,6 +167,22 @@
+                         guard = self.fact("guard", left.at, ("false" if skip == "true" else "true") + " · " + left.text)
+                         yield replace(b, facts=merge(because(guard, a.facts), b.facts))
+             return
++        if n.kind == "choice":
++            condition, yes, no = n.args
++            for test in self.evaluate(condition, f):
++                if test.exception:
++                    yield test
++                    continue
++                for label, arm in (("true", yes), ("false", no)):
++                    if test.text.lower() in {"true", "false"} and test.text.lower() != label:
++                        continue
++                    guard = self.fact("guard", condition.at, label + " · " + condition.text)
++                    for value in self.evaluate(arm, f):
++                        selected = self.fact("selection", arm.at, arm.text)
++                        yield replace(value, facts=merge(
++                            because(selected, value.facts), because(guard, test.facts),
++                            self.external_java_result(arm)))
++            return
+         def arguments(index, values):
+             if index == len(n.args):
+                 yield values
+@@ -206,6 +228,10 @@
+                 dependencies = because(detail, *(v.facts for v in values), relation="operand")
+                 if n.meta.get("binding_gap"):
+                     dependencies = merge((self.fact("unknown", n.at, n.meta["binding_gap"]),), dependencies)
++                if (n.meta.get("external_receiver") and values and values[0].facts
++                        and values[0].facts[0].kind == "test_argument"):
++                    dependencies = merge(dependencies, (self.fact("unknown", n.at,
++                        "external receiver state/result unresolved after visible calls · " + n.text),))
+                 if self.exception_query and self.language == "python":
+                     yield Value(n.text, dependencies, "external")
+                 yield Value(n.text, dependencies)
+@@ -244,10 +270,16 @@
+         if n.kind == "gap":
+             yield replace(f, end="cut", value=Value("", (self.fact("unknown", n.at, n.text),)))
+             return
+-        if n.kind == "try":
+-            for branch in self.block(n.body, [f]):
++        if n.kind in {"try", "try_normal"}:
++            normal_only = n.kind == "try_normal"
++            if normal_only:
++                self.stop(n, "Java catch dispatch and implicit exceptions unresolved; normal try body only")
++            entry_frame = replace(f, in_java_try=True) if normal_only else f
++            for branch in self.block(n.body, [entry_frame]):
+                 if branch.end != "throw":
+-                    yield branch
++                    yield replace(branch, in_java_try=f.in_java_try) if normal_only else branch
++                    continue
++                if normal_only:
+                     continue
+                 typ = branch.value.exception
+                 handlers = n.meta["handlers"]
+@@ -318,8 +350,10 @@
+                 yield replace(f, end="throw", value=val)
+             elif n.kind == "return":
+                 fact = self.fact("return", n.at, n.text)
+-                yield replace(f, end="return", value=replace(v, facts=merge(
+-                    because(fact, v.facts), because(fact, f.guards, relation="requires"))))
++                dependencies = merge(because(fact, v.facts), because(fact, f.guards, relation="requires"))
++                if f.in_java_try:
++                    dependencies = merge(dependencies, self.external_java_result(expr))
++                yield replace(f, end="return", value=replace(v, facts=dependencies))
+             elif n.kind == "bind":
+                 fact = self.fact("bind", n.at, n.text)
+                 assigned = Value(v.text, merge(because(fact, v.facts), because(fact, f.guards, relation="requires")))
+--- before/java_front.py
++++ after/java_front.py
+@@ -89,7 +89,14 @@
+             target = first(n, "TARGET")
+             if self.counts[sig] != 1 and target and target["kind"] != "TypeAccess":
+                 params.insert(0, self.expr(target))
++                if target["kind"] == "VariableRead":
++                    meta["external_receiver"] = key(target)
+             return self.node("call", n, args=tuple(params), key=sig, meta=meta)
++        if kind == "Conditional":
++            condition, yes, no = (first(n, role) for role in ("CONDITION", "THEN", "ELSE"))
++            if all(x is not None for x in (condition, yes, no)):
++                return self.node("choice", n, args=tuple(self.expr(x) for x in (condition, yes, no)))
++            return self.node("opaque", n, text="conditional operands unavailable · " + expr_text(n))
+         operands = tuple(self.expr(c) for c in children(n) if "line" in c and c["role"] != "TYPE")
+         if n.get("operator") in {"OR", "AND"}:
+             return self.node("short", n, args=operands, key=n["operator"].lower())
+@@ -137,6 +144,13 @@
+             return (self.node("if" if kind == "If" else "loop", cond, args=(self.expr(cond),),
+                               key=key(first(n, "FOREACH_VARIABLE")) if kind == "ForEach" else "",
+                               body=self.block(body), other=self.block(first(n, "ELSE"))),)
++        if kind == "Try":
++            body = first(n, "BODY")
++            if not body or first(n, "FINALIZER") or first(n, "RESOURCE"):
++                return (self.node("gap", n, text="try body, finally or resource cleanup unresolved"),)
++            # Java handlers/implicit exception dispatch are explicitly outside
++            # this subset; the normal body is still useful for value observers.
++            return (self.node("try_normal", n, body=self.block(body)),)
+         if kind == "Switch":
+             cond = first(n, "EXPRESSION")
+             cases = []
+@@ -161,13 +175,27 @@
+         self.owner = test["owner"]
+         env, calls, queries = {}, [], []
+         origins, literals = {}, {}
++        fluent, setup = set(), {}
++
++        def remember(assigned, rhs):
++            origins[assigned] = self.node("origin", rhs)
++            setup.pop(assigned, None)
++            fluent.discard(assigned)
++            receiver = first(rhs, "TARGET")
++            if rhs["kind"] == "Invocation" and receiver and receiver["kind"] == "Invocation":
++                fluent.add(assigned)
+ 
+         def roots(n):
+             if n["kind"] == "Invocation" and self.signature(n) in self.methods:
+                 call = self.expr(n)
+                 for arg in call.args:
+-                    if arg.kind == "read" and arg.key in literals:
++                    if arg.kind != "read":
++                        continue
++                    if arg.key in literals:
+                         arg.meta["definition"] = literals[arg.key]
++                    elif arg.key in origins and (arg.key in fluent or arg.key in setup):
++                        arg.meta["input_origin"] = origins[arg.key]
++                        arg.meta["input_context"] = tuple(setup.get(arg.key, ()))
+                 calls.append(call)
+                 return [(call, "value", "")]
+             if n["kind"] in {"VariableRead", "FieldRead"}:
+@@ -192,6 +220,9 @@
+                     if n["kind"] in {"VariableWrite", "FieldWrite"}:
+                         env.pop(key(n), None)
+                         literals.pop(key(n), None)
++                        origins.pop(key(n), None)
++                        setup.pop(key(n), None)
++                        fluent.discard(key(n))
+                 continue
+             n = first(stmt, "DEFAULT_EXPRESSION") if stmt["kind"] == "LocalVariable" else stmt
+             if not n:
+@@ -199,17 +230,25 @@
+             refs = roots(n)
+             if stmt["kind"] == "LocalVariable":
+                 env[key(stmt)] = refs
+-                origins[key(stmt)] = self.node("origin", n)
++                remember(key(stmt), n)
+                 if n["kind"] == "Literal":
+                     literals[key(stmt)] = self.node("bind", n, text=expr_text(n))
+             if stmt["kind"] == "Assignment":
+                 assigned = key(first(stmt, "ASSIGNED"))
+                 rhs = first(stmt, "ASSIGNMENT")
+                 env[assigned] = roots(rhs)
++                remember(assigned, rhs)
+                 literals.pop(assigned, None)
+                 if rhs["kind"] == "Literal":
+                     literals[assigned] = self.node("bind", rhs)
+-            if n["kind"] != "Invocation" or n["name"] not in {"assertThrows", "assertEquals", "assertTrue", "assertFalse"}:
++            if n["kind"] != "Invocation":
++                continue
++            if n["name"] not in {"assertThrows", "assertEquals", "assertTrue", "assertFalse"}:
++                receiver = first(n, "TARGET")
++                if not refs and receiver and receiver["kind"] == "VariableRead" and key(receiver) in origins:
++                    prior = setup.setdefault(key(receiver), [])
++                    prior.append(self.node("input_context", n))
++                    del prior[:-4]
+                 continue
+             args = children(n, "ARGUMENT")
+             actual = args[-1]
+@@ -247,9 +286,19 @@
+             if channel == "type" and n["name"] != "assertThrows":
+                 channel = "message" if any(x.get("name") == "getMessage" for x in walk(actual)) else "value"
+             projection = ""
+-            if channel == "value" and any(x["kind"] == "Invocation" and self.signature(x) not in self.methods for x in walk(actual)):
+-                projection = "已追到 CUT 返回对象的构造。测试端读取或转换该对象的实现不可见，最终等值关系仍待核实。"
+-            queries.append(Query(obs, call, channel, typ if channel == "type" else expected, typ, projection=projection,
++            unknowns = []
++            if channel == "value":
++                for x in walk(actual):
++                    if x["kind"] == "Invocation" and self.signature(x) not in self.methods and any(
++                            root.at == call.at for root, _, _ in roots(x)):
++                        access = self.node("access", x)
++                        # Anchor at the observation; replacing just the expected
++                        # operand may move the actual expression's column.
++                        unknowns.append(Fact("unknown", obs.at, "observed accessor or conversion semantics unavailable · " + access.text))
++                if unknowns:
++                    projection = "测试端读取或转换 CUT 返回值的实现不可见，最终等值关系仍待核实。"
++            queries.append(Query(obs, call, channel, typ if channel == "type" else expected, typ,
++                                 unknowns=unknowns, projection=projection,
+                                  direct_equality=n["name"] == "assertEquals" and not projection))
+         if not queries:
+             for c in {c.at: c for c in calls}.values():
+--- before/observe.py
++++ after/observe.py
+@@ -49,8 +49,20 @@
+         env = {}
+         for param, arg in zip(method.params, call.args):
+             definition = arg.meta.get("definition")
+-            env[param] = (Value(definition.text, (Fact("input", definition.at, arg.text + " = " + definition.text),))
+-                          if definition else Value(arg.text))
++            origin = arg.meta.get("input_origin")
++            if definition:
++                env[param] = Value(definition.text, (Fact("input", definition.at, arg.text + " = " + definition.text),))
++            elif origin:
++                # Coordinates tie test statements to this argument, not to a
++                # particular mutation of its referent or result of a later read.
++                setup = tuple(Fact("input_context", item.at, item.text) for item in arg.meta["input_context"])
++                binding = Fact("test_argument", arg.at, arg.text + " is the argument here")
++                source = Fact("input_origin", origin.at, arg.text + " = " + origin.text)
++                env[param] = Value(arg.text, merge(
++                    because(binding, (source,), relation="argument_origin"),
++                    because(binding, setup, relation="prior_receiver_context")))
++            else:
++                env[param] = Value(arg.text)
+         if len(call.args) != len(method.params):
+             issues.append(Fact("unknown", call.at, "argument binding incomplete"))
+         engine.stack.append(call.key)
+@@ -170,7 +182,9 @@
+     lines += [f"- `{p}`" for p in sorted(files)] + [""]
+     labels = {"return": "返回", "guard": "条件", "throw": "抛出", "propagate": "传播",
+               "bind": "取值", "call": "调用", "helper": "进入 CUT", "initial": "初始化",
+-              "input": "测试输入", "state": "状态", "catch": "捕获", "on_path": "路径上"}
++              "input": "测试输入", "test_argument": "测试实参", "input_origin": "测试实参来源",
++              "input_context": "实参接收者先前调用（效果未知）", "selection": "选中表达式",
++              "state": "状态", "catch": "捕获", "on_path": "路径上"}
+     previous = {}
+     for o in report["observations"]:
+         obs = o["observation"]
+--- before/hints.py
++++ after/hints.py
+@@ -48,7 +48,10 @@
+         method=declaration, paths=[])
+     labels = {"throw": "throws", "return": "returns", "state": "reads state",
+               "propagate": "may propagate", "helper": "enters", "bind": "value",
+-              "input": "input", "initial": "initialized by", "catch": "catches", "call": "reads"}
++              "input": "input", "test_argument": "test argument", "input_origin": "input origin",
++              "selection": "selected expression",
++              "input_context": "prior call on test argument (effect unknown)",
++              "initial": "initialized by", "catch": "catches", "call": "reads"}
+     for path in record["paths"]:
+         rows = [record["facts"][str(i)] for i in path["steps"]]
+         conditions, context, outcome = [], [], None
+@@ -77,8 +80,8 @@
+             result["paths"].append(view)
+     compact_contexts(result["paths"])
+     unknowns = [located(row, "unknown") for row in record["unknowns"]]
+-    if obs.get("projection"):
+-        unknowns.append(f"{obs['at']}  unknown mapping from the constructed return object through the observed accessor or conversion")
++    if obs.get("projection") and not any("observed accessor or conversion semantics" in row for row in unknowns):
++        unknowns.append(f"{obs['at']}  unknown mapping from the CUT return through the observed accessor or conversion")
+     if unknowns:
+         result["unknowns"] = unknowns
+     return result
+--- before/test_chains.py
++++ after/test_chains.py
+@@ -260,3 +260,149 @@
+     assert paths[0]["context"] == [*common, first_call]
+     assert paths[1]["context"] == paths[2]["context"] == ["L2:1  shared with path 1, context 1–2", next_call]
+     assert paths[3]["context"] == [*common, next_call]
++
++
++def test_java_try_tracks_selected_operand_without_inventing_buffer_state():
++    if not os.getenv("CAUSAL_JDK") or not os.getenv("CAUSAL_JAR"):
++        pytest.skip("requires JDK and Spoon jar")
++    test = source("ReaderTest.java", """
++        import static org.junit.Assert.*;
++        class ReaderTest { void check() {
++            Buf input = Buf.create().putToken(42).putData();
++            input.rewind();
++            new Noise().unrelated();
++            Reader decoder = new Reader();
++            Record out = decoder.decode(input);
++            assertEquals(7, out.field("key"));
++        } }
++    """)
++    cut = source("Reader.java", """
++        class Reader {
++            Provider dep;
++            Record decode(Buf input) {
++                try {
++                    input.skip();
++                    int token = input.take();
++                    Object format = dep.lookup(token);
++                    Object descriptor = format instanceof Special ? ((Special) format).unwrap() : null;
++                    Codec reader = new Codec(descriptor);
++                    return reader.read(input);
++                } catch (Exception e) {
++                    return new Record();
++                }
++            }
++        }
++    """)
++    front = Java(parse_units([test, cut], Path(os.environ["CAUSAL_JDK"]), Path(os.environ["CAUSAL_JAR"])))
++    observed, = analyze(front, "java", "ReaderTest#check", 4)
++    assert observed["invocation"]["at"].startswith("ReaderTest.java:7:")
++    assert len(observed["paths"]) == 2
++    for p in observed["paths"]:
++        rows = facts(observed, p)
++        assert any(f["kind"] == "return" and f["text"] == "reader.read(input)" for f in rows)
++        assert not any("new Record()" in f["text"] for f in rows)
++        assert any("input.skip()" in f["text"] for f in facts(observed, p, "on_path"))
++        assert any("putToken(42)" in f["text"] and f["at"].startswith("ReaderTest.java:3:") for f in rows)
++        assert any("input.rewind()" in f["text"] and f["at"].startswith("ReaderTest.java:4:") for f in rows)
++        assert not any("unrelated" in f["text"] for f in rows)
++        guard, = [f for f in rows if f["kind"] == "guard"]
++        assert "format instanceof" in guard["text"]
++        assert any("unwrap()" in f["text"] for f in rows if f["kind"] == "call") == guard["text"].startswith("true")
++        by_text = {f["text"]: i for i, f in observed["facts"].items() if int(i) in p["steps"]}
++        assert [int(by_text["dep.lookup(token)"]), "operand", int(by_text["token = input.take()"])] in p["edges"]
++    reasons = observed["unknowns"]
++    assert any(v["at"].startswith("Reader.java:6:") and "receiver state" in v["text"] for v in reasons)
++    assert any(v["at"].startswith("ReaderTest.java:8:") and 'out.field("key")' in v["text"] for v in reasons)
++    assert any("catch dispatch" in v["text"] for v in reasons)
++
++
++def test_java_try_does_not_bypass_finally_or_claim_throw_escapes():
++    if not os.getenv("CAUSAL_JDK") or not os.getenv("CAUSAL_JAR"):
++        pytest.skip("requires JDK and Spoon jar")
++    test = source("UnitTest.java", """
++        import static org.junit.Assert.*;
++        class UnitTest { void check() {
++            Unit u = new Unit();
++            assertEquals(2, u.finalized());
++            assertThrows(IllegalStateException.class, () -> u.handled());
++        } }
++    """)
++    cut = source("Unit.java", """
++        class Unit {
++            int finalized() { try { return 1; } finally { return 2; } }
++            int handled() { try { throw new IllegalStateException(); }
++                catch (IllegalStateException e) { return 3; } }
++        }
++    """)
++    front = Java(parse_units([test, cut], Path(os.environ["CAUSAL_JDK"]), Path(os.environ["CAUSAL_JAR"])))
++    finalized, handled = analyze(front, "java", "UnitTest#check", 4, agent_view=True)
++    assert not finalized["paths"] and any("finally" in reason for reason in finalized["unknowns"])
++    assert not handled["paths"] and any("catch dispatch" in reason for reason in handled["unknowns"])
++
++
++def test_java_frozen_druid_reaches_avro_reader_and_preserves_external_boundaries():
++    from run import load_inputs
++
++    required = ("CAUSAL_REGISTRY", "CAUSAL_INVENTORY", "CAUSAL_JDK", "CAUSAL_JAR")
++    if not all(os.environ.get(key) for key in required):
++        pytest.skip("requires the reviewed Java registry, inventory, JDK and Spoon jar")
++    args = SimpleNamespace(
++        case="org.apache.druid.data.input.avro.SchemaRegistryBasedAvroBytesDecoderTest#testParse@99198c02",
++        snapshot=None, cut=None, registry=Path(os.environ["CAUSAL_REGISTRY"]),
++        inventory=os.environ["CAUSAL_INVENTORY"], jdk=Path(os.environ["CAUSAL_JDK"]),
++        jar=Path(os.environ["CAUSAL_JAR"]))
++    test, cut, language, selector, snapshot = load_inputs(args)
++    assert snapshot == "e8dabd94929cdcb8e12fb5cd9b37495a9c697a7d3672f999872ed9f58d8125e0"
++    front = Java(parse_units([test, cut], args.jdk, args.jar))
++    reports = analyze(front, language, selector, 4)
++    hints = analyze(front, language, selector, 4, agent_view=True)
++    assert len(reports) == len(hints) == 4
++    assert all(h["paths"] == hints[0]["paths"] for h in hints)
++    for o, h, n, field in zip(reports, hints, range(53, 57), ("id", "eventType", "someInt", "someLong")):
++        assert o["invocation"]["at"].startswith(test.logical_path + ":52:")
++        assert o["observation"]["at"].startswith(test.logical_path + f":{n}:")
++        assert f'actual.get("{field}")' in o["observation"]["read"]
++        assert len(o["paths"]) == 2
++        assert all(p["outcome"].startswith("L81:") and "returns reader.read(" in p["outcome"] for p in h["paths"])
++        assert any(u.startswith("L75:") and "receiver state" in u for u in h["unknowns"])
++        assert any(f":{n}:" in u and f'actual.get("{field}")' in u and "semantics unavailable" in u
++                   for u in h["unknowns"])
++        assert any(u.startswith("L81:") and "external result semantics unavailable" in u for u in h["unknowns"])
++        for p in o["paths"]:
++            rows = {int(i): o["facts"][i] for i in map(str, p["steps"])}
++            def find(kind, line, snippet):
++                result, = (i for i, r in rows.items() if r["kind"] == kind
++                           and int(r["at"].rsplit(":", 2)[1]) == line and snippet in r["text"])
++                return result
++            ret = find("return", 81, "reader.read")
++            read = find("call", 81, "reader.read")
++            ctor = find("bind", 80, "new GenericDatumReader")
++            schema = find("bind", 79, "schema =")
++            parsed = find("bind", 78, "parsedSchema =")
++            registry = find("call", 78, "registry.getSchemaById")
++            id_value = find("bind", 75, "id = bytes.getInt")
++            read_int = find("call", 75, "bytes.getInt")
++            actual_arg = find("test_argument", 52, "bb")
++            written = find("input_origin", 48, "putInt(1234)")
++            rewind = find("input_context", 49, "bb.rewind()")
++            expected_edges = [
++                [ret, "reads", read], [read, "operand", ctor], [ctor, "reads", schema],
++                [parsed, "reads", registry], [registry, "operand", id_value], [id_value, "reads", read_int],
++                [read_int, "operand", actual_arg], [actual_arg, "argument_origin", written],
++                [actual_arg, "prior_receiver_context", rewind],
++            ]
++            for edge in expected_edges:
++                assert edge in p["edges"]
++            assert all([read_int, rel, i] not in p["edges"] for i in (written, rewind) for rel in ("reads", "operand"))
++            guard, = (v["text"] for v in rows.values() if v["kind"] == "guard")
++            assert "parsedSchema instanceof AvroSchema" in guard
++            if guard.startswith("true"):
++                arm = find("selection", 79, "rawSchema()")
++                raw = find("call", 79, "rawSchema()")
++                assert [schema, "reads", arm] in p["edges"] and [arm, "reads", raw] in p["edges"]
++                assert [raw, "operand", parsed] in p["edges"]
++            else:
++                arm = find("selection", 79, "null")
++                assert [schema, "reads", arm] in p["edges"]
++                assert not any(v["kind"] == "call" and "rawSchema()" in v["text"] for v in rows.values())
++            assert any("bytes.get()" in v["text"] for v in facts(o, p, "on_path"))
+--- before/README.md
++++ after/README.md
+@@ -58,6 +58,13 @@
+ 
+ 18 份候选中，每份都恰好匹配本案例的一条参考 Verify，无额外 Verify。每例的三对比较均持平。Netty 和 Druid 各自六份候选逐字相同。Flask 的 Mock 创建方式有差异，实际断言和检出能力一致。两项 Java 切片共六个观察没有输出连通路径，基线也已达到三个重复调用变异的得分上限。结果只覆盖这三个案例和一种变异操作。采用本机 Java 11、Python 3.12 和冻结依赖评估；Druid 缺少的一个 JAR 从另一冻结快照按该案例运行锁中的 SHA-256 核对后使用。[原始候选、v3 提示、校准和逐次运行结果](evidence/heldout-pilot/results.json)
+ 
++## Druid Java 正常路径修复
++
++[独立的前后对照与复核](evidence/druid-try-normal-path/README.md)。
++四个观察均由空路径恢复为两条带守卫的候选。Avro 分支将 registry 返回值经
++`rawSchema()` 接到 reader 和解码结果；测试缓冲区的来源和先前调用可定位，
++但 `getInt()` 是否读到 1234 仍留作外部状态边界。此修复不更新上面的生成消融。
++
+ ## v1 原型产物
+ 
+ | 案例 | 从这里读 | 对照问题 |
+@@ -97,7 +104,7 @@
+ [Java 前端](java_front.py)复用 spoon-preflight 的语法投影，并补充声明身份及坐标。[Python 前端](python_front.py)复用 criteria 的测试观察定位和 path-pilot 的行号换算。[共享切片器](chain.py)沿有界分支记录赋值来源和守卫；[观察绑定与回溯](observe.py)从匹配的出口逆向遍历数据和控制依赖，只交付本观察所用事实及路径旁注。外部边界停在可见调用点，动态绑定、外部写入、反射别名及截断会留下局部未知。
+ 
+ - 单观察默认最多保留 **4 条路径**，可用 `--limit 1..64` 调整。内部对不同出口交错取样，循环只分析零次或一次。连续分支在构造中也受限，同时受调用深度和分析步数限制。触及上限时记录源码位置，替代路径不保证穷尽。
+-- Java 当前展开已选 CUT 单元中可绑定的方法，跟踪显式抛出及 helper 传播。Java 外部调用的隐式异常、复杂处理器、跨文件分派，以及第三方对象 getter 对构造参数的精确映射仍超出这次验证。Apollo 返回路径是候选解释，状态码读取与 JSON 转换的实现不可见。
++- Java 当前展开已选 CUT 单元中可绑定的方法，跟踪显式抛出及 helper 传播。普通 Java `try` 下进入正常路径，`?:` 按守卫选择一侧；已定位实参的测试端来源和先前接收者调用只作为上下文，不解释其外部状态。Java 隐式异常和 catch 分派、finally、资源自动关闭、跨文件分派，以及第三方 getter 或解码 API 的具体语义仍不在验证范围。Apollo 返回路径是候选解释，状态码读取与 JSON 转换的实现不可见。
+ - Python 支持顶层可绑定函数、简单局部与字段、显式 return/raise、受支持的 try/except 和 pytest.raises。外部调用抛出的类型或消息为条件式终点。复杂别名、动态类型层次、finally、生成器及跨迭代状态仍有限。
+ - 已验收重赋值、切换观察调用、切换守卫、正常和异常出口、直接字段读写、未知外部写入、无观察和路径截断。生产 Scenario Agent、全量数据集与下游生成质量不在本实验验收范围。
+ 

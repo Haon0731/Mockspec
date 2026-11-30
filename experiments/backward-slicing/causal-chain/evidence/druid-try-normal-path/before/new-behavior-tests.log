@@ -1,0 +1,88 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_____ test_java_try_tracks_selected_operand_without_inventing_buffer_state _____
+
+    def test_java_try_tracks_selected_operand_without_inventing_buffer_state():
+        if not os.getenv("CAUSAL_JDK") or not os.getenv("CAUSAL_JAR"):
+            pytest.skip("requires JDK and Spoon jar")
+        test = source("ReaderTest.java", """
+            import static org.junit.Assert.*;
+            class ReaderTest { void check() {
+                Buf input = Buf.create().putToken(42).putData();
+                input.rewind();
+                new Noise().unrelated();
+                Reader decoder = new Reader();
+                Record out = decoder.decode(input);
+                assertEquals(7, out.field("key"));
+            } }
+        """)
+        cut = source("Reader.java", """
+            class Reader {
+                Provider dep;
+                Record decode(Buf input) {
+                    try {
+                        input.skip();
+                        int token = input.take();
+                        Object format = dep.lookup(token);
+                        Object descriptor = format instanceof Special ? ((Special) format).unwrap() : null;
+                        Codec reader = new Codec(descriptor);
+                        return reader.read(input);
+                    } catch (Exception e) {
+                        return new Record();
+                    }
+                }
+            }
+        """)
+        front = Java(parse_units([test, cut], Path(os.environ["CAUSAL_JDK"]), Path(os.environ["CAUSAL_JAR"])))
+        observed, = analyze(front, "java", "ReaderTest#check", 4)
+        assert observed["invocation"]["at"].startswith("ReaderTest.java:7:")
+>       assert len(observed["paths"]) == 2
+E       assert 0 == 2
+E        +  where 0 = len([])
+
+experiments/backward-slicing/causal-chain/test_chains.py:299: AssertionError
+----------------------------- Captured stderr call -----------------------------
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+_________ test_java_try_does_not_bypass_finally_or_claim_throw_escapes _________
+
+    def test_java_try_does_not_bypass_finally_or_claim_throw_escapes():
+        if not os.getenv("CAUSAL_JDK") or not os.getenv("CAUSAL_JAR"):
+            pytest.skip("requires JDK and Spoon jar")
+        test = source("UnitTest.java", """
+            import static org.junit.Assert.*;
+            class UnitTest { void check() {
+                Unit u = new Unit();
+                assertEquals(2, u.finalized());
+                assertThrows(IllegalStateException.class, () -> u.handled());
+            } }
+        """)
+        cut = source("Unit.java", """
+            class Unit {
+                int finalized() { try { return 1; } finally { return 2; } }
+                int handled() { try { throw new IllegalStateException(); }
+                    catch (IllegalStateException e) { return 3; } }
+            }
+        """)
+        front = Java(parse_units([test, cut], Path(os.environ["CAUSAL_JDK"]), Path(os.environ["CAUSAL_JAR"])))
+        finalized, handled = analyze(front, "java", "UnitTest#check", 4, agent_view=True)
+>       assert not finalized["paths"] and any("finally" in reason for reason in finalized["unknowns"])
+E       assert (not [] and False)
+E        +  where False = any(<generator object test_java_try_does_not_bypass_finally_or_claim_throw_escapes.<locals>.<genexpr> at 0x73cbf6507510>)
+
+experiments/backward-slicing/causal-chain/test_chains.py:339: AssertionError
+----------------------------- Captured stderr call -----------------------------
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+SLF4J(W): No SLF4J providers were found.
+SLF4J(W): Defaulting to no-operation (NOP) logger implementation
+SLF4J(W): See https://www.slf4j.org/codes.html#noProviders for further details.
+=========================== short test summary info ============================
+FAILED experiments/backward-slicing/causal-chain/test_chains.py::test_java_try_tracks_selected_operand_without_inventing_buffer_state
+FAILED experiments/backward-slicing/causal-chain/test_chains.py::test_java_try_does_not_bypass_finally_or_claim_throw_escapes
+2 failed, 12 deselected in 2.25s

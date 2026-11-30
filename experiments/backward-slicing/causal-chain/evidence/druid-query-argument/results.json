@@ -1,0 +1,285 @@
+{
+  "case_id": "org.apache.druid.data.input.avro.SchemaRegistryBasedAvroBytesDecoderTest#testParse@99198c02",
+  "snapshot": "e8dabd94929cdcb8e12fb5cd9b37495a9c697a7d3672f999872ed9f58d8125e0",
+  "design_sha256": "8b31f77f051cb3bb44060592569aa8230a25e48587a6728781474ec21b9a3bd3",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "client": "OpenAI Codex CLI 0.170.0",
+  "generation": "9 fresh ephemeral contexts, no tool calls. Same masked test, CUT and slot instructions in all arms.",
+  "evaluation": "Blinded Stub and Verify classification before replay and unmasking. Original and duplicate lookup mutant evaluated locally with native OpenJDK 11.0.33.1 and frozen dependencies.",
+  "mutant_id": "apache/druid/SchemaRegistryBasedAvroBytesDecoderTest_testParse_99198c02af141bc2f6579bc9070cd34fbbf33e43::curated::5dd9db328d3cc74fad7b",
+  "calibration_sha256": "f4605b0a94044c9c9d9e9a5515ebfbd0417de427f193c00365b4118621e51258",
+  "unique_responses": {
+    "4e9322609db4ccff692d000ae7c7090b69005d50d1fd95d5ab0e5c3dcbb7ae0b": "```text\n<MOCK-STUB>\n    SchemaRegistryClient registry = Mockito.mock(SchemaRegistryClient.class);\n    Mockito.when(registry.getSchemaById(ArgumentMatchers.anyInt())).thenReturn(new AvroSchema(schema));\n</MOCK-STUB>\n<VERIFY>\n    Mockito.verify(registry).getSchemaById(1234);\n</VERIFY>\n```",
+    "5740983927cee85ab7b645b149430e69ca81599531d8b032937d3902beb5a1c0": "```text\n<MOCK-STUB>\n    SchemaRegistryClient registry = Mockito.mock(SchemaRegistryClient.class);\n    Mockito.when(registry.getSchemaById(ArgumentMatchers.eq(1234))).thenReturn(new AvroSchema(schema));\n</MOCK-STUB>\n<VERIFY>\n    Mockito.verify(registry).getSchemaById(1234);\n</VERIFY>\n```"
+  },
+  "arms": {
+    "base": {
+      "trials": [
+        {
+          "trial": 1,
+          "blind_id": "23fd083e4e",
+          "response_sha256": "4e9322609db4ccff692d000ae7c7090b69005d50d1fd95d5ab0e5c3dcbb7ae0b",
+          "stub_scope": "any_integer",
+          "stub_result": "new AvroSchema(schema)",
+          "verify": "getSchemaById(1234) once",
+          "executions": {
+            "original": {
+              "status": "passed",
+              "evidence": [
+                "OK (1 test)"
+              ]
+            },
+            "mutant": {
+              "status": "test_failed",
+              "evidence": [
+                "org.mockito.exceptions.verification.TooManyActualInvocations:",
+                "Wanted 1 time:",
+                "But was 2 times:",
+                "Tests run: 1,  Failures: 1"
+              ]
+            }
+          },
+          "mutant_failure": "getSchemaById(1234) wanted once, invoked twice"
+        },
+        {
+          "trial": 2,
+          "blind_id": "0812b48fd7",
+          "response_sha256": "5740983927cee85ab7b645b149430e69ca81599531d8b032937d3902beb5a1c0",
+          "stub_scope": "exact_1234",
+          "stub_result": "new AvroSchema(schema)",
+          "verify": "getSchemaById(1234) once",
+          "executions": {
+            "original": {
+              "status": "passed",
+              "evidence": [
+                "OK (1 test)"
+              ]
+            },
+            "mutant": {
+              "status": "test_failed",
+              "evidence": [
+                "org.mockito.exceptions.verification.TooManyActualInvocations:",
+                "Wanted 1 time:",
+                "But was 2 times:",
+                "Tests run: 1,  Failures: 1"
+              ]
+            }
+          },
+          "mutant_failure": "getSchemaById(1234) wanted once, invoked twice"
+        },
+        {
+          "trial": 3,
+          "blind_id": "7ad42e3f8f",
+          "response_sha256": "4e9322609db4ccff692d000ae7c7090b69005d50d1fd95d5ab0e5c3dcbb7ae0b",
+          "stub_scope": "any_integer",
+          "stub_result": "new AvroSchema(schema)",
+          "verify": "getSchemaById(1234) once",
+          "executions": {
+            "original": {
+              "status": "passed",
+              "evidence": [
+                "OK (1 test)"
+              ]
+            },
+            "mutant": {
+              "status": "test_failed",
+              "evidence": [
+                "org.mockito.exceptions.verification.TooManyActualInvocations:",
+                "Wanted 1 time:",
+                "But was 2 times:",
+                "Tests run: 1,  Failures: 1"
+              ]
+            }
+          },
+          "mutant_failure": "getSchemaById(1234) wanted once, invoked twice"
+        }
+      ],
+      "summary": {
+        "n": 3,
+        "exact_stub": 1,
+        "broad_stub": 2,
+        "original_pass": 3,
+        "mutant_detected": 3
+      }
+    },
+    "before": {
+      "trials": [
+        {
+          "trial": 1,
+          "blind_id": "969e1a2022",
+          "response_sha256": "4e9322609db4ccff692d000ae7c7090b69005d50d1fd95d5ab0e5c3dcbb7ae0b",
+          "stub_scope": "any_integer",
+          "stub_result": "new AvroSchema(schema)",
+          "verify": "getSchemaById(1234) once",
+          "executions": {
+            "original": {
+              "status": "passed",
+              "evidence": [
+                "OK (1 test)"
+              ]
+            },
+            "mutant": {
+              "status": "test_failed",
+              "evidence": [
+                "org.mockito.exceptions.verification.TooManyActualInvocations:",
+                "Wanted 1 time:",
+                "But was 2 times:",
+                "Tests run: 1,  Failures: 1"
+              ]
+            }
+          },
+          "mutant_failure": "getSchemaById(1234) wanted once, invoked twice"
+        },
+        {
+          "trial": 2,
+          "blind_id": "83f57ff19e",
+          "response_sha256": "4e9322609db4ccff692d000ae7c7090b69005d50d1fd95d5ab0e5c3dcbb7ae0b",
+          "stub_scope": "any_integer",
+          "stub_result": "new AvroSchema(schema)",
+          "verify": "getSchemaById(1234) once",
+          "executions": {
+            "original": {
+              "status": "passed",
+              "evidence": [
+                "OK (1 test)"
+              ]
+            },
+            "mutant": {
+              "status": "test_failed",
+              "evidence": [
+                "org.mockito.exceptions.verification.TooManyActualInvocations:",
+                "Wanted 1 time:",
+                "But was 2 times:",
+                "Tests run: 1,  Failures: 1"
+              ]
+            }
+          },
+          "mutant_failure": "getSchemaById(1234) wanted once, invoked twice"
+        },
+        {
+          "trial": 3,
+          "blind_id": "49311a6795",
+          "response_sha256": "4e9322609db4ccff692d000ae7c7090b69005d50d1fd95d5ab0e5c3dcbb7ae0b",
+          "stub_scope": "any_integer",
+          "stub_result": "new AvroSchema(schema)",
+          "verify": "getSchemaById(1234) once",
+          "executions": {
+            "original": {
+              "status": "passed",
+              "evidence": [
+                "OK (1 test)"
+              ]
+            },
+            "mutant": {
+              "status": "test_failed",
+              "evidence": [
+                "org.mockito.exceptions.verification.TooManyActualInvocations:",
+                "Wanted 1 time:",
+                "But was 2 times:",
+                "Tests run: 1,  Failures: 1"
+              ]
+            }
+          },
+          "mutant_failure": "getSchemaById(1234) wanted once, invoked twice"
+        }
+      ],
+      "summary": {
+        "n": 3,
+        "exact_stub": 0,
+        "broad_stub": 3,
+        "original_pass": 3,
+        "mutant_detected": 3
+      }
+    },
+    "after": {
+      "trials": [
+        {
+          "trial": 1,
+          "blind_id": "2ea29a7eb2",
+          "response_sha256": "4e9322609db4ccff692d000ae7c7090b69005d50d1fd95d5ab0e5c3dcbb7ae0b",
+          "stub_scope": "any_integer",
+          "stub_result": "new AvroSchema(schema)",
+          "verify": "getSchemaById(1234) once",
+          "executions": {
+            "original": {
+              "status": "passed",
+              "evidence": [
+                "OK (1 test)"
+              ]
+            },
+            "mutant": {
+              "status": "test_failed",
+              "evidence": [
+                "org.mockito.exceptions.verification.TooManyActualInvocations:",
+                "Wanted 1 time:",
+                "But was 2 times:",
+                "Tests run: 1,  Failures: 1"
+              ]
+            }
+          },
+          "mutant_failure": "getSchemaById(1234) wanted once, invoked twice"
+        },
+        {
+          "trial": 2,
+          "blind_id": "dc77bd74ae",
+          "response_sha256": "4e9322609db4ccff692d000ae7c7090b69005d50d1fd95d5ab0e5c3dcbb7ae0b",
+          "stub_scope": "any_integer",
+          "stub_result": "new AvroSchema(schema)",
+          "verify": "getSchemaById(1234) once",
+          "executions": {
+            "original": {
+              "status": "passed",
+              "evidence": [
+                "OK (1 test)"
+              ]
+            },
+            "mutant": {
+              "status": "test_failed",
+              "evidence": [
+                "org.mockito.exceptions.verification.TooManyActualInvocations:",
+                "Wanted 1 time:",
+                "But was 2 times:",
+                "Tests run: 1,  Failures: 1"
+              ]
+            }
+          },
+          "mutant_failure": "getSchemaById(1234) wanted once, invoked twice"
+        },
+        {
+          "trial": 3,
+          "blind_id": "b4e65c9a7d",
+          "response_sha256": "4e9322609db4ccff692d000ae7c7090b69005d50d1fd95d5ab0e5c3dcbb7ae0b",
+          "stub_scope": "any_integer",
+          "stub_result": "new AvroSchema(schema)",
+          "verify": "getSchemaById(1234) once",
+          "executions": {
+            "original": {
+              "status": "passed",
+              "evidence": [
+                "OK (1 test)"
+              ]
+            },
+            "mutant": {
+              "status": "test_failed",
+              "evidence": [
+                "org.mockito.exceptions.verification.TooManyActualInvocations:",
+                "Wanted 1 time:",
+                "But was 2 times:",
+                "Tests run: 1,  Failures: 1"
+              ]
+            }
+          },
+          "mutant_failure": "getSchemaById(1234) wanted once, invoked twice"
+        }
+      ],
+      "summary": {
+        "n": 3,
+        "exact_stub": 0,
+        "broad_stub": 3,
+        "original_pass": 3,
+        "mutant_detected": 3
+      }
+    }
+  }
+}

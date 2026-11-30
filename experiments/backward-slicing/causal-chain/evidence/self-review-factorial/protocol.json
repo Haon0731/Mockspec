@@ -1,0 +1,169 @@
+{
+  "model": "gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "calls": 36,
+  "arm_order_shuffle_seed": 20261128,
+  "tools_used_by_candidates": 0,
+  "arms": {
+    "base": [],
+    "slice": [
+      "v3"
+    ],
+    "review": [
+      "self-review"
+    ],
+    "both": [
+      "v3",
+      "self-review"
+    ]
+  },
+  "self_review": "Before returning the slots, check each stub and verification for the same dependency call. If a stub uses a broad matcher, consider whether it would supply the same result for inputs outside this scenario and what visible evidence supports that generalization. For a verification that fixes a count, order, or forbidden call, check its relation to the visible test goal. Revise where warranted, and return only the requested slots.",
+  "case_records": {
+    "mybatis": {
+      "id": "org.apache.ibatis.type.LocalDateTypeHandlerTest#shouldGetResultFromResultSetByName@963a8a57",
+      "generation_snapshot": "4e8fb6d3ce57324f36645f4adda5fb80d1415adcf1dd5a9e31ac372d34a43078",
+      "evaluation_snapshot": "frozen-java-bank:mybatis/mybatis-3/LocalDateTypeHandlerTest_shouldGetResultFromResultSetByName_963a8a577bc1d9a98e5182a7779a85a3ca834984",
+      "cut": [
+        "src/main/java/org/apache/ibatis/type/LocalDateTypeHandler.java",
+        "src/main/java/org/apache/ibatis/type/BaseTypeHandler.java",
+        "src/main/java/org/apache/ibatis/type/TypeHandler.java"
+      ],
+      "arm_prompt_sha256": {
+        "base": "48c63c5ec3c29c74f9ecd524e4735752384842543da02d852dff19cc3b886596",
+        "slice": "32c16fa33b270c20396da797011ffddc8326f98b152dd2f126bd2dd1ea842ae3",
+        "review": "3c7d33d2e4353a690afaa1bebd222f164d103e34ba07e2b9b0b761440722bdf9",
+        "both": "c318466a7188e4d6daad0ee6442a0351a5c250129217247857bf59c803b86a8e"
+      },
+      "mutants": [
+        "mybatis/mybatis-3/LocalDateTypeHandlerTest_shouldGetResultFromResultSetByName_963a8a577bc1d9a98e5182a7779a85a3ca834984::curated::1448f785fe9b35e59979",
+        "mybatis/mybatis-3/LocalDateTypeHandlerTest_shouldGetResultFromResultSetByName_963a8a577bc1d9a98e5182a7779a85a3ca834984::curated::e496da2c3dd545ccb2ad"
+      ],
+      "verify_items": [
+        "verify exactly one getObject(column, LocalDate.class)",
+        "verify no wasNull"
+      ],
+      "navigation": {
+        "schema": "mock-spec.causal-chain/3",
+        "case_id": "org.apache.ibatis.type.LocalDateTypeHandlerTest#shouldGetResultFromResultSetByName@963a8a57",
+        "snapshot": "4e8fb6d3ce57324f36645f4adda5fb80d1415adcf1dd5a9e31ac372d34a43078",
+        "language": "java",
+        "observations": [
+          {
+            "observation": "src/test/java/org/apache/ibatis/type/LocalDateTypeHandlerTest.java:36:5  assertEquals(localDate, typeHandler.getResult(rs, \"column\"))",
+            "invocation": null,
+            "method": null,
+            "paths": [],
+            "unknowns": [
+              "src/test/java/org/apache/ibatis/type/LocalDateTypeHandlerTest.java:32:42  unknown state or alias has no established producing invocation · new LocalDateTypeHandler()"
+            ]
+          }
+        ]
+      }
+    },
+    "click": {
+      "id": "click_404",
+      "generation_snapshot": "e23711f2e0120f9015c06ba735ed3f0a05bcce40c2f9a286d66cd8bf32d436c4",
+      "evaluation_snapshot": "f175c4e338a40aed5331dd373682e03a6d5fc977ceed9963d150fd47a6b8ffdd",
+      "cut": [
+        "src/click/decorators.py"
+      ],
+      "arm_prompt_sha256": {
+        "base": "2944ef4fc689c74bd9f8e4fb78764bd6042807cce24a579dc1a26bec54a10ef1",
+        "slice": "baaa34f86954e3c7e5d9140024c3cdced2162c22403fe0bfb79e41c83b52d204",
+        "review": "51549a99ff0021496cf1f4589fd57d28150c2c5a793492c17aa691cc8ddc7412",
+        "both": "181c53c287996a7afa4a6ec1e6c1bee14e0d3dee2d4403c896949ada1d0e3141"
+      },
+      "mutants": [
+        "click_404::pyinteraction::0001",
+        "click_404::pyinteraction::0002",
+        "click_404::pyinteraction::0003"
+      ],
+      "verify_items": [
+        "verify one constructor call",
+        "verify declaration tuple",
+        "verify forwarded attrs",
+        "verify one memo call",
+        "verify memo received decorated function",
+        "verify memo received constructed instance"
+      ],
+      "navigation": {
+        "schema": "mock-spec.causal-chain/3",
+        "case_id": "click_404",
+        "snapshot": "e23711f2e0120f9015c06ba735ed3f0a05bcce40c2f9a286d66cd8bf32d436c4",
+        "language": "python",
+        "observations": [
+          {
+            "observation": "tests/test_404argument.py:144:5  dummy_function is not None",
+            "invocation": null,
+            "method": null,
+            "paths": [],
+            "unknowns": [
+              "tests/test_404argument.py:144:5  unknown producing invocation not uniquely bound"
+            ]
+          }
+        ]
+      }
+    },
+    "flask": {
+      "id": "flask_302",
+      "generation_snapshot": "70fd780980a098c8692700bc13f1dafd2de6afa06684064d9e038681a376796b",
+      "evaluation_snapshot": "8748fed7353bb9f80ca1c2cc2da623ec9cfb06398e2a5b394a5eb0ddce52a1bd",
+      "cut": [
+        "src/src/flask/cli.py"
+      ],
+      "arm_prompt_sha256": {
+        "base": "14f41cb4f065a1b4e1cd3a6eb36325b3be069f1d6044b0a0eebc4b4e3e81b525",
+        "slice": "90cfeccc7f45467daed8ff5da5ee7f02c4ac9cef1d52cad53fd15f1b6def2808",
+        "review": "65415177e6559c56301d848c00dc51218f2b8c5224538adffeca3187b63df57d",
+        "both": "e92fd5774653efbce76b088e93f42c5d93c9cdf463051feb28d807737f8badf0"
+      },
+      "mutants": [
+        "flask_302::pyinteraction::0001",
+        "flask_302::pyinteraction::0002",
+        "flask_302::pyinteraction::0003"
+      ],
+      "verify_items": [
+        "error branch no call",
+        "enabled: once with value and load_defaults",
+        "disabled: no call"
+      ],
+      "navigation": {
+        "schema": "mock-spec.causal-chain/3",
+        "case_id": "flask_302",
+        "snapshot": "70fd780980a098c8692700bc13f1dafd2de6afa06684064d9e038681a376796b",
+        "language": "python",
+        "observations": [
+          {
+            "observation": "tests/test_302env_file_callback.py:63:14  pytest.raises(BadParameter)  [tests/test_302env_file_callback.py:62:8  test guard true · should_error]",
+            "invocation": null,
+            "method": null,
+            "paths": [],
+            "unknowns": [
+              "tests/test_302env_file_callback.py:63:14  unknown producing invocation not uniquely bound"
+            ]
+          },
+          {
+            "observation": "tests/test_302env_file_callback.py:65:9  'dotenv' in str(exc_info.value).lower()  [tests/test_302env_file_callback.py:62:8  test guard true · should_error]",
+            "invocation": null,
+            "method": null,
+            "paths": [],
+            "unknowns": [
+              "tests/test_302env_file_callback.py:65:9  unknown producing invocation not uniquely bound"
+            ]
+          },
+          {
+            "observation": "tests/test_302env_file_callback.py:70:9  _env_file_callback(context, parameter, value) == value  [tests/test_302env_file_callback.py:62:8  test guard false · should_error]",
+            "invocation": null,
+            "method": null,
+            "paths": [],
+            "unknowns": [
+              "tests/test_302env_file_callback.py:70:9  unknown producing invocation not uniquely bound"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "metrics": "Report generated, pass on original, target faults detected, and explicit reference Verify relations matched. Only an eligible behavioral failure counts as a detection. One reference relation is counted once per candidate. Strict argument matching in a stub is descriptive, not a reference-fidelity credit.",
+  "scope": "Three new cases; Druid excluded. Java single @Test invoked directly in its package; Flask reference path relocated to the local variant. Python evaluated on matched fix23 snapshots. Only masked test and approved CUT in the common generation input; no repository exploration."
+}

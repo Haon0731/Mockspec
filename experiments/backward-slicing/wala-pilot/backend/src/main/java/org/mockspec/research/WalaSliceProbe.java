@@ -36,6 +36,7 @@ import com.ibm.wala.ipa.slicer.GetCaughtExceptionStatement;
 import com.ibm.wala.ipa.summaries.MethodSummary;
 import com.ibm.wala.ipa.summaries.SummarizedMethod;
 import com.ibm.wala.ssa.IR;
+import com.ibm.wala.ssa.SSAInvokeDynamicInstruction;
 import com.ibm.wala.ssa.ISSABasicBlock;
 import com.ibm.wala.ssa.SSAAbstractInvokeInstruction;
 import com.ibm.wala.ssa.SSAInstruction;
@@ -136,9 +137,10 @@ public final class WalaSliceProbe {
           "WALA_STAGE opaque_summaries_configured methods=%d statements=%d%n",
           summaries.size(), summaryStatements);
     }
+    AnalysisCacheImpl analysisCache = new AnalysisCacheImpl();
     CallGraphBuilder<InstanceKey> builder =
         Util.makeZeroOneCFABuilder(
-            Language.JAVA, options, new AnalysisCacheImpl(), hierarchy, scope);
+            Language.JAVA, options, analysisCache, hierarchy, scope);
     if (opaqueSummaries) {
       options.setSelector(
           new ExactSummaryTargetSelector(options.getMethodTargetSelector(), summaries, hierarchy));
@@ -318,6 +320,10 @@ public final class WalaSliceProbe {
     result.put("call_graph_contexts", callGraphContexts.size());
     result.put("pointer_instance_keys", pointerAnalysis.getInstanceKeys().size());
     result.put("entry_local_points_to", localPointsTo);
+    if (genericNoHeap) {
+      var callback = assertThrowsCallback(seed, analysisCache);
+      if (!callback.isEmpty()) result.put("assert_throws_callback", callback);
+    }
     result.put("entry_instruction_effects", instructionEffects);
     result.put("entry_control_flow", entryControlFlow);
     result.put("summary_targets", summaryTargets);
@@ -752,7 +758,7 @@ public final class WalaSliceProbe {
           TypeReference type = method.getParameterType(parameter);
           if (!type.isReferenceType()) continue;
           IClass argumentClass = hierarchy.lookupClass(type);
-          if (argumentClass == null) continue;
+          if (argumentClass == null || argumentClass.isArrayClass()) continue;
           int argumentValue = parameter + 1;
           for (IField field : argumentClass.getAllInstanceFields()) {
             if (field.getFieldTypeReference().equals(TypeReference.Int)) {
@@ -975,6 +981,43 @@ public final class WalaSliceProbe {
     }
     if ("RETURN".equals(criterion) && returnSeed != null) return returnSeed;
     throw new IllegalArgumentException("criterion absent from entry IR: " + criterion + "\n" + ir);
+  }
+
+  // The seed itself must be JUnit's assertion, and its executable operand must
+  // come directly from the bootstrap site. Never follow arbitrary helpers.
+  private static Map<String, Object> assertThrowsCallback(
+      NormalStatement seed, AnalysisCacheImpl cache) throws Exception {
+    if (!(seed.getInstruction() instanceof SSAAbstractInvokeInstruction)) return Map.of();
+    SSAAbstractInvokeInstruction assertion = (SSAAbstractInvokeInstruction) seed.getInstruction();
+    String signature = assertion.getDeclaredTarget().getSignature();
+    if (!(signature.equals("org.junit.Assert.assertThrows(Ljava/lang/Class;Lorg/junit/function/ThrowingRunnable;)Ljava/lang/Throwable;")
+        || signature.equals("org.junit.jupiter.api.Assertions.assertThrows(Ljava/lang/Class;Lorg/junit/jupiter/api/function/Executable;)Ljava/lang/Throwable;"))) {
+      return Map.of();
+    }
+    CGNode entry = seed.getNode();
+    SSAInstruction definition = entry.getDU().getDef(assertion.getUse(1));
+    if (!(definition instanceof SSAInvokeDynamicInstruction)) return Map.of();
+    var bootstrap = ((SSAInvokeDynamicInstruction) definition).getBootstrap();
+    if (!bootstrap.isBootstrapForJavaLambdas() || bootstrap.callArgumentCount() < 3) return Map.of();
+    int handle = bootstrap.callArgumentIndex(1);
+    var pool = bootstrap.getCP();
+    IClass owner = entry.getMethod().getDeclaringClass();
+    if (!owner.getName().toString().equals("L" + pool.getCPHandleClass(handle))) return Map.of();
+    String name = pool.getCPHandleName(handle);
+    if (!name.startsWith("lambda$")) return Map.of();
+    IMethod body = owner.getMethod(com.ibm.wala.types.Selector.make(name + pool.getCPHandleType(handle)));
+    if (body == null || !body.isSynthetic() || !body.getDeclaringClass().equals(owner)) return Map.of();
+    IR ir = cache.getIR(body);
+    if (ir == null) return Map.of();
+    List<Map<String, Object>> calls = new ArrayList<>();
+    for (SSAInstruction instruction : ir.getInstructions()) {
+      if (instruction instanceof SSAAbstractInvokeInstruction) {
+        SSAAbstractInvokeInstruction invoke = (SSAAbstractInvokeInstruction) instruction;
+        calls.add(Map.of("declared_target", invoke.getDeclaredTarget().getSignature(),
+            "line", sourceLine(body, instruction.iIndex()), "instruction", invoke.toString()));
+      }
+    }
+    return Map.of("assertion", signature, "callback", body.getSignature(), "calls", calls);
   }
 
   private static int sourceLine(IMethod method, int instructionIndex) {

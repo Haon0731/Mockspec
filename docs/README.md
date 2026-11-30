@@ -23,6 +23,7 @@
 | [navigation-v2 165 例 r2 体检](https://github.com/Haon0731/Mockspec/issues/36) | 165/165 生成完整 facts；有界视图均不超过 8,192 tokens。静态证据不足处保留 Unknown |
 | [Base / v2 最终离线预检与运行配置](https://github.com/Haon0731/Mockspec/issues/37) | 158 例沿用 r2，7 例使用 fix23 对齐视图；165/165 身份对齐，330/330 组合窗口通过，尚未启动批量模型调用 |
 | [后向切片研究入口](../experiments/backward-slicing/README.md) | 候选切片、成熟后端、失败分类和复现命令；构图完成不等于语义恢复成功 |
+| [Java 源码切片前置验收](../experiments/backward-slicing/spoon-preflight/README.md) | Apollo 两跳、Zipkin 异常观察归属、Base 回退及复现命令 |
 | [完整 MockBench 输入框架](../experiments/mockbench-study/README.md) | 冻结案例清单、Adapter、输入检查和历史语法基线 |
 
 生产 facts 投影器与有界视图的职责见[架构导读](architecture.md#后向切片的事实导航与代码槽位)，

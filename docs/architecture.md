@@ -33,6 +33,10 @@ SDK 轮数上限，由运行超时与共享用量账本停止。
 
 ## 后向切片的事实导航与代码槽位
 
+[v3 离线交付入口](../experiments/backward-slicing/causal-chain/delivery.py)读取同例的 Base Prompt 和已归档的 causal-chain v3 JSON。它从观察和路径渲染限长 Markdown，并拼回槽位 Prompt；因果证据不足时返回原 Base 字节。运行方式见[研究入口说明](../experiments/backward-slicing/causal-chain/README.md#离线-markdown-交付预览)。
+
+[Java 源码前置验收](../experiments/backward-slicing/spoon-preflight/README.md)在独立研究入口复用 Stage 1 Prompt 构造器。它将冻结测试及所选 CUT 交给 Spoon noClasspath，按观察归集候选路径，在构造 Prompt 前选择 Markdown 简报或 Base。
+
 生产包提供两个离线接口。宿主先审核冻结身份、masking 和可见源码，再将静态后端结果交给 `mock_spec.navigation_facts.project_navigation_facts(case_result, visible_sources)`。它校验版本化切片契约，为 Java 和 Python 输出相同的 `mock-spec.navigation-facts/v2`。只有方法符号的端点保留符号，未解析的入口保留状态和已有观察，证据不足的返回值或异常通道记为 `null`。宿主保存完整投影后，`build_bounded_navigation_view` 在裁剪前校验 v2 版本、冻结身份、绑定状态、分析边界、事实表的行 ID 和引用，再依据归档哈希与定位生成独立交付视图；按实际序列化结果检查 token 预算，并记录各类省略数。相同 ID 且完整 JSON 内容相同的 relation 按一条事实计数，归档摘要仍绑定原文件；同 ID 异内容或其余五表 ID 重复时拒绝输入。切片驱动、165 例编排与统计仍归研究目录所有。[有界视图](../src/mock_spec/bounded_navigation_view.py) · [投影器](../src/mock_spec/navigation_facts.py) · [切片结果契约](../src/mock_spec/backward_result.py)
 
 下游宿主可用 `mock_spec.tagged_slots` 从有序槽位名生成交付约束。收到回复后，`parse_tagged_candidate` 按标签提取源码，返回旧评估器接受的 `{"slots": ..., "rationale": []}`。边界换行由协议消费，槽内的缩进和空行属于源码。两个接口都可直接调用，不需要供应商、凭据或 Agent 运行时。[槽位协议](../src/mock_spec/tagged_slots.py)
@@ -205,7 +209,7 @@ Jib历史描述身份到FrozenCase身份的投影单列收据，不在汇总时�
 通用接入研究由同一入口的 `--backend-mode generic` 分派到两种语言的
 `generic_backend.py`，使用原冻结清单而不通过三例 Case ID 白名单。候选诊断仍单独保留。
 Python 的固定 CodeQL 查询接收原观察位置和审核来源事实；可证明的同步 loader 绑定
-属于前端证据。显式导入的直接调用与已认证的 loader 坐标可独立形成入口导航；收据指向 `selector-facts.json`，原始 `relations.csv` 保留 CodeQL 解码结果。观察值流仍需独立证据。Java 编译禁用注解
+属于前端证据。固定行段模式在获准源码中核对读取路径、切片范围和完整无装饰器函数，再检查同一命名空间取出的函数是否在选定测试中直接调用。整个过程只解析源码。显式导入的直接调用与已认证的 loader 坐标可独立形成入口导航；收据指向 `selector-facts.json`，原始 `relations.csv` 保留 CodeQL 解码结果。观察值流仍需独立证据。Java 编译禁用注解
 处理器，逐块核对 javac 的文件、范围、caret 和可见签名。缺失声明以受可见类型约束的未知入口参数表达；重载仍有歧义或涉及自由类型变量时保留诊断。通用 WALA 模式明确关闭
 heap／控制依赖，保留有类型路径的 may 数据证据与未完成前沿；占位方法影响保持未知。输入准备、数据库／调用图、
 观察映射、产品绑定及观察关联的跨源影响分开统计；新关系保持未核验。

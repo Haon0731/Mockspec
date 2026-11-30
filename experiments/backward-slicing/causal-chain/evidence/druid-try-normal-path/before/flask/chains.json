@@ -1,0 +1,607 @@
+{
+  "schema": "mock-spec.causal-chain/1",
+  "case_id": "flask_308",
+  "snapshot": "241ef457f8d071c23e6acd658b684b11b54f13fa955e097d6bebe35dc755f47d",
+  "language": "python",
+  "observations": [
+    {
+      "observation": {
+        "at": "tests/test_308abort.py:102:10",
+        "read": "pytest.raises(Exception)",
+        "channel": "type",
+        "expected": "Exception",
+        "conditions": []
+      },
+      "invocation": {
+        "at": "tests/test_308abort.py:103:9",
+        "call": "abort(code, *args, **kwargs)"
+      },
+      "paths": [
+        {
+          "steps": [
+            1,
+            2
+          ],
+          "edges": [
+            [
+              1,
+              "reads",
+              2
+            ]
+          ],
+          "on_path": []
+        },
+        {
+          "steps": [
+            3,
+            4,
+            6,
+            2,
+            5
+          ],
+          "edges": [
+            [
+              3,
+              "reads",
+              4
+            ],
+            [
+              3,
+              "requires",
+              5
+            ],
+            [
+              4,
+              "operand",
+              6
+            ],
+            [
+              6,
+              "reads",
+              2
+            ],
+            [
+              5,
+              "reads",
+              6
+            ]
+          ],
+          "on_path": []
+        },
+        {
+          "steps": [
+            7,
+            8,
+            9,
+            6,
+            2
+          ],
+          "edges": [
+            [
+              7,
+              "reads",
+              8
+            ],
+            [
+              7,
+              "requires",
+              9
+            ],
+            [
+              9,
+              "reads",
+              6
+            ],
+            [
+              6,
+              "reads",
+              2
+            ]
+          ],
+          "on_path": []
+        },
+        {
+          "steps": [
+            7,
+            8,
+            5,
+            6,
+            2
+          ],
+          "edges": [
+            [
+              7,
+              "reads",
+              8
+            ],
+            [
+              7,
+              "requires",
+              5
+            ],
+            [
+              5,
+              "reads",
+              6
+            ],
+            [
+              6,
+              "reads",
+              2
+            ]
+          ],
+          "on_path": [
+            10
+          ]
+        }
+      ],
+      "unknowns": [],
+      "facts": {
+        "1": {
+          "kind": "propagate",
+          "at": "src/src/flask/helpers.py:282:9",
+          "text": "if _cv_app.get(None) raises; type and message supplied at boundary",
+          "context": []
+        },
+        "2": {
+          "kind": "call",
+          "at": "src/src/flask/helpers.py:282:16",
+          "text": "_cv_app.get(None)",
+          "context": []
+        },
+        "3": {
+          "kind": "propagate",
+          "at": "src/src/flask/helpers.py:283:9",
+          "text": "if ctx.app.aborter(code, *args, **kwargs) raises; type and message supplied at boundary",
+          "context": []
+        },
+        "4": {
+          "kind": "call",
+          "at": "src/src/flask/helpers.py:283:9",
+          "text": "ctx.app.aborter(code, *args, **kwargs)",
+          "context": []
+        },
+        "5": {
+          "kind": "guard",
+          "at": "src/src/flask/helpers.py:282:8",
+          "text": "true · (ctx := _cv_app.get(None)) is not None",
+          "context": []
+        },
+        "6": {
+          "kind": "bind",
+          "at": "src/src/flask/helpers.py:282:9",
+          "text": "(ctx := _cv_app.get(None))",
+          "context": []
+        },
+        "7": {
+          "kind": "propagate",
+          "at": "src/src/flask/helpers.py:285:5",
+          "text": "if _wz_abort(code, *args, **kwargs) raises; type and message supplied at boundary",
+          "context": []
+        },
+        "8": {
+          "kind": "call",
+          "at": "src/src/flask/helpers.py:285:5",
+          "text": "_wz_abort(code, *args, **kwargs)",
+          "context": []
+        },
+        "9": {
+          "kind": "guard",
+          "at": "src/src/flask/helpers.py:282:8",
+          "text": "false · (ctx := _cv_app.get(None)) is not None",
+          "context": []
+        },
+        "10": {
+          "kind": "on_path",
+          "at": "src/src/flask/helpers.py:283:9",
+          "text": "normal completion · ctx.app.aborter(code, *args, **kwargs)",
+          "context": []
+        }
+      }
+    },
+    {
+      "observation": {
+        "at": "tests/test_308abort.py:120:9",
+        "read": "f'Aborted with {code}' in str(exc_info.value)",
+        "channel": "message",
+        "expected": "f'Aborted with {code}'",
+        "conditions": [
+          {
+            "kind": "guard",
+            "at": "tests/test_308abort.py:111:8",
+            "text": "true · has_app_context",
+            "context": []
+          }
+        ]
+      },
+      "invocation": {
+        "at": "tests/test_308abort.py:103:9",
+        "call": "abort(code, *args, **kwargs)"
+      },
+      "paths": [
+        {
+          "steps": [
+            1,
+            2
+          ],
+          "edges": [
+            [
+              1,
+              "reads",
+              2
+            ]
+          ],
+          "on_path": []
+        },
+        {
+          "steps": [
+            3,
+            4,
+            6,
+            2,
+            5
+          ],
+          "edges": [
+            [
+              3,
+              "reads",
+              4
+            ],
+            [
+              3,
+              "requires",
+              5
+            ],
+            [
+              4,
+              "operand",
+              6
+            ],
+            [
+              6,
+              "reads",
+              2
+            ],
+            [
+              5,
+              "reads",
+              6
+            ]
+          ],
+          "on_path": []
+        },
+        {
+          "steps": [
+            7,
+            8,
+            9,
+            6,
+            2
+          ],
+          "edges": [
+            [
+              7,
+              "reads",
+              8
+            ],
+            [
+              7,
+              "requires",
+              9
+            ],
+            [
+              9,
+              "reads",
+              6
+            ],
+            [
+              6,
+              "reads",
+              2
+            ]
+          ],
+          "on_path": []
+        },
+        {
+          "steps": [
+            7,
+            8,
+            5,
+            6,
+            2
+          ],
+          "edges": [
+            [
+              7,
+              "reads",
+              8
+            ],
+            [
+              7,
+              "requires",
+              5
+            ],
+            [
+              5,
+              "reads",
+              6
+            ],
+            [
+              6,
+              "reads",
+              2
+            ]
+          ],
+          "on_path": [
+            10
+          ]
+        }
+      ],
+      "unknowns": [],
+      "facts": {
+        "1": {
+          "kind": "propagate",
+          "at": "src/src/flask/helpers.py:282:9",
+          "text": "if _cv_app.get(None) raises; type and message supplied at boundary",
+          "context": []
+        },
+        "2": {
+          "kind": "call",
+          "at": "src/src/flask/helpers.py:282:16",
+          "text": "_cv_app.get(None)",
+          "context": []
+        },
+        "3": {
+          "kind": "propagate",
+          "at": "src/src/flask/helpers.py:283:9",
+          "text": "if ctx.app.aborter(code, *args, **kwargs) raises; type and message supplied at boundary",
+          "context": []
+        },
+        "4": {
+          "kind": "call",
+          "at": "src/src/flask/helpers.py:283:9",
+          "text": "ctx.app.aborter(code, *args, **kwargs)",
+          "context": []
+        },
+        "5": {
+          "kind": "guard",
+          "at": "src/src/flask/helpers.py:282:8",
+          "text": "true · (ctx := _cv_app.get(None)) is not None",
+          "context": []
+        },
+        "6": {
+          "kind": "bind",
+          "at": "src/src/flask/helpers.py:282:9",
+          "text": "(ctx := _cv_app.get(None))",
+          "context": []
+        },
+        "7": {
+          "kind": "propagate",
+          "at": "src/src/flask/helpers.py:285:5",
+          "text": "if _wz_abort(code, *args, **kwargs) raises; type and message supplied at boundary",
+          "context": []
+        },
+        "8": {
+          "kind": "call",
+          "at": "src/src/flask/helpers.py:285:5",
+          "text": "_wz_abort(code, *args, **kwargs)",
+          "context": []
+        },
+        "9": {
+          "kind": "guard",
+          "at": "src/src/flask/helpers.py:282:8",
+          "text": "false · (ctx := _cv_app.get(None)) is not None",
+          "context": []
+        },
+        "10": {
+          "kind": "on_path",
+          "at": "src/src/flask/helpers.py:283:9",
+          "text": "normal completion · ctx.app.aborter(code, *args, **kwargs)",
+          "context": []
+        }
+      }
+    },
+    {
+      "observation": {
+        "at": "tests/test_308abort.py:126:9",
+        "read": "f'Werkzeug abort {code}' in str(exc_info.value)",
+        "channel": "message",
+        "expected": "f'Werkzeug abort {code}'",
+        "conditions": [
+          {
+            "kind": "guard",
+            "at": "tests/test_308abort.py:111:8",
+            "text": "false · has_app_context",
+            "context": []
+          }
+        ]
+      },
+      "invocation": {
+        "at": "tests/test_308abort.py:103:9",
+        "call": "abort(code, *args, **kwargs)"
+      },
+      "paths": [
+        {
+          "steps": [
+            1,
+            2
+          ],
+          "edges": [
+            [
+              1,
+              "reads",
+              2
+            ]
+          ],
+          "on_path": []
+        },
+        {
+          "steps": [
+            3,
+            4,
+            6,
+            2,
+            5
+          ],
+          "edges": [
+            [
+              3,
+              "reads",
+              4
+            ],
+            [
+              3,
+              "requires",
+              5
+            ],
+            [
+              4,
+              "operand",
+              6
+            ],
+            [
+              6,
+              "reads",
+              2
+            ],
+            [
+              5,
+              "reads",
+              6
+            ]
+          ],
+          "on_path": []
+        },
+        {
+          "steps": [
+            7,
+            8,
+            9,
+            6,
+            2
+          ],
+          "edges": [
+            [
+              7,
+              "reads",
+              8
+            ],
+            [
+              7,
+              "requires",
+              9
+            ],
+            [
+              9,
+              "reads",
+              6
+            ],
+            [
+              6,
+              "reads",
+              2
+            ]
+          ],
+          "on_path": []
+        },
+        {
+          "steps": [
+            7,
+            8,
+            5,
+            6,
+            2
+          ],
+          "edges": [
+            [
+              7,
+              "reads",
+              8
+            ],
+            [
+              7,
+              "requires",
+              5
+            ],
+            [
+              5,
+              "reads",
+              6
+            ],
+            [
+              6,
+              "reads",
+              2
+            ]
+          ],
+          "on_path": [
+            10
+          ]
+        }
+      ],
+      "unknowns": [],
+      "facts": {
+        "1": {
+          "kind": "propagate",
+          "at": "src/src/flask/helpers.py:282:9",
+          "text": "if _cv_app.get(None) raises; type and message supplied at boundary",
+          "context": []
+        },
+        "2": {
+          "kind": "call",
+          "at": "src/src/flask/helpers.py:282:16",
+          "text": "_cv_app.get(None)",
+          "context": []
+        },
+        "3": {
+          "kind": "propagate",
+          "at": "src/src/flask/helpers.py:283:9",
+          "text": "if ctx.app.aborter(code, *args, **kwargs) raises; type and message supplied at boundary",
+          "context": []
+        },
+        "4": {
+          "kind": "call",
+          "at": "src/src/flask/helpers.py:283:9",
+          "text": "ctx.app.aborter(code, *args, **kwargs)",
+          "context": []
+        },
+        "5": {
+          "kind": "guard",
+          "at": "src/src/flask/helpers.py:282:8",
+          "text": "true · (ctx := _cv_app.get(None)) is not None",
+          "context": []
+        },
+        "6": {
+          "kind": "bind",
+          "at": "src/src/flask/helpers.py:282:9",
+          "text": "(ctx := _cv_app.get(None))",
+          "context": []
+        },
+        "7": {
+          "kind": "propagate",
+          "at": "src/src/flask/helpers.py:285:5",
+          "text": "if _wz_abort(code, *args, **kwargs) raises; type and message supplied at boundary",
+          "context": []
+        },
+        "8": {
+          "kind": "call",
+          "at": "src/src/flask/helpers.py:285:5",
+          "text": "_wz_abort(code, *args, **kwargs)",
+          "context": []
+        },
+        "9": {
+          "kind": "guard",
+          "at": "src/src/flask/helpers.py:282:8",
+          "text": "false · (ctx := _cv_app.get(None)) is not None",
+          "context": []
+        },
+        "10": {
+          "kind": "on_path",
+          "at": "src/src/flask/helpers.py:283:9",
+          "text": "normal completion · ctx.app.aborter(code, *args, **kwargs)",
+          "context": []
+        }
+      }
+    }
+  ]
+}
